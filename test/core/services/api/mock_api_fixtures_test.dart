@@ -5,6 +5,7 @@ import 'package:ishara_app/core/services/api/api_response.dart';
 import 'package:ishara_app/core/services/api/mock_api_adapter.dart';
 import 'package:ishara_app/features/auth/data/models/auth_session_dto.dart';
 import 'package:ishara_app/features/dictionary/data/models/sign_dto.dart';
+import 'package:ishara_app/features/dictionary/domain/entities/sign.dart';
 import 'package:ishara_app/features/learn/data/models/path_dto.dart';
 import 'package:ishara_app/features/lesson/data/models/lesson_dto.dart';
 import 'package:ishara_app/features/lesson/data/models/lesson_result_dto.dart';
@@ -150,18 +151,20 @@ void main() {
       for (final name in [
         'signs/list_page1',
         'signs/list_page2',
+        'signs/list_letters',
+        'signs/list_words',
         'signs/list_category',
-        'signs/list_search',
       ]) {
         for (final s in fixtureData<List<dynamic>>(name)) {
           SignDto.fromJson(s as Map<String, dynamic>).toEntity();
         }
       }
       final namaste = SignDto.fromJson(data('signs/get_200')).toEntity();
-      expect(namaste.etiquetteTip, isNotNull);
+      expect(namaste.slug, 'namaste');
       // No invented NSL text (CLAUDE.md content rule).
-      expect(namaste.meaning, isNull);
-      expect(namaste.steps, isEmpty);
+      expect(namaste.howTo, isNull);
+      expect(namaste.howToSteps, isEmpty);
+      expect(namaste.verification, SignVerification.placeholder);
     });
 
     test('leaderboard', () {

@@ -8,57 +8,202 @@ part of 'dictionary_providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// All dictionary signs (`GET /signs`, every page): the cached list first,
-/// then the fresh one. Search, filters and sort run locally over this list,
-/// so they are instant and work the same offline.
+/// Mirror sign media for a left-handed learner (dominant hand from the
+/// profile, chosen in onboarding). Not mirrored while the profile loads.
 
-@ProviderFor(dictionarySigns)
-final dictionarySignsProvider = DictionarySignsProvider._();
+@ProviderFor(mirrorSigns)
+final mirrorSignsProvider = MirrorSignsProvider._();
 
-/// All dictionary signs (`GET /signs`, every page): the cached list first,
-/// then the fresh one. Search, filters and sort run locally over this list,
-/// so they are instant and work the same offline.
+/// Mirror sign media for a left-handed learner (dominant hand from the
+/// profile, chosen in onboarding). Not mirrored while the profile loads.
 
-final class DictionarySignsProvider
-    extends
-        $FunctionalProvider<
-          AsyncValue<List<DictionarySign>>,
-          List<DictionarySign>,
-          Stream<List<DictionarySign>>
-        >
-    with
-        $FutureModifier<List<DictionarySign>>,
-        $StreamProvider<List<DictionarySign>> {
-  /// All dictionary signs (`GET /signs`, every page): the cached list first,
-  /// then the fresh one. Search, filters and sort run locally over this list,
-  /// so they are instant and work the same offline.
-  DictionarySignsProvider._()
+final class MirrorSignsProvider extends $FunctionalProvider<bool, bool, bool>
+    with $Provider<bool> {
+  /// Mirror sign media for a left-handed learner (dominant hand from the
+  /// profile, chosen in onboarding). Not mirrored while the profile loads.
+  MirrorSignsProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
-        name: r'dictionarySignsProvider',
+        name: r'mirrorSignsProvider',
         isAutoDispose: true,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
 
   @override
-  String debugGetCreateSourceHash() => _$dictionarySignsHash();
+  String debugGetCreateSourceHash() => _$mirrorSignsHash();
 
   @$internal
   @override
-  $StreamProviderElement<List<DictionarySign>> $createElement(
-    $ProviderPointer pointer,
-  ) => $StreamProviderElement(pointer);
+  $ProviderElement<bool> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
 
   @override
-  Stream<List<DictionarySign>> create(Ref ref) {
-    return dictionarySigns(ref);
+  bool create(Ref ref) {
+    return mirrorSigns(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(bool value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<bool>(value),
+    );
   }
 }
 
-String _$dictionarySignsHash() => r'0082425b0e5f7dcb24c689aeedee83448ce86645';
+String _$mirrorSignsHash() => r'6ec536b0d63402806518442e8b78d542f3bdf4d0';
+
+/// [filteredDictionarySigns] under Devanagari-chart headings (see
+/// [groupSigns]). With "A–Z" on, one untitled group in alphabetical order.
+
+@ProviderFor(groupedDictionarySigns)
+final groupedDictionarySignsProvider = GroupedDictionarySignsProvider._();
+
+/// [filteredDictionarySigns] under Devanagari-chart headings (see
+/// [groupSigns]). With "A–Z" on, one untitled group in alphabetical order.
+
+final class GroupedDictionarySignsProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<SignGroup>>,
+          AsyncValue<List<SignGroup>>,
+          AsyncValue<List<SignGroup>>
+        >
+    with $Provider<AsyncValue<List<SignGroup>>> {
+  /// [filteredDictionarySigns] under Devanagari-chart headings (see
+  /// [groupSigns]). With "A–Z" on, one untitled group in alphabetical order.
+  GroupedDictionarySignsProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'groupedDictionarySignsProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$groupedDictionarySignsHash();
+
+  @$internal
+  @override
+  $ProviderElement<AsyncValue<List<SignGroup>>> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  AsyncValue<List<SignGroup>> create(Ref ref) {
+    return groupedDictionarySigns(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(AsyncValue<List<SignGroup>> value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<AsyncValue<List<SignGroup>>>(value),
+    );
+  }
+}
+
+String _$groupedDictionarySignsHash() =>
+    r'b0ed49974ccd94957e6565055730803c855b592c';
+
+/// All published signs, or only one [kind] (`GET /signs`, every page): the
+/// cached list first, then the fresh one. Search, filters and sort run
+/// locally over this list, so they are instant and work the same offline.
+
+@ProviderFor(signs)
+final signsProvider = SignsFamily._();
+
+/// All published signs, or only one [kind] (`GET /signs`, every page): the
+/// cached list first, then the fresh one. Search, filters and sort run
+/// locally over this list, so they are instant and work the same offline.
+
+final class SignsProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<Sign>>,
+          List<Sign>,
+          Stream<List<Sign>>
+        >
+    with $FutureModifier<List<Sign>>, $StreamProvider<List<Sign>> {
+  /// All published signs, or only one [kind] (`GET /signs`, every page): the
+  /// cached list first, then the fresh one. Search, filters and sort run
+  /// locally over this list, so they are instant and work the same offline.
+  SignsProvider._({
+    required SignsFamily super.from,
+    required SignKind? super.argument,
+  }) : super(
+         retry: null,
+         name: r'signsProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$signsHash();
+
+  @override
+  String toString() {
+    return r'signsProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $StreamProviderElement<List<Sign>> $createElement($ProviderPointer pointer) =>
+      $StreamProviderElement(pointer);
+
+  @override
+  Stream<List<Sign>> create(Ref ref) {
+    final argument = this.argument as SignKind?;
+    return signs(ref, kind: argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is SignsProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$signsHash() => r'd5c56784279c8d0f3ecc1e35dee60e1d93408f06';
+
+/// All published signs, or only one [kind] (`GET /signs`, every page): the
+/// cached list first, then the fresh one. Search, filters and sort run
+/// locally over this list, so they are instant and work the same offline.
+
+final class SignsFamily extends $Family
+    with $FunctionalFamilyOverride<Stream<List<Sign>>, SignKind?> {
+  SignsFamily._()
+    : super(
+        retry: null,
+        name: r'signsProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// All published signs, or only one [kind] (`GET /signs`, every page): the
+  /// cached list first, then the fresh one. Search, filters and sort run
+  /// locally over this list, so they are instant and work the same offline.
+
+  SignsProvider call({SignKind? kind}) =>
+      SignsProvider._(argument: kind, from: this);
+
+  @override
+  String toString() => r'signsProvider';
+}
 
 /// The search box text.
 
@@ -237,22 +382,22 @@ abstract class _$DictionarySortAlphabetical extends $Notifier<bool> {
   }
 }
 
-/// [dictionarySigns] after search, category filter and sort.
+/// [signs] after search, category filter and sort.
 
 @ProviderFor(filteredDictionarySigns)
 final filteredDictionarySignsProvider = FilteredDictionarySignsProvider._();
 
-/// [dictionarySigns] after search, category filter and sort.
+/// [signs] after search, category filter and sort.
 
 final class FilteredDictionarySignsProvider
     extends
         $FunctionalProvider<
-          AsyncValue<List<DictionarySign>>,
-          AsyncValue<List<DictionarySign>>,
-          AsyncValue<List<DictionarySign>>
+          AsyncValue<List<Sign>>,
+          AsyncValue<List<Sign>>,
+          AsyncValue<List<Sign>>
         >
-    with $Provider<AsyncValue<List<DictionarySign>>> {
-  /// [dictionarySigns] after search, category filter and sort.
+    with $Provider<AsyncValue<List<Sign>>> {
+  /// [signs] after search, category filter and sort.
   FilteredDictionarySignsProvider._()
     : super(
         from: null,
@@ -269,48 +414,41 @@ final class FilteredDictionarySignsProvider
 
   @$internal
   @override
-  $ProviderElement<AsyncValue<List<DictionarySign>>> $createElement(
+  $ProviderElement<AsyncValue<List<Sign>>> $createElement(
     $ProviderPointer pointer,
   ) => $ProviderElement(pointer);
 
   @override
-  AsyncValue<List<DictionarySign>> create(Ref ref) {
+  AsyncValue<List<Sign>> create(Ref ref) {
     return filteredDictionarySigns(ref);
   }
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(AsyncValue<List<DictionarySign>> value) {
+  Override overrideWithValue(AsyncValue<List<Sign>> value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<AsyncValue<List<DictionarySign>>>(
-        value,
-      ),
+      providerOverride: $SyncValueProvider<AsyncValue<List<Sign>>>(value),
     );
   }
 }
 
 String _$filteredDictionarySignsHash() =>
-    r'36b2179f52b2c08db1b6fbfff7db0a8b12678e53';
+    r'9078de2c644b8fea2ad2a592cc063e194d453836';
 
-/// One sign's detail (`GET /signs/:id`): the cached list entry first, then
-/// the fresh detail. Data null when there's no such sign.
+/// One sign by slug (`GET /signs/:slug`): the cached list entry first, then
+/// the fresh sign with fresh media URLs. Data null when there's no such sign.
 
 @ProviderFor(signDetail)
 final signDetailProvider = SignDetailFamily._();
 
-/// One sign's detail (`GET /signs/:id`): the cached list entry first, then
-/// the fresh detail. Data null when there's no such sign.
+/// One sign by slug (`GET /signs/:slug`): the cached list entry first, then
+/// the fresh sign with fresh media URLs. Data null when there's no such sign.
 
 final class SignDetailProvider
-    extends
-        $FunctionalProvider<
-          AsyncValue<SignDetail?>,
-          SignDetail?,
-          Stream<SignDetail?>
-        >
-    with $FutureModifier<SignDetail?>, $StreamProvider<SignDetail?> {
-  /// One sign's detail (`GET /signs/:id`): the cached list entry first, then
-  /// the fresh detail. Data null when there's no such sign.
+    extends $FunctionalProvider<AsyncValue<Sign?>, Sign?, Stream<Sign?>>
+    with $FutureModifier<Sign?>, $StreamProvider<Sign?> {
+  /// One sign by slug (`GET /signs/:slug`): the cached list entry first, then
+  /// the fresh sign with fresh media URLs. Data null when there's no such sign.
   SignDetailProvider._({
     required SignDetailFamily super.from,
     required String super.argument,
@@ -334,12 +472,11 @@ final class SignDetailProvider
 
   @$internal
   @override
-  $StreamProviderElement<SignDetail?> $createElement(
-    $ProviderPointer pointer,
-  ) => $StreamProviderElement(pointer);
+  $StreamProviderElement<Sign?> $createElement($ProviderPointer pointer) =>
+      $StreamProviderElement(pointer);
 
   @override
-  Stream<SignDetail?> create(Ref ref) {
+  Stream<Sign?> create(Ref ref) {
     final argument = this.argument as String;
     return signDetail(ref, argument);
   }
@@ -355,13 +492,13 @@ final class SignDetailProvider
   }
 }
 
-String _$signDetailHash() => r'bad09a100adc794ab1cf3a566978019df7f76754';
+String _$signDetailHash() => r'225456c6891f00690b1a0c05bf06f8b694151084';
 
-/// One sign's detail (`GET /signs/:id`): the cached list entry first, then
-/// the fresh detail. Data null when there's no such sign.
+/// One sign by slug (`GET /signs/:slug`): the cached list entry first, then
+/// the fresh sign with fresh media URLs. Data null when there's no such sign.
 
 final class SignDetailFamily extends $Family
-    with $FunctionalFamilyOverride<Stream<SignDetail?>, String> {
+    with $FunctionalFamilyOverride<Stream<Sign?>, String> {
   SignDetailFamily._()
     : super(
         retry: null,
@@ -371,11 +508,11 @@ final class SignDetailFamily extends $Family
         isAutoDispose: true,
       );
 
-  /// One sign's detail (`GET /signs/:id`): the cached list entry first, then
-  /// the fresh detail. Data null when there's no such sign.
+  /// One sign by slug (`GET /signs/:slug`): the cached list entry first, then
+  /// the fresh sign with fresh media URLs. Data null when there's no such sign.
 
-  SignDetailProvider call(String signId) =>
-      SignDetailProvider._(argument: signId, from: this);
+  SignDetailProvider call(String slug) =>
+      SignDetailProvider._(argument: slug, from: this);
 
   @override
   String toString() => r'signDetailProvider';

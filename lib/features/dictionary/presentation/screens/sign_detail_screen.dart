@@ -7,17 +7,17 @@ import '../../../../core/theme/theme.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../providers/dictionary_models.dart';
 import '../providers/dictionary_providers.dart';
+import '../providers/signer_video_provider.dart';
 import '../widgets/sign_detail_sections.dart';
-import '../widgets/sign_status_tone.dart';
 import '../../../../core/connectivity/is_online.dart';
 
 /// Figma "14 Sign detail" (Light 12:1025 · Dark 60:6840): pushed inside the
 /// Dictionary branch, so the floating bottom bar stays visible and the
 /// "Practise this sign" footer sits just above it.
 class SignDetailScreen extends ConsumerWidget {
-  const SignDetailScreen({super.key, required this.signId});
+  const SignDetailScreen({super.key, required this.slug});
 
-  final String signId;
+  final String slug;
 
   void _back(BuildContext context) {
     if (context.canPop()) {
@@ -29,8 +29,8 @@ class SignDetailScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final detail = ref.watch(signDetailProvider(signId));
-    final title = detail.value?.sign.name ?? '';
+    final detail = ref.watch(signDetailProvider(slug));
+    final title = detail.value?.title ?? '';
     return Scaffold(
       backgroundColor: context.colors.bgCanvas,
       appBar: IsharaTopAppBar(title: title, onLeading: () => _back(context)),
@@ -45,13 +45,13 @@ class SignDetailScreen extends ConsumerWidget {
                     onAction: () => const DictionaryRoute().go(context),
                   ),
                 )
-              : _SignDetailBody(detail: value),
+              : _SignDetailBody(sign: value),
         AsyncValue(hasError: true) => _Message(
           child: StateMessage(
             title: 'Couldn’t load this sign',
             body: 'Check your connection and try again.',
             actionLabel: 'Try again',
-            onAction: () => ref.invalidate(signDetailProvider(signId)),
+            onAction: () => ref.invalidate(signDetailProvider(slug)),
           ),
         ),
         _ => const _SignDetailSkeleton(),
@@ -60,14 +60,28 @@ class SignDetailScreen extends ConsumerWidget {
   }
 }
 
-class _SignDetailBody extends StatelessWidget {
-  const _SignDetailBody({required this.detail});
+class _SignDetailBody extends ConsumerStatefulWidget {
+  const _SignDetailBody({required this.sign});
 
-  final SignDetail detail;
+  final Sign sign;
+
+  @override
+  ConsumerState<_SignDetailBody> createState() => _SignDetailBodyState();
+}
+
+class _SignDetailBodyState extends ConsumerState<_SignDetailBody> {
+  /// Showing the NSL23 signer's video instead of the hand animation.
+  bool _realSigner = false;
+  bool _slowMotion = false;
+  int _replays = 0;
 
   @override
   Widget build(BuildContext context) {
-    final sign = detail.sign;
+    final sign = widget.sign;
+    final mirror = ref.watch(mirrorSignsProvider);
+    final offline = ref.watch(isOnlineProvider).value == false;
+    final videoUrl = sign.videoUrl;
+    final letter = sign.kind == SignKind.letter;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -82,25 +96,52 @@ class _SignDetailBody extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                // Videos need a connection; the text below works offline.
-                Consumer(
-                  builder: (context, ref, _) => SignVideo(
-                    semanticLabel: 'Sign video: ${sign.name}',
-                    offline: ref.watch(isOnlineProvider).value == false,
+                if (_realSigner && videoUrl != null)
+                  // Videos need a connection; the text below works offline.
+                  SignVideo(
+                    semanticLabel: 'Video of a signer: ${sign.meaningEn}',
+                    offline: offline,
+                    initiallyMirrored: mirror,
+                    onSlowMotionChanged: (on) =>
+                        setState(() => _slowMotion = on),
+                    onReplay: () => setState(() => _replays++),
+                    video: ref.watch(signerVideoBuilderProvider)(
+                      videoUrl,
+                      slowMotion: _slowMotion,
+                      replays: _replays,
+                    ),
+                  )
+                else
+                  AspectRatio(
+                    aspectRatio: SignVideoPlayer.largeAspectRatio,
+                    child: SignAnimation(
+                      url: sign.animationUrl,
+                      label: 'Animation of the sign for ${sign.meaningEn}',
+                      mirror: mirror,
+                    ),
                   ),
-                ),
+                if (videoUrl != null) ...[
+                  const SizedBox(height: IsharaSpacing.s3),
+                  IsharaButton(
+                    label: _realSigner ? 'Show animation' : 'Watch real signer',
+                    icon: _realSigner ? IsharaIcons.hand : IsharaIcons.video,
+                    variant: IsharaButtonVariant.outlined,
+                    onPressed: () => setState(() => _realSigner = !_realSigner),
+                  ),
+                ],
                 const SizedBox(height: IsharaSpacing.s6),
                 SignMeaningSection(
-                  name: sign.name,
-                  statusLabel: sign.status.label,
-                  statusTone: sign.status.chipTone,
-                  meaning: detail.meaning,
+                  glyph: letter ? sign.glyph : null,
+                  name: letter ? sign.meaningEn : sign.title,
+                  categoryLabel: sign.category.label,
+                  meaning: sign.meaningNe,
+                  unverified: sign.verification == SignVerification.placeholder,
                 ),
                 const SizedBox(height: IsharaSpacing.s6),
-                SignHowToSection(steps: detail.steps),
-                if (detail.etiquetteTip case final tip?) ...[
+                SignHowToSection(steps: sign.howToSteps),
+                if (sign.attribution case final credit?) ...[
                   const SizedBox(height: IsharaSpacing.s6),
-                  EtiquetteTipCard(tip: tip),
+                  SignAttribution(text: credit),
                 ],
               ],
             ),
@@ -167,7 +208,10 @@ class _SignDetailSkeleton extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const SignVideoPlayer(semanticLabel: 'Sign video'),
+              const AspectRatio(
+                aspectRatio: SignVideoPlayer.largeAspectRatio,
+                child: SignAnimation(url: null, label: 'Sign animation'),
+              ),
               const SizedBox(height: IsharaSpacing.s6),
               Container(height: IsharaSpacing.s8, decoration: muted),
               const SizedBox(height: IsharaSpacing.s2),

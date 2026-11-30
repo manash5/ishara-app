@@ -7,11 +7,13 @@ import '../../../../helpers/test_hive.dart';
 
 const _signed = SignDto(
   id: 'id-1',
-  name: 'Namaste',
-  category: 'greetings',
-  status: 'learned',
-  videoUrl: 'https://cdn.test/namaste.mp4?sig=secret',
-  etiquetteTip: 'Keep eye contact.',
+  slug: 'namaste',
+  kind: 'word',
+  category: 'greeting',
+  meaningEn: 'Namaste',
+  animationUrl: 'https://cdn.test/namaste.webp?token=secret',
+  posterUrl: 'https://cdn.test/namaste-poster.webp?token=secret',
+  videoUrl: 'https://cdn.test/namaste.mp4?token=secret',
 );
 
 void main() {
@@ -26,14 +28,20 @@ void main() {
 
     expect(TestHive.instance.cache.containsKey('dictionary.signs'), isTrue);
     final entry = local.readSigns()!;
-    expect(entry.value.single, _signed.copyWith(videoUrl: null));
+    expect(
+      entry.value.single,
+      _signed.copyWith(animationUrl: null, posterUrl: null, videoUrl: null),
+    );
   });
 
-  test('never stores video URLs', () async {
+  test('never stores signed media URLs', () async {
     await local.writeSigns([_signed]);
     final raw = TestHive.instance.cache.get(SignLocalDataSource.cacheKey);
     expect('$raw', isNot(contains('cdn.test')));
-    expect(local.readSigns()!.value.single.videoUrl, isNull);
+    final cached = local.readSigns()!.value.single;
+    expect(cached.animationUrl, isNull);
+    expect(cached.posterUrl, isNull);
+    expect(cached.videoUrl, isNull);
   });
 
   test('a corrupt entry throws CacheException; clear removes it', () async {

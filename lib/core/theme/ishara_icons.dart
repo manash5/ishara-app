@@ -37,6 +37,7 @@ abstract final class IsharaIcons {
   static const IconData logOut = LucideIcons.logOut;
   static const IconData clock = LucideIcons.clock;
   static const IconData info = LucideIcons.info;
+  static const IconData video = LucideIcons.video;
   static const IconData cameraOff = LucideIcons.cameraOff;
   static const IconData scan = LucideIcons.scan;
   static const IconData flag = LucideIcons.flag;

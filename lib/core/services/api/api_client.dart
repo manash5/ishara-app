@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:dio/io.dart';
 import 'package:dio_smart_retry/dio_smart_retry.dart';
 import 'package:flutter/foundation.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
@@ -20,7 +21,13 @@ ApiClient apiClient(Ref ref) {
   final client = ApiClient(
     tokenStorage: ref.watch(tokenStorageProvider),
     adapter: ApiConfig.useMockApi
-        ? MockApiAdapter(simulation: () => ref.read(mockApiSettingsProvider))
+        ? MockApiAdapter(
+            simulation: () => ref.read(mockApiSettingsProvider),
+            signsPassthrough: ApiConfig.realSigns
+                ? IOHttpClientAdapter()
+                : null,
+            signsBaseUrl: ApiConfig.realBaseUrl,
+          )
         : null,
   );
   ref.onDispose(client.dio.close);

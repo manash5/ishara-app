@@ -1,7 +1,7 @@
 import '../../../../core/services/storage/hive_service.dart';
 import '../models/sign_dto.dart';
 
-/// The dictionary's text list, cached for offline use. Video URLs are
+/// The dictionary's text list, cached for offline use. The media URLs are
 /// short-lived signed URLs, so they are never stored. Throws
 /// `CacheException`.
 class SignLocalDataSource {
@@ -16,16 +16,16 @@ class SignLocalDataSource {
     cacheKey,
     (json) => [
       for (final s in json! as List)
-        _withoutVideo(SignDto.fromJson((s as Map).cast<String, dynamic>())),
+        SignDto.fromJson((s as Map).cast<String, dynamic>()),
     ],
   );
 
   Future<void> writeSigns(List<SignDto> signs) => _hive.putCache(cacheKey, [
-    for (final s in signs) _withoutVideo(s).toJson(),
+    for (final s in signs) _withoutUrls(s).toJson(),
   ]);
 
   Future<void> clear() => _hive.removeCache(cacheKey);
 
-  static SignDto _withoutVideo(SignDto s) =>
-      s.videoUrl == null ? s : s.copyWith(videoUrl: null);
+  static SignDto _withoutUrls(SignDto s) =>
+      s.copyWith(animationUrl: null, posterUrl: null, videoUrl: null);
 }

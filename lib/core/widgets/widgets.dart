@@ -29,6 +29,7 @@ export 'section_header.dart';
 export 'selection_card.dart';
 export 'settings_group.dart';
 export 'settings_tile.dart';
+export 'sign_animation.dart';
 export 'sign_list_tile.dart';
 export 'sign_video.dart';
 export 'sign_video_player.dart';

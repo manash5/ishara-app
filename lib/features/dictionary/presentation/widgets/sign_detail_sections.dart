@@ -15,20 +15,31 @@ const signStepsPendingVerification =
 // TODO(tokens): Figma's 24dp step-number circle has no IsharaSizes token.
 const double _stepBadge = 24;
 
-/// Figma `meaning` (12:1162): headline + status chip, then the description.
+/// Label of the chip on signs whose text isn't checked against the NDFN
+/// dictionary yet (`verification == placeholder`).
+const unverifiedChipLabel = 'Unverified';
+
+/// Figma `meaning` (12:1162): the letter's glyph (letters only), headline +
+/// chips (category, "Unverified"), then the description.
 class SignMeaningSection extends StatelessWidget {
   const SignMeaningSection({
     super.key,
     required this.name,
-    required this.statusLabel,
-    required this.statusTone,
+    required this.categoryLabel,
     required this.meaning,
+    this.glyph,
+    this.unverified = false,
   });
 
   final String name;
-  final String statusLabel;
-  final IsharaChipTone statusTone;
+  final String categoryLabel;
   final String? meaning;
+
+  /// The Devanagari letter, shown large in Anek Devanagari.
+  final String? glyph;
+
+  /// Shows the "Unverified" chip.
+  final bool unverified;
 
   @override
   Widget build(BuildContext context) {
@@ -37,6 +48,12 @@ class SignMeaningSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        if (glyph case final g?)
+          Text(
+            g,
+            semanticsLabel: 'Letter $g',
+            style: s.glyph.copyWith(color: c.textPrimary),
+          ),
         Wrap(
           spacing: IsharaSpacing.s2,
           runSpacing: IsharaSpacing.s1,
@@ -49,7 +66,12 @@ class SignMeaningSection extends StatelessWidget {
                 style: s.headlineSmall.copyWith(color: c.textPrimary),
               ),
             ),
-            IsharaChip(label: statusLabel, tone: statusTone),
+            IsharaChip(label: categoryLabel, tone: IsharaChipTone.neutral),
+            if (unverified)
+              const IsharaChip(
+                label: unverifiedChipLabel,
+                tone: IsharaChipTone.accent,
+              ),
           ],
         ),
         const SizedBox(height: IsharaSpacing.s2),
@@ -125,51 +147,20 @@ class SignHowToSection extends StatelessWidget {
   }
 }
 
-/// Figma `etiquetteTip` (12:1184): accent/subtle card with a lightbulb.
-class EtiquetteTipCard extends StatelessWidget {
-  const EtiquetteTipCard({super.key, required this.tip});
+/// Where the sign media comes from (e.g. the NSL23 dataset credit, CC BY 4.0).
+class SignAttribution extends StatelessWidget {
+  const SignAttribution({super.key, required this.text});
 
-  final String tip;
+  final String text;
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
     final s = context.textStyles;
     return Semantics(
-      container: true,
-      label: 'Etiquette. $tip',
+      label: 'Credit. $text',
       excludeSemantics: true,
-      child: Container(
-        padding: const EdgeInsets.all(IsharaSpacing.cardPadding),
-        decoration: BoxDecoration(
-          color: c.accentSubtle,
-          borderRadius: IsharaRadius.brLg,
-        ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Icon(
-              IsharaIcons.lightbulb,
-              size: IsharaSizes.iconMd,
-              color: c.accentText,
-            ),
-            const SizedBox(width: IsharaSpacing.s3),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Etiquette',
-                    style: s.labelLarge.copyWith(color: c.accentText),
-                  ),
-                  const SizedBox(height: IsharaSizes.titleGap),
-                  Text(tip, style: s.bodySmall.copyWith(color: c.accentText)),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
+      child: Text(text, style: s.bodySmall.copyWith(color: c.textSecondary)),
     );
   }
 }

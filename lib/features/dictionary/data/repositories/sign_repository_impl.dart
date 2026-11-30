@@ -19,59 +19,35 @@ class SignRepositoryImpl implements SignRepository {
   final SignLocalDataSource _local;
 
   @override
-  Stream<Result<List<Sign>>> watchSigns() async* {
-    final cached = await _readCache();
-    if (cached != null) yield Ok(_toEntities(cached));
+  Stream<Result<List<Sign>>> watchSigns({SignKind? kind}) async* {
+    final cached = (await _readCache())
+        ?.where((s) => kind == null || s.kind == kind.name)
+        .toList();
+    if (cached != null) yield* _entities(cached);
 
-    final fresh = await guard(_remote.fetchAll);
+    final fresh = await guard(() => _remote.fetchAll(kind: kind));
     switch (fresh) {
       case Ok(:final value):
-        // A failed cache write must not hide fresh data.
-        await guard(() => _local.writeSigns(value));
-        yield Ok(_toEntities(value));
+        // Only the unfiltered list is cached, and a failed cache write must
+        // not hide fresh data.
+        if (kind == null) await guard(() => _local.writeSigns(value));
+        yield* _entities(value);
       case Err(:final failure):
         if (cached == null) yield Err(failure);
     }
   }
 
   @override
-  Future<Result<List<Sign>>> searchSigns({
-    String query = '',
-    SignCategory? category,
-  }) async {
-    final search = query.trim();
-    final remote = await guard(
-      () => _remote.fetchAll(category: category?.name, search: search),
-    );
-    if (remote case Err(failure: NetworkFailure())) {
-      final cached = await _readCache();
-      if (cached != null) {
-        final needle = search.toLowerCase();
-        return Ok([
-          for (final s in _toEntities(cached))
-            if ((category == null || s.category == category) &&
-                s.name.toLowerCase().contains(needle))
-              s,
-        ]);
-      }
-    }
-    return switch (remote) {
-      Ok(:final value) => Ok(_toEntities(value)),
-      Err(:final failure) => Err(failure),
-    };
-  }
-
-  @override
-  Stream<Result<Sign>> watchSign(String signId) async* {
+  Stream<Result<Sign>> watchSign(String slug) async* {
     final cached = (await _readCache())
-        ?.where((s) => s.id == signId)
+        ?.where((s) => s.slug == slug)
         .firstOrNull;
-    if (cached != null) yield Ok(cached.toEntity());
+    if (cached != null) yield* _entity(cached);
 
-    final fresh = await guard(() => _remote.fetchSign(signId));
+    final fresh = await guard(() => _remote.fetchSign(slug));
     switch (fresh) {
       case Ok(:final value):
-        yield Ok(value.toEntity());
+        yield* _entity(value);
       // The server no longer has it: say so even after a cached entry.
       case Err(failure: final NotFoundFailure failure):
         yield Err(failure);
@@ -84,9 +60,14 @@ class SignRepositoryImpl implements SignRepository {
   Future<List<SignDto>?> _readCache() async =>
       (await guard(() async => _local.readSigns()?.value)).valueOrNull;
 
-  static List<Sign> _toEntities(List<SignDto> dtos) => [
-    for (final s in dtos) s.toEntity(),
-  ];
+  /// [dtos] as entities; a sign the app can't map is an [Err], not a throw.
+  Stream<Result<List<Sign>>> _entities(List<SignDto> dtos) async* {
+    yield guardSync(() => [for (final s in dtos) s.toEntity()]);
+  }
+
+  Stream<Result<Sign>> _entity(SignDto dto) async* {
+    yield guardSync(dto.toEntity);
+  }
 }
 
 @Riverpod(keepAlive: true)

@@ -51,6 +51,10 @@ class SignVideoPlayer extends StatelessWidget {
   // Figma frames the placeholder art was drawn on.
   static const double _largeWidth = 364;
   static const double _largeHeight = 272;
+
+  /// Aspect ratio of the large frame (Figma media, 364 × 272); other media
+  /// shown in its place (e.g. a `SignAnimation`) uses it too.
+  static const double largeAspectRatio = _largeWidth / _largeHeight;
   static const double _tileWidth = 170;
   static const double _tileHeight = 148;
 

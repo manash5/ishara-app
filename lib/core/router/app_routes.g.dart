@@ -18,6 +18,7 @@ List<RouteBase> get $appRoutes => [
   $cameraCheckRoute,
   $appShellRoute,
   $settingsRoute,
+  $creditsRoute,
   $practiceRoute,
   $lessonRoute,
   $lessonCompleteRoute,
@@ -285,7 +286,7 @@ RouteBase get $appShellRoute => StatefulShellRouteData.$route(
           factory: $DictionaryRoute._fromState,
           routes: [
             GoRouteData.$route(
-              path: ':signId',
+              path: ':slug',
               hasOverriddenOnExit: false,
               factory: $SignDetailRoute._fromState,
             ),
@@ -361,13 +362,13 @@ mixin $DictionaryRoute on GoRouteData {
 
 mixin $SignDetailRoute on GoRouteData {
   static SignDetailRoute _fromState(GoRouterState state) =>
-      SignDetailRoute(signId: state.pathParameters['signId']!);
+      SignDetailRoute(slug: state.pathParameters['slug']!);
 
   SignDetailRoute get _self => this as SignDetailRoute;
 
   @override
   String get location =>
-      GoRouteData.$location('/dictionary/${Uri.encodeComponent(_self.signId)}');
+      GoRouteData.$location('/dictionary/${Uri.encodeComponent(_self.slug)}');
 
   @override
   void go(BuildContext context) => context.go(location);
@@ -435,6 +436,33 @@ mixin $SettingsRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/settings');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+RouteBase get $creditsRoute => GoRouteData.$route(
+  path: '/settings/credits',
+  hasOverriddenOnExit: false,
+  parentNavigatorKey: CreditsRoute.$parentNavigatorKey,
+  factory: $CreditsRoute._fromState,
+);
+
+mixin $CreditsRoute on GoRouteData {
+  static CreditsRoute _fromState(GoRouterState state) => const CreditsRoute();
+
+  @override
+  String get location => GoRouteData.$location('/settings/credits');
 
   @override
   void go(BuildContext context) => context.go(location);

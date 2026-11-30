@@ -16,6 +16,7 @@ class SignListTile extends StatelessWidget {
     this.statusLabel,
     this.statusTone = IsharaChipTone.success,
     this.thumbnailIcon = IsharaIcons.hand,
+    this.thumbnail,
   });
 
   final String title;
@@ -26,6 +27,10 @@ class SignListTile extends StatelessWidget {
   final String? statusLabel;
   final IsharaChipTone statusTone;
   final IconData thumbnailIcon;
+
+  /// Replaces the lavender icon box, e.g. a `SignAnimation` poster of the
+  /// same [IsharaSizes.signThumb] size.
+  final Widget? thumbnail;
 
   @override
   Widget build(BuildContext context) {
@@ -56,19 +61,20 @@ class SignListTile extends StatelessWidget {
                 ),
                 child: Row(
                   children: [
-                    Container(
-                      width: IsharaSizes.signThumb,
-                      height: IsharaSizes.signThumb,
-                      decoration: BoxDecoration(
-                        color: c.funLavenderSubtle,
-                        borderRadius: IsharaRadius.brMd,
-                      ),
-                      child: Icon(
-                        thumbnailIcon,
-                        size: IsharaSizes.signThumbIcon,
-                        color: c.textSecondary,
-                      ),
-                    ),
+                    thumbnail ??
+                        Container(
+                          width: IsharaSizes.signThumb,
+                          height: IsharaSizes.signThumb,
+                          decoration: BoxDecoration(
+                            color: c.funLavenderSubtle,
+                            borderRadius: IsharaRadius.brMd,
+                          ),
+                          child: Icon(
+                            thumbnailIcon,
+                            size: IsharaSizes.signThumbIcon,
+                            color: c.textSecondary,
+                          ),
+                        ),
                     const SizedBox(width: IsharaSpacing.s3),
                     Expanded(
                       child: Column(

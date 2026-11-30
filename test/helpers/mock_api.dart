@@ -94,6 +94,12 @@ abstract final class FixtureIds {
   static const thankYou = '9010db34-4029-511e-bbed-d00a6b244f75';
   static const sorry = '386bd0e8-8cf0-51ae-8f63-59b5e755b82b';
   static const please = '1b0bf8c5-93aa-5fd0-82a0-882635a496c3';
+
+  /// Sign slugs (`GET /signs/:slug`).
+  static const namasteSlug = 'namaste';
+  static const thankYouSlug = 'thank_you';
+  static const sorrySlug = 'sorry';
+  static const pleaseSlug = 'please';
 }
 
 /// Lets mock API requests finish. Dio schedules zero-length timers, which a

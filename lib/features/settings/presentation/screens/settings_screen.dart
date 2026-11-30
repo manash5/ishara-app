@@ -164,6 +164,11 @@ class SettingsScreen extends ConsumerWidget {
                   value: values.language,
                   onTap: () => _comingSoon(context),
                 ),
+                SettingsTile(
+                  icon: IsharaIcons.info,
+                  label: 'Credits',
+                  onTap: () => const CreditsRoute().push<void>(context),
+                ),
               ],
             ),
             const SizedBox(height: IsharaSpacing.s6),

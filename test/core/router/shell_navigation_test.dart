@@ -56,7 +56,7 @@ void main() {
     ) async {
       await pumpShell(tester);
       await tapAndSettle(tester, tab('Dictionary'));
-      await tapAndSettle(tester, find.text('Namaste').first);
+      await tapAndSettle(tester, find.text('अ').first);
       expect(find.byType(SignDetailScreen), findsOneWidget);
       expect(find.byType(IsharaBottomBar), findsOneWidget);
 
