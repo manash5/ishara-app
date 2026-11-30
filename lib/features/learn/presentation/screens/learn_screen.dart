@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/offline/offline_media.dart';
 import '../../../../core/theme/theme.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../../profile/presentation/providers/profile_provider.dart';
@@ -31,7 +32,8 @@ class LearnScreen extends ConsumerWidget {
       case PathNodeState.current ||
               PathNodeState.completed ||
               PathNodeState.review
-          when ref.read(isOnlineProvider).value == false:
+          when ref.read(isOnlineProvider).value == false &&
+              !ref.read(offlineMediaProvider).hasLesson(stop.lessonId):
         IsharaSnackbar.show(
           context,
           message: offlineLessonMessage,

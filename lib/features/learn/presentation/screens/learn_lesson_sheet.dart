@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/offline/offline_media.dart';
 import '../../../../core/router/app_routes.dart';
 import '../../../../core/theme/theme.dart';
 import '../../../../core/widgets/widgets.dart';
@@ -62,7 +63,10 @@ class LearnLessonSheet extends StatelessWidget {
             // Lessons need sign videos, so they need a connection.
             Consumer(
               builder: (context, ref, _) {
-                final offline = ref.watch(isOnlineProvider).value == false;
+                // Offline, only the bundled starter lessons can start.
+                final offline =
+                    ref.watch(isOnlineProvider).value == false &&
+                    !ref.watch(offlineMediaProvider).hasLesson(lessonId);
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [

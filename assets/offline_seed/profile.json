@@ -1,0 +1,34 @@
+{
+  "id": "00000000-0000-4000-8000-0000000d3e01",
+  "email": "demo@ishara.local",
+  "displayName": "Demo learner",
+  "avatarUrl": null,
+  "joinedAt": "2026-11-01T06:00:00.000Z",
+  "onboardingDone": true,
+  "dailyGoalMinutes": 10,
+  "dominantHand": "right",
+  "timezone": "Asia/Kathmandu",
+  "stats": {
+    "totalXp": 0,
+    "weeklyXp": 0,
+    "streakDays": 0,
+    "longestStreakDays": 0,
+    "streakFreezes": 0,
+    "hearts": 5,
+    "maxHearts": 5,
+    "heartsRefillAt": null,
+    "signsLearned": 0,
+    "cameraAccuracy": 0,
+    "weekStart": "2026-11-16",
+    "weekXp": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "todayIndex": 6
+  }
+}

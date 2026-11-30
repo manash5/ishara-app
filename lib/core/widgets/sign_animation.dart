@@ -22,10 +22,15 @@ class SignAnimation extends StatelessWidget {
     this.mirror = false,
     this.borderRadius,
     this.cacheManager,
+    this.asset,
   });
 
   /// Signed media URL, or null when the sign has none yet.
   final String? url;
+
+  /// The same media bundled in the app (offline starter pack), shown when
+  /// there is no [url] (offline, backend not running) or it fails to load.
+  final String? asset;
 
   /// Read by screen readers, e.g. "Animation of the sign for ka".
   final String label;
@@ -52,8 +57,15 @@ class SignAnimation extends StatelessWidget {
     final radius =
         borderRadius ?? (_thumbnail ? IsharaRadius.brMd : IsharaRadius.brXl);
     final placeholder = _Placeholder(thumbnail: _thumbnail);
-    final image = url == null
+    final bundled = asset == null
         ? placeholder
+        : Image.asset(
+            asset!,
+            fit: BoxFit.contain,
+            errorBuilder: (_, _, _) => placeholder,
+          );
+    final image = url == null
+        ? bundled
         : CachedNetworkImage(
             imageUrl: url!,
             cacheKey: cacheKeyFor(url!),
@@ -62,8 +74,8 @@ class SignAnimation extends StatelessWidget {
             fadeInDuration: MediaQuery.disableAnimationsOf(context)
                 ? Duration.zero
                 : IsharaMotion.fast,
-            placeholder: (_, _) => placeholder,
-            errorWidget: (_, _, _) => placeholder,
+            placeholder: (_, _) => bundled,
+            errorWidget: (_, _, _) => bundled,
           );
 
     final framed = ClipRRect(

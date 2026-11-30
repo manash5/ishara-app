@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/offline/offline_media.dart';
 import '../../../../core/router/app_routes.dart';
 import '../../../../core/theme/theme.dart';
 import '../../../../core/widgets/widgets.dart';
@@ -33,10 +34,12 @@ class LessonPlayerScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final provider = lessonPlayerProvider(lessonId);
-    // Lessons need sign videos: don't start one offline. A drop mid-lesson
-    // doesn't interrupt it (the completion is queued).
+    // Lessons need sign media: offline, only the bundled starter lessons can
+    // start. A drop mid-lesson doesn't interrupt it (the completion is
+    // queued).
     if (ref.watch(isOnlineProvider).value == false &&
-        !ref.read(provider.exists)) {
+        !ref.read(provider.exists) &&
+        !ref.watch(offlineMediaProvider).hasLesson(lessonId)) {
       return const _OfflineBlocked();
     }
     final lesson = ref.watch(lessonProvider(lessonId));
@@ -70,6 +73,7 @@ class LessonPlayerScreen extends ConsumerWidget {
       builder: (context) => LessonSigns(
         signs: lesson.requireValue.signs,
         mirror: ref.watch(mirrorSignsProvider),
+        media: ref.watch(offlineMediaProvider),
         child: _PlayerPage(
           state: state,
           controller: _PlayerController(

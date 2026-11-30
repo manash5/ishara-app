@@ -2,10 +2,15 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../../../core/config/game_rules.dart';
+import '../../../../core/error/failure.dart';
+import '../../../../core/error/result.dart';
+import '../../../learn/data/repositories/path_repository_impl.dart';
+import '../../../learn/presentation/providers/learn_path_provider.dart';
 import '../../../profile/presentation/providers/profile_provider.dart';
 import '../../data/repositories/lesson_repository_impl.dart';
 import '../../domain/entities/lesson.dart';
 import '../../domain/entities/lesson_result.dart';
+import '../../domain/provisional_result.dart';
 import '../../domain/usecases/complete_lesson.dart';
 import '../../domain/usecases/get_lesson.dart';
 
@@ -52,8 +57,10 @@ class LatestLessonResult extends _$LatestLessonResult {
 
 /// What the server awarded for the finished lesson
 /// (`POST /lessons/:id/complete`, idempotent on `clientEventId`). Offline or
-/// on a server error, the attempt is queued for `POST /progress/sync` and
-/// this fails; Try again resends the same `clientEventId`.
+/// on a server error the attempt is queued for `POST /progress/sync`: the
+/// learner then sees a provisional result from the same rules, and the
+/// lesson is marked completed in the cached roadmap so the next one opens.
+/// Other failures are errors (Try again resends the same `clientEventId`).
 @riverpod
 Future<LessonResult> lessonResult(Ref ref, String lessonId) async {
   final attempt =
@@ -69,9 +76,37 @@ Future<LessonResult> lessonResult(Ref ref, String lessonId) async {
       );
   // Read before the request: the keepAlive notifier outlives this provider.
   final latest = ref.read(latestLessonResultProvider.notifier);
-  final result = (await CompleteLesson(ref.watch(lessonRepositoryProvider))(
+  final completed = await CompleteLesson(ref.watch(lessonRepositoryProvider))(
     attempt,
-  )).getOrThrow();
+  );
+  final LessonResult result;
+  switch (completed) {
+    case Ok(:final value):
+      result = value;
+    case Err(failure: final failure && (NetworkFailure() || ServerFailure())):
+      // Queued for sync: carry on offline with the cached lesson (the
+      // offline starter lessons are always cached). Without one there is
+      // nothing to show, so it stays an error the learner can retry.
+      final cached = await ref
+          .read(lessonRepositoryProvider)
+          .watchLesson(lessonId)
+          .first;
+      final lesson = switch (cached) {
+        Ok(:final value) => value,
+        Err() => throw failure,
+      };
+      final stats = ref.read(userProfileProvider).value?.stats;
+      result = provisionalLessonResult(
+        lesson: lesson,
+        attempt: attempt,
+        streakDays: stats?.streakDays ?? 0,
+        heartsBefore: stats?.hearts ?? GameRules.maxHearts,
+      );
+      await ref.read(pathRepositoryProvider).markCompletedLocally(lessonId);
+      ref.invalidate(learnPathProvider);
+    case Err(:final failure):
+      throw failure;
+  }
   latest.record(result);
   return result;
 }

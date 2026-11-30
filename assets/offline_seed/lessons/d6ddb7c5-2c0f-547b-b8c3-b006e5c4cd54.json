@@ -1,0 +1,266 @@
+{
+  "lesson": {
+    "id": "d6ddb7c5-2c0f-547b-b8c3-b006e5c4cd54",
+    "unitId": "7bd25ae1-e652-5ce7-beea-12a8581d29fe",
+    "title": "उ ऊ ऋ",
+    "kind": "lesson",
+    "state": "locked",
+    "signCount": 3,
+    "minutes": 5
+  },
+  "exercises": [
+    {
+      "signId": "4109cdb1-f0e9-44c2-84b9-728f103b80b6",
+      "signSlug": "u",
+      "type": "watch",
+      "title": "उ  u",
+      "description": null,
+      "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+      "verified": false
+    },
+    {
+      "signId": "a9f7478e-3da3-4078-bc0d-eb82eefb9d67",
+      "signSlug": "uu",
+      "type": "watch",
+      "title": "ऊ  ū",
+      "description": null,
+      "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+      "verified": false
+    },
+    {
+      "signId": "b98af8b9-ccdb-4f7f-9f04-13944f10050e",
+      "signSlug": "ri",
+      "type": "watch",
+      "title": "ऋ  ṛ",
+      "description": null,
+      "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+      "verified": false
+    },
+    {
+      "signId": "a9f7478e-3da3-4078-bc0d-eb82eefb9d67",
+      "signSlug": "uu",
+      "type": "recognise",
+      "options": [
+        "ऋ  ṛ",
+        "इ  i",
+        "ऊ  ū",
+        "उ  u"
+      ],
+      "optionSlugs": [
+        "ri",
+        "i",
+        "uu",
+        "u"
+      ],
+      "answerIndex": 2
+    },
+    {
+      "signId": "4109cdb1-f0e9-44c2-84b9-728f103b80b6",
+      "signSlug": "u",
+      "type": "recognise",
+      "options": [
+        "उ  u",
+        "ऊ  ū",
+        "ऋ  ṛ",
+        "अ  a"
+      ],
+      "optionSlugs": [
+        "u",
+        "uu",
+        "ri",
+        "a"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "signId": "b98af8b9-ccdb-4f7f-9f04-13944f10050e",
+      "signSlug": "ri",
+      "type": "recognise",
+      "options": [
+        "ऋ  ṛ",
+        "उ  u",
+        "ऊ  ū",
+        "अ  a"
+      ],
+      "optionSlugs": [
+        "ri",
+        "u",
+        "uu",
+        "a"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "signId": "4109cdb1-f0e9-44c2-84b9-728f103b80b6",
+      "signSlug": "u",
+      "type": "pickSign",
+      "meaning": "उ  u",
+      "optionSlugs": [
+        "uu",
+        "a",
+        "ri",
+        "u"
+      ],
+      "answerIndex": 3,
+      "optionCount": 4
+    },
+    {
+      "signId": "b98af8b9-ccdb-4f7f-9f04-13944f10050e",
+      "signSlug": "ri",
+      "type": "pickSign",
+      "meaning": "ऋ  ṛ",
+      "optionSlugs": [
+        "i",
+        "u",
+        "uu",
+        "ri"
+      ],
+      "answerIndex": 3,
+      "optionCount": 4
+    },
+    {
+      "signId": "a9f7478e-3da3-4078-bc0d-eb82eefb9d67",
+      "signSlug": "uu",
+      "type": "pickSign",
+      "meaning": "ऊ  ū",
+      "optionSlugs": [
+        "ri",
+        "ii",
+        "u",
+        "uu"
+      ],
+      "answerIndex": 3,
+      "optionCount": 4
+    },
+    {
+      "signId": "4109cdb1-f0e9-44c2-84b9-728f103b80b6",
+      "signSlug": "u",
+      "type": "matchPairs",
+      "words": [
+        "उ  u",
+        "ऊ  ū",
+        "ऋ  ṛ"
+      ],
+      "optionSlugs": [
+        "u",
+        "uu",
+        "ri"
+      ],
+      "videoOrder": [
+        0,
+        2,
+        1
+      ]
+    }
+  ],
+  "signs": [
+    {
+      "id": "da9280ff-1d17-41ef-8b41-b6d88b7b9ac0",
+      "slug": "a",
+      "kind": "letter",
+      "category": "vowel",
+      "letterGroup": "vowel",
+      "glyph": "अ",
+      "meaningEn": "a",
+      "meaningNe": null,
+      "howTo": null,
+      "recognitionMethod": "none",
+      "recognitionKey": "a",
+      "verification": "placeholder",
+      "attribution": "NSL23 dataset – Sunuwar, Borah & Kharga (2024), Data in Brief 53:110080, doi:10.1016/j.dib.2024.110080, CC BY 4.0",
+      "animationUrl": null,
+      "posterUrl": null,
+      "videoUrl": null
+    },
+    {
+      "id": "159aab38-e5ae-4634-b887-af887354f07e",
+      "slug": "i",
+      "kind": "letter",
+      "category": "vowel",
+      "letterGroup": "vowel",
+      "glyph": "इ",
+      "meaningEn": "i",
+      "meaningNe": null,
+      "howTo": null,
+      "recognitionMethod": "none",
+      "recognitionKey": "i",
+      "verification": "placeholder",
+      "attribution": "NSL23 dataset – Sunuwar, Borah & Kharga (2024), Data in Brief 53:110080, doi:10.1016/j.dib.2024.110080, CC BY 4.0",
+      "animationUrl": null,
+      "posterUrl": null,
+      "videoUrl": null
+    },
+    {
+      "id": "cbb5c3e7-ac99-4540-83cc-26117cb64810",
+      "slug": "ii",
+      "kind": "letter",
+      "category": "vowel",
+      "letterGroup": "vowel",
+      "glyph": "ई",
+      "meaningEn": "ī",
+      "meaningNe": null,
+      "howTo": null,
+      "recognitionMethod": "none",
+      "recognitionKey": "ii",
+      "verification": "placeholder",
+      "attribution": "NSL23 dataset – Sunuwar, Borah & Kharga (2024), Data in Brief 53:110080, doi:10.1016/j.dib.2024.110080, CC BY 4.0",
+      "animationUrl": null,
+      "posterUrl": null,
+      "videoUrl": null
+    },
+    {
+      "id": "b98af8b9-ccdb-4f7f-9f04-13944f10050e",
+      "slug": "ri",
+      "kind": "letter",
+      "category": "vowel",
+      "letterGroup": "vowel",
+      "glyph": "ऋ",
+      "meaningEn": "ṛ",
+      "meaningNe": null,
+      "howTo": null,
+      "recognitionMethod": "none",
+      "recognitionKey": "ri",
+      "verification": "placeholder",
+      "attribution": "NSL23 dataset – Sunuwar, Borah & Kharga (2024), Data in Brief 53:110080, doi:10.1016/j.dib.2024.110080, CC BY 4.0",
+      "animationUrl": null,
+      "posterUrl": null,
+      "videoUrl": null
+    },
+    {
+      "id": "4109cdb1-f0e9-44c2-84b9-728f103b80b6",
+      "slug": "u",
+      "kind": "letter",
+      "category": "vowel",
+      "letterGroup": "vowel",
+      "glyph": "उ",
+      "meaningEn": "u",
+      "meaningNe": null,
+      "howTo": null,
+      "recognitionMethod": "none",
+      "recognitionKey": "u",
+      "verification": "placeholder",
+      "attribution": "NSL23 dataset – Sunuwar, Borah & Kharga (2024), Data in Brief 53:110080, doi:10.1016/j.dib.2024.110080, CC BY 4.0",
+      "animationUrl": null,
+      "posterUrl": null,
+      "videoUrl": null
+    },
+    {
+      "id": "a9f7478e-3da3-4078-bc0d-eb82eefb9d67",
+      "slug": "uu",
+      "kind": "letter",
+      "category": "vowel",
+      "letterGroup": "vowel",
+      "glyph": "ऊ",
+      "meaningEn": "ū",
+      "meaningNe": null,
+      "howTo": null,
+      "recognitionMethod": "none",
+      "recognitionKey": "uu",
+      "verification": "placeholder",
+      "attribution": "NSL23 dataset – Sunuwar, Borah & Kharga (2024), Data in Brief 53:110080, doi:10.1016/j.dib.2024.110080, CC BY 4.0",
+      "animationUrl": null,
+      "posterUrl": null,
+      "videoUrl": null
+    }
+  ]
+}

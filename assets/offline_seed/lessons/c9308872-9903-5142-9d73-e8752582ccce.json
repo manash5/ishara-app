@@ -1,0 +1,271 @@
+{
+  "lesson": {
+    "id": "c9308872-9903-5142-9d73-e8752582ccce",
+    "unitId": "7bd25ae1-e652-5ce7-beea-12a8581d29fe",
+    "title": "अ आ इ ई",
+    "kind": "lesson",
+    "state": "current",
+    "signCount": 4,
+    "minutes": 5
+  },
+  "exercises": [
+    {
+      "signId": "da9280ff-1d17-41ef-8b41-b6d88b7b9ac0",
+      "signSlug": "a",
+      "type": "watch",
+      "title": "अ  a",
+      "description": null,
+      "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+      "verified": false
+    },
+    {
+      "signId": "b132af3c-d117-49d7-a157-5371497b268b",
+      "signSlug": "aa",
+      "type": "watch",
+      "title": "आ  ā",
+      "description": null,
+      "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+      "verified": false
+    },
+    {
+      "signId": "159aab38-e5ae-4634-b887-af887354f07e",
+      "signSlug": "i",
+      "type": "watch",
+      "title": "इ  i",
+      "description": null,
+      "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+      "verified": false
+    },
+    {
+      "signId": "cbb5c3e7-ac99-4540-83cc-26117cb64810",
+      "signSlug": "ii",
+      "type": "watch",
+      "title": "ई  ī",
+      "description": null,
+      "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
+      "verified": false
+    },
+    {
+      "signId": "159aab38-e5ae-4634-b887-af887354f07e",
+      "signSlug": "i",
+      "type": "recognise",
+      "options": [
+        "आ  ā",
+        "इ  i",
+        "अ  a",
+        "ई  ī"
+      ],
+      "optionSlugs": [
+        "aa",
+        "i",
+        "a",
+        "ii"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "signId": "cbb5c3e7-ac99-4540-83cc-26117cb64810",
+      "signSlug": "ii",
+      "type": "recognise",
+      "options": [
+        "इ  i",
+        "आ  ā",
+        "ई  ī",
+        "अ  a"
+      ],
+      "optionSlugs": [
+        "i",
+        "aa",
+        "ii",
+        "a"
+      ],
+      "answerIndex": 2
+    },
+    {
+      "signId": "da9280ff-1d17-41ef-8b41-b6d88b7b9ac0",
+      "signSlug": "a",
+      "type": "recognise",
+      "options": [
+        "अ  a",
+        "ई  ī",
+        "आ  ā",
+        "इ  i"
+      ],
+      "optionSlugs": [
+        "a",
+        "ii",
+        "aa",
+        "i"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "signId": "b132af3c-d117-49d7-a157-5371497b268b",
+      "signSlug": "aa",
+      "type": "recognise",
+      "options": [
+        "इ  i",
+        "ई  ī",
+        "अ  a",
+        "आ  ā"
+      ],
+      "optionSlugs": [
+        "i",
+        "ii",
+        "a",
+        "aa"
+      ],
+      "answerIndex": 3
+    },
+    {
+      "signId": "159aab38-e5ae-4634-b887-af887354f07e",
+      "signSlug": "i",
+      "type": "pickSign",
+      "meaning": "इ  i",
+      "optionSlugs": [
+        "aa",
+        "a",
+        "ii",
+        "i"
+      ],
+      "answerIndex": 3,
+      "optionCount": 4
+    },
+    {
+      "signId": "da9280ff-1d17-41ef-8b41-b6d88b7b9ac0",
+      "signSlug": "a",
+      "type": "pickSign",
+      "meaning": "अ  a",
+      "optionSlugs": [
+        "a",
+        "ii",
+        "i",
+        "aa"
+      ],
+      "answerIndex": 0,
+      "optionCount": 4
+    },
+    {
+      "signId": "cbb5c3e7-ac99-4540-83cc-26117cb64810",
+      "signSlug": "ii",
+      "type": "pickSign",
+      "meaning": "ई  ī",
+      "optionSlugs": [
+        "a",
+        "aa",
+        "ii",
+        "i"
+      ],
+      "answerIndex": 2,
+      "optionCount": 4
+    },
+    {
+      "signId": "b132af3c-d117-49d7-a157-5371497b268b",
+      "signSlug": "aa",
+      "type": "pickSign",
+      "meaning": "आ  ā",
+      "optionSlugs": [
+        "aa",
+        "ii",
+        "a",
+        "i"
+      ],
+      "answerIndex": 0,
+      "optionCount": 4
+    },
+    {
+      "signId": "b132af3c-d117-49d7-a157-5371497b268b",
+      "signSlug": "aa",
+      "type": "matchPairs",
+      "words": [
+        "आ  ā",
+        "इ  i",
+        "ई  ī"
+      ],
+      "optionSlugs": [
+        "aa",
+        "i",
+        "ii"
+      ],
+      "videoOrder": [
+        0,
+        2,
+        1
+      ]
+    }
+  ],
+  "signs": [
+    {
+      "id": "da9280ff-1d17-41ef-8b41-b6d88b7b9ac0",
+      "slug": "a",
+      "kind": "letter",
+      "category": "vowel",
+      "letterGroup": "vowel",
+      "glyph": "अ",
+      "meaningEn": "a",
+      "meaningNe": null,
+      "howTo": null,
+      "recognitionMethod": "none",
+      "recognitionKey": "a",
+      "verification": "placeholder",
+      "attribution": "NSL23 dataset – Sunuwar, Borah & Kharga (2024), Data in Brief 53:110080, doi:10.1016/j.dib.2024.110080, CC BY 4.0",
+      "animationUrl": null,
+      "posterUrl": null,
+      "videoUrl": null
+    },
+    {
+      "id": "b132af3c-d117-49d7-a157-5371497b268b",
+      "slug": "aa",
+      "kind": "letter",
+      "category": "vowel",
+      "letterGroup": "vowel",
+      "glyph": "आ",
+      "meaningEn": "ā",
+      "meaningNe": null,
+      "howTo": null,
+      "recognitionMethod": "none",
+      "recognitionKey": "aa",
+      "verification": "placeholder",
+      "attribution": "NSL23 dataset – Sunuwar, Borah & Kharga (2024), Data in Brief 53:110080, doi:10.1016/j.dib.2024.110080, CC BY 4.0",
+      "animationUrl": null,
+      "posterUrl": null,
+      "videoUrl": null
+    },
+    {
+      "id": "159aab38-e5ae-4634-b887-af887354f07e",
+      "slug": "i",
+      "kind": "letter",
+      "category": "vowel",
+      "letterGroup": "vowel",
+      "glyph": "इ",
+      "meaningEn": "i",
+      "meaningNe": null,
+      "howTo": null,
+      "recognitionMethod": "none",
+      "recognitionKey": "i",
+      "verification": "placeholder",
+      "attribution": "NSL23 dataset – Sunuwar, Borah & Kharga (2024), Data in Brief 53:110080, doi:10.1016/j.dib.2024.110080, CC BY 4.0",
+      "animationUrl": null,
+      "posterUrl": null,
+      "videoUrl": null
+    },
+    {
+      "id": "cbb5c3e7-ac99-4540-83cc-26117cb64810",
+      "slug": "ii",
+      "kind": "letter",
+      "category": "vowel",
+      "letterGroup": "vowel",
+      "glyph": "ई",
+      "meaningEn": "ī",
+      "meaningNe": null,
+      "howTo": null,
+      "recognitionMethod": "none",
+      "recognitionKey": "ii",
+      "verification": "placeholder",
+      "attribution": "NSL23 dataset – Sunuwar, Borah & Kharga (2024), Data in Brief 53:110080, doi:10.1016/j.dib.2024.110080, CC BY 4.0",
+      "animationUrl": null,
+      "posterUrl": null,
+      "videoUrl": null
+    }
+  ]
+}

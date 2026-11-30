@@ -1,0 +1,459 @@
+{
+  "units": [
+    {
+      "id": "7bd25ae1-e652-5ce7-beea-12a8581d29fe",
+      "number": 1,
+      "title": "Vowels",
+      "color": "teal",
+      "learnedCount": 0,
+      "totalCount": 13,
+      "stops": [
+        {
+          "id": "c9308872-9903-5142-9d73-e8752582ccce",
+          "type": "lesson",
+          "state": "current",
+          "title": "अ आ इ ई",
+          "lesson": {
+            "id": "c9308872-9903-5142-9d73-e8752582ccce",
+            "unitId": "7bd25ae1-e652-5ce7-beea-12a8581d29fe",
+            "title": "अ आ इ ई",
+            "kind": "lesson",
+            "state": "current",
+            "signCount": 4,
+            "minutes": 5
+          }
+        },
+        {
+          "id": "d6ddb7c5-2c0f-547b-b8c3-b006e5c4cd54",
+          "type": "lesson",
+          "state": "locked",
+          "title": "उ ऊ ऋ",
+          "lesson": {
+            "id": "d6ddb7c5-2c0f-547b-b8c3-b006e5c4cd54",
+            "unitId": "7bd25ae1-e652-5ce7-beea-12a8581d29fe",
+            "title": "उ ऊ ऋ",
+            "kind": "lesson",
+            "state": "locked",
+            "signCount": 3,
+            "minutes": 5
+          }
+        },
+        {
+          "id": "b350914c-22eb-5c05-9d30-c7913bccbab1",
+          "type": "lesson",
+          "state": "locked",
+          "title": "ए ऐ ओ",
+          "lesson": {
+            "id": "b350914c-22eb-5c05-9d30-c7913bccbab1",
+            "unitId": "7bd25ae1-e652-5ce7-beea-12a8581d29fe",
+            "title": "ए ऐ ओ",
+            "kind": "lesson",
+            "state": "locked",
+            "signCount": 3,
+            "minutes": 5
+          }
+        },
+        {
+          "id": "0c790bb8-4174-53cf-a4fc-f15d6d0889bd",
+          "type": "lesson",
+          "state": "locked",
+          "title": "औ अं अः",
+          "lesson": {
+            "id": "0c790bb8-4174-53cf-a4fc-f15d6d0889bd",
+            "unitId": "7bd25ae1-e652-5ce7-beea-12a8581d29fe",
+            "title": "औ अं अः",
+            "kind": "lesson",
+            "state": "locked",
+            "signCount": 3,
+            "minutes": 5
+          }
+        },
+        {
+          "id": "46d0d5c3-311e-5634-b6bd-69b528bab77e",
+          "type": "review",
+          "state": "locked",
+          "title": "Review: Vowels",
+          "lesson": {
+            "id": "46d0d5c3-311e-5634-b6bd-69b528bab77e",
+            "unitId": "7bd25ae1-e652-5ce7-beea-12a8581d29fe",
+            "title": "Review: Vowels",
+            "kind": "review",
+            "state": "locked",
+            "signCount": 10,
+            "minutes": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "155dbec0-f7dc-5924-93c3-d1dc1364da54",
+      "number": 2,
+      "title": "क-वर्ग",
+      "color": "mint",
+      "learnedCount": 0,
+      "totalCount": 5,
+      "stops": [
+        {
+          "id": "8bdd5b01-fd02-5c35-abed-a6c07d960259",
+          "type": "lesson",
+          "state": "locked",
+          "title": "क ख ग",
+          "lesson": {
+            "id": "8bdd5b01-fd02-5c35-abed-a6c07d960259",
+            "unitId": "155dbec0-f7dc-5924-93c3-d1dc1364da54",
+            "title": "क ख ग",
+            "kind": "lesson",
+            "state": "locked",
+            "signCount": 3,
+            "minutes": 5
+          }
+        },
+        {
+          "id": "6fde267d-196e-591d-9cf7-59b82a8a3fba",
+          "type": "lesson",
+          "state": "locked",
+          "title": "घ ङ",
+          "lesson": {
+            "id": "6fde267d-196e-591d-9cf7-59b82a8a3fba",
+            "unitId": "155dbec0-f7dc-5924-93c3-d1dc1364da54",
+            "title": "घ ङ",
+            "kind": "lesson",
+            "state": "locked",
+            "signCount": 2,
+            "minutes": 5
+          }
+        },
+        {
+          "id": "b3fff975-95cd-561c-9b57-6cb8fc03bf62",
+          "type": "review",
+          "state": "locked",
+          "title": "Review: क-वर्ग",
+          "lesson": {
+            "id": "b3fff975-95cd-561c-9b57-6cb8fc03bf62",
+            "unitId": "155dbec0-f7dc-5924-93c3-d1dc1364da54",
+            "title": "Review: क-वर्ग",
+            "kind": "review",
+            "state": "locked",
+            "signCount": 5,
+            "minutes": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "306ff0e3-94b9-55c7-a461-78cf9ad98c58",
+      "number": 3,
+      "title": "च-वर्ग",
+      "color": "lavender",
+      "learnedCount": 0,
+      "totalCount": 5,
+      "stops": [
+        {
+          "id": "732176d6-fec8-5a74-bd69-89aadcfdd43c",
+          "type": "lesson",
+          "state": "locked",
+          "title": "च छ ज",
+          "lesson": {
+            "id": "732176d6-fec8-5a74-bd69-89aadcfdd43c",
+            "unitId": "306ff0e3-94b9-55c7-a461-78cf9ad98c58",
+            "title": "च छ ज",
+            "kind": "lesson",
+            "state": "locked",
+            "signCount": 3,
+            "minutes": 5
+          }
+        },
+        {
+          "id": "cddedd07-c1f8-5a44-be2c-5b3126beb5cb",
+          "type": "lesson",
+          "state": "locked",
+          "title": "झ ञ",
+          "lesson": {
+            "id": "cddedd07-c1f8-5a44-be2c-5b3126beb5cb",
+            "unitId": "306ff0e3-94b9-55c7-a461-78cf9ad98c58",
+            "title": "झ ञ",
+            "kind": "lesson",
+            "state": "locked",
+            "signCount": 2,
+            "minutes": 5
+          }
+        },
+        {
+          "id": "4f6369a2-e279-5b59-a0ea-870b71d2e7c7",
+          "type": "review",
+          "state": "locked",
+          "title": "Review: च-वर्ग",
+          "lesson": {
+            "id": "4f6369a2-e279-5b59-a0ea-870b71d2e7c7",
+            "unitId": "306ff0e3-94b9-55c7-a461-78cf9ad98c58",
+            "title": "Review: च-वर्ग",
+            "kind": "review",
+            "state": "locked",
+            "signCount": 5,
+            "minutes": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "91299d4a-a3f2-5a81-ae2d-9efeefe6f01b",
+      "number": 4,
+      "title": "ट-वर्ग",
+      "color": "lime",
+      "learnedCount": 0,
+      "totalCount": 5,
+      "stops": [
+        {
+          "id": "2f044b05-991e-5d1f-92c0-e50807f0382c",
+          "type": "lesson",
+          "state": "locked",
+          "title": "ट ठ ड",
+          "lesson": {
+            "id": "2f044b05-991e-5d1f-92c0-e50807f0382c",
+            "unitId": "91299d4a-a3f2-5a81-ae2d-9efeefe6f01b",
+            "title": "ट ठ ड",
+            "kind": "lesson",
+            "state": "locked",
+            "signCount": 3,
+            "minutes": 5
+          }
+        },
+        {
+          "id": "2689dc1b-40ce-503c-8963-678c50e1d661",
+          "type": "lesson",
+          "state": "locked",
+          "title": "ढ ण",
+          "lesson": {
+            "id": "2689dc1b-40ce-503c-8963-678c50e1d661",
+            "unitId": "91299d4a-a3f2-5a81-ae2d-9efeefe6f01b",
+            "title": "ढ ण",
+            "kind": "lesson",
+            "state": "locked",
+            "signCount": 2,
+            "minutes": 5
+          }
+        },
+        {
+          "id": "6f0da7fa-08fe-5715-9f5f-eb88fe5a55c1",
+          "type": "review",
+          "state": "locked",
+          "title": "Review: ट-वर्ग",
+          "lesson": {
+            "id": "6f0da7fa-08fe-5715-9f5f-eb88fe5a55c1",
+            "unitId": "91299d4a-a3f2-5a81-ae2d-9efeefe6f01b",
+            "title": "Review: ट-वर्ग",
+            "kind": "review",
+            "state": "locked",
+            "signCount": 5,
+            "minutes": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "8d0595a5-95e5-5ec7-b705-ddbd2db09fe2",
+      "number": 5,
+      "title": "त-वर्ग",
+      "color": "teal",
+      "learnedCount": 0,
+      "totalCount": 5,
+      "stops": [
+        {
+          "id": "c65ba7db-6e20-598a-b19f-5f3aea52996e",
+          "type": "lesson",
+          "state": "locked",
+          "title": "त थ द",
+          "lesson": {
+            "id": "c65ba7db-6e20-598a-b19f-5f3aea52996e",
+            "unitId": "8d0595a5-95e5-5ec7-b705-ddbd2db09fe2",
+            "title": "त थ द",
+            "kind": "lesson",
+            "state": "locked",
+            "signCount": 3,
+            "minutes": 5
+          }
+        },
+        {
+          "id": "156b4c00-b942-5e19-9ea4-6dccc4aee8a5",
+          "type": "lesson",
+          "state": "locked",
+          "title": "ध न",
+          "lesson": {
+            "id": "156b4c00-b942-5e19-9ea4-6dccc4aee8a5",
+            "unitId": "8d0595a5-95e5-5ec7-b705-ddbd2db09fe2",
+            "title": "ध न",
+            "kind": "lesson",
+            "state": "locked",
+            "signCount": 2,
+            "minutes": 5
+          }
+        },
+        {
+          "id": "ea8ca255-6222-5889-9492-c967a4293efa",
+          "type": "review",
+          "state": "locked",
+          "title": "Review: त-वर्ग",
+          "lesson": {
+            "id": "ea8ca255-6222-5889-9492-c967a4293efa",
+            "unitId": "8d0595a5-95e5-5ec7-b705-ddbd2db09fe2",
+            "title": "Review: त-वर्ग",
+            "kind": "review",
+            "state": "locked",
+            "signCount": 5,
+            "minutes": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "3dc307a1-8cf5-5189-9de5-8bdc2b645eec",
+      "number": 6,
+      "title": "प-वर्ग",
+      "color": "mint",
+      "learnedCount": 0,
+      "totalCount": 5,
+      "stops": [
+        {
+          "id": "62c2041a-c629-5a1f-930e-f48b0fdf8e65",
+          "type": "lesson",
+          "state": "locked",
+          "title": "प फ ब",
+          "lesson": {
+            "id": "62c2041a-c629-5a1f-930e-f48b0fdf8e65",
+            "unitId": "3dc307a1-8cf5-5189-9de5-8bdc2b645eec",
+            "title": "प फ ब",
+            "kind": "lesson",
+            "state": "locked",
+            "signCount": 3,
+            "minutes": 5
+          }
+        },
+        {
+          "id": "d5f57752-9e06-5b53-a0b9-e8adb7cf04dc",
+          "type": "lesson",
+          "state": "locked",
+          "title": "भ म",
+          "lesson": {
+            "id": "d5f57752-9e06-5b53-a0b9-e8adb7cf04dc",
+            "unitId": "3dc307a1-8cf5-5189-9de5-8bdc2b645eec",
+            "title": "भ म",
+            "kind": "lesson",
+            "state": "locked",
+            "signCount": 2,
+            "minutes": 5
+          }
+        },
+        {
+          "id": "c5f2f765-733f-5028-9a98-422d7e9addb8",
+          "type": "review",
+          "state": "locked",
+          "title": "Review: प-वर्ग",
+          "lesson": {
+            "id": "c5f2f765-733f-5028-9a98-422d7e9addb8",
+            "unitId": "3dc307a1-8cf5-5189-9de5-8bdc2b645eec",
+            "title": "Review: प-वर्ग",
+            "kind": "review",
+            "state": "locked",
+            "signCount": 5,
+            "minutes": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "a6801cfd-110a-5a5b-a038-cbc1d044433f",
+      "number": 7,
+      "title": "य–व · श–ह",
+      "color": "lavender",
+      "learnedCount": 0,
+      "totalCount": 8,
+      "stops": [
+        {
+          "id": "e01865ba-646a-51e9-ae08-304c68e32e6f",
+          "type": "lesson",
+          "state": "locked",
+          "title": "य र ल व",
+          "lesson": {
+            "id": "e01865ba-646a-51e9-ae08-304c68e32e6f",
+            "unitId": "a6801cfd-110a-5a5b-a038-cbc1d044433f",
+            "title": "य र ल व",
+            "kind": "lesson",
+            "state": "locked",
+            "signCount": 4,
+            "minutes": 5
+          }
+        },
+        {
+          "id": "2a479950-545d-5539-90df-3b9011f9024d",
+          "type": "lesson",
+          "state": "locked",
+          "title": "श ष स ह",
+          "lesson": {
+            "id": "2a479950-545d-5539-90df-3b9011f9024d",
+            "unitId": "a6801cfd-110a-5a5b-a038-cbc1d044433f",
+            "title": "श ष स ह",
+            "kind": "lesson",
+            "state": "locked",
+            "signCount": 4,
+            "minutes": 5
+          }
+        },
+        {
+          "id": "0f5391bc-5f7e-5230-aa10-82a9206754d2",
+          "type": "review",
+          "state": "locked",
+          "title": "Review: य–व · श–ह",
+          "lesson": {
+            "id": "0f5391bc-5f7e-5230-aa10-82a9206754d2",
+            "unitId": "a6801cfd-110a-5a5b-a038-cbc1d044433f",
+            "title": "Review: य–व · श–ह",
+            "kind": "review",
+            "state": "locked",
+            "signCount": 8,
+            "minutes": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "04798652-50c1-5c6f-b1e4-aaea415e3909",
+      "number": 8,
+      "title": "Conjuncts",
+      "color": "lime",
+      "learnedCount": 0,
+      "totalCount": 3,
+      "stops": [
+        {
+          "id": "82cbf56b-0e66-5740-bc9c-cf416d9fd925",
+          "type": "lesson",
+          "state": "locked",
+          "title": "क्ष त्र ज्ञ",
+          "lesson": {
+            "id": "82cbf56b-0e66-5740-bc9c-cf416d9fd925",
+            "unitId": "04798652-50c1-5c6f-b1e4-aaea415e3909",
+            "title": "क्ष त्र ज्ञ",
+            "kind": "lesson",
+            "state": "locked",
+            "signCount": 3,
+            "minutes": 5
+          }
+        },
+        {
+          "id": "e02802d8-b487-5c0a-abc9-e9fee2852865",
+          "type": "review",
+          "state": "locked",
+          "title": "Review: Conjuncts",
+          "lesson": {
+            "id": "e02802d8-b487-5c0a-abc9-e9fee2852865",
+            "unitId": "04798652-50c1-5c6f-b1e4-aaea415e3909",
+            "title": "Review: Conjuncts",
+            "kind": "review",
+            "state": "locked",
+            "signCount": 3,
+            "minutes": 5
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,489 @@
+{
+  "lesson": {
+    "id": "46d0d5c3-311e-5634-b6bd-69b528bab77e",
+    "unitId": "7bd25ae1-e652-5ce7-beea-12a8581d29fe",
+    "title": "Review: Vowels",
+    "kind": "review",
+    "state": "locked",
+    "signCount": 10,
+    "minutes": 5
+  },
+  "exercises": [
+    {
+      "signId": "42e345b9-eab4-4df8-b9c8-2f72ad186201",
+      "signSlug": "o",
+      "type": "recognise",
+      "options": [
+        "आ  ā",
+        "ओ  o",
+        "अः  aḥ",
+        "उ  u"
+      ],
+      "optionSlugs": [
+        "aa",
+        "o",
+        "ah",
+        "u"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "signId": "c3fce058-cac4-4194-bb1b-7bdf8f0d839d",
+      "signSlug": "e",
+      "type": "recognise",
+      "options": [
+        "ए  e",
+        "ऐ  ai",
+        "ओ  o",
+        "अः  aḥ"
+      ],
+      "optionSlugs": [
+        "e",
+        "ai",
+        "o",
+        "ah"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "signId": "0fa579e0-376b-4fad-af74-62434cef8e63",
+      "signSlug": "ah",
+      "type": "recognise",
+      "options": [
+        "उ  u",
+        "औ  au",
+        "अः  aḥ",
+        "ओ  o"
+      ],
+      "optionSlugs": [
+        "u",
+        "au",
+        "ah",
+        "o"
+      ],
+      "answerIndex": 2
+    },
+    {
+      "signId": "6a8b9171-09e8-419a-a88d-fb58173db551",
+      "signSlug": "ai",
+      "type": "recognise",
+      "options": [
+        "ऊ  ū",
+        "ऐ  ai",
+        "उ  u",
+        "ओ  o"
+      ],
+      "optionSlugs": [
+        "uu",
+        "ai",
+        "u",
+        "o"
+      ],
+      "answerIndex": 1
+    },
+    {
+      "signId": "09068e6f-9972-497d-a019-76834c67b139",
+      "signSlug": "au",
+      "type": "recognise",
+      "options": [
+        "इ  i",
+        "ओ  o",
+        "ऐ  ai",
+        "औ  au"
+      ],
+      "optionSlugs": [
+        "i",
+        "o",
+        "ai",
+        "au"
+      ],
+      "answerIndex": 3
+    },
+    {
+      "signId": "cbb5c3e7-ac99-4540-83cc-26117cb64810",
+      "signSlug": "ii",
+      "type": "recognise",
+      "options": [
+        "अ  a",
+        "ऋ  ṛ",
+        "ए  e",
+        "ई  ī"
+      ],
+      "optionSlugs": [
+        "a",
+        "ri",
+        "e",
+        "ii"
+      ],
+      "answerIndex": 3
+    },
+    {
+      "signId": "a9f7478e-3da3-4078-bc0d-eb82eefb9d67",
+      "signSlug": "uu",
+      "type": "recognise",
+      "options": [
+        "ऊ  ū",
+        "ई  ī",
+        "उ  u",
+        "ऋ  ṛ"
+      ],
+      "optionSlugs": [
+        "uu",
+        "ii",
+        "u",
+        "ri"
+      ],
+      "answerIndex": 0
+    },
+    {
+      "signId": "b98af8b9-ccdb-4f7f-9f04-13944f10050e",
+      "signSlug": "ri",
+      "type": "recognise",
+      "options": [
+        "ऐ  ai",
+        "उ  u",
+        "ऋ  ṛ",
+        "इ  i"
+      ],
+      "optionSlugs": [
+        "ai",
+        "u",
+        "ri",
+        "i"
+      ],
+      "answerIndex": 2
+    },
+    {
+      "signId": "b98af8b9-ccdb-4f7f-9f04-13944f10050e",
+      "signSlug": "ri",
+      "type": "pickSign",
+      "meaning": "ऋ  ṛ",
+      "optionSlugs": [
+        "ri",
+        "a",
+        "aa",
+        "i"
+      ],
+      "answerIndex": 0,
+      "optionCount": 4
+    },
+    {
+      "signId": "cbb5c3e7-ac99-4540-83cc-26117cb64810",
+      "signSlug": "ii",
+      "type": "pickSign",
+      "meaning": "ई  ī",
+      "optionSlugs": [
+        "uu",
+        "ii",
+        "e",
+        "a"
+      ],
+      "answerIndex": 1,
+      "optionCount": 4
+    },
+    {
+      "signId": "4109cdb1-f0e9-44c2-84b9-728f103b80b6",
+      "signSlug": "u",
+      "type": "pickSign",
+      "meaning": "उ  u",
+      "optionSlugs": [
+        "u",
+        "ah",
+        "au",
+        "uu"
+      ],
+      "answerIndex": 0,
+      "optionCount": 4
+    },
+    {
+      "signId": "6a8b9171-09e8-419a-a88d-fb58173db551",
+      "signSlug": "ai",
+      "type": "pickSign",
+      "meaning": "ऐ  ai",
+      "optionSlugs": [
+        "aa",
+        "ai",
+        "ri",
+        "am"
+      ],
+      "answerIndex": 1,
+      "optionCount": 4
+    },
+    {
+      "signId": "b98af8b9-ccdb-4f7f-9f04-13944f10050e",
+      "signSlug": "ri",
+      "type": "matchPairs",
+      "words": [
+        "ऋ  ṛ",
+        "इ  i",
+        "ऊ  ū"
+      ],
+      "optionSlugs": [
+        "ri",
+        "i",
+        "uu"
+      ],
+      "videoOrder": [
+        1,
+        0,
+        2
+      ]
+    },
+    {
+      "signId": "4c513c84-1ea7-4ca0-bfcb-099e4b844f22",
+      "signSlug": "am",
+      "type": "matchPairs",
+      "words": [
+        "अं  aṃ",
+        "ओ  o",
+        "ऐ  ai"
+      ],
+      "optionSlugs": [
+        "am",
+        "o",
+        "ai"
+      ],
+      "videoOrder": [
+        2,
+        1,
+        0
+      ]
+    }
+  ],
+  "signs": [
+    {
+      "id": "da9280ff-1d17-41ef-8b41-b6d88b7b9ac0",
+      "slug": "a",
+      "kind": "letter",
+      "category": "vowel",
+      "letterGroup": "vowel",
+      "glyph": "अ",
+      "meaningEn": "a",
+      "meaningNe": null,
+      "howTo": null,
+      "recognitionMethod": "none",
+      "recognitionKey": "a",
+      "verification": "placeholder",
+      "attribution": "NSL23 dataset – Sunuwar, Borah & Kharga (2024), Data in Brief 53:110080, doi:10.1016/j.dib.2024.110080, CC BY 4.0",
+      "animationUrl": null,
+      "posterUrl": null,
+      "videoUrl": null
+    },
+    {
+      "id": "b132af3c-d117-49d7-a157-5371497b268b",
+      "slug": "aa",
+      "kind": "letter",
+      "category": "vowel",
+      "letterGroup": "vowel",
+      "glyph": "आ",
+      "meaningEn": "ā",
+      "meaningNe": null,
+      "howTo": null,
+      "recognitionMethod": "none",
+      "recognitionKey": "aa",
+      "verification": "placeholder",
+      "attribution": "NSL23 dataset – Sunuwar, Borah & Kharga (2024), Data in Brief 53:110080, doi:10.1016/j.dib.2024.110080, CC BY 4.0",
+      "animationUrl": null,
+      "posterUrl": null,
+      "videoUrl": null
+    },
+    {
+      "id": "159aab38-e5ae-4634-b887-af887354f07e",
+      "slug": "i",
+      "kind": "letter",
+      "category": "vowel",
+      "letterGroup": "vowel",
+      "glyph": "इ",
+      "meaningEn": "i",
+      "meaningNe": null,
+      "howTo": null,
+      "recognitionMethod": "none",
+      "recognitionKey": "i",
+      "verification": "placeholder",
+      "attribution": "NSL23 dataset – Sunuwar, Borah & Kharga (2024), Data in Brief 53:110080, doi:10.1016/j.dib.2024.110080, CC BY 4.0",
+      "animationUrl": null,
+      "posterUrl": null,
+      "videoUrl": null
+    },
+    {
+      "id": "cbb5c3e7-ac99-4540-83cc-26117cb64810",
+      "slug": "ii",
+      "kind": "letter",
+      "category": "vowel",
+      "letterGroup": "vowel",
+      "glyph": "ई",
+      "meaningEn": "ī",
+      "meaningNe": null,
+      "howTo": null,
+      "recognitionMethod": "none",
+      "recognitionKey": "ii",
+      "verification": "placeholder",
+      "attribution": "NSL23 dataset – Sunuwar, Borah & Kharga (2024), Data in Brief 53:110080, doi:10.1016/j.dib.2024.110080, CC BY 4.0",
+      "animationUrl": null,
+      "posterUrl": null,
+      "videoUrl": null
+    },
+    {
+      "id": "4109cdb1-f0e9-44c2-84b9-728f103b80b6",
+      "slug": "u",
+      "kind": "letter",
+      "category": "vowel",
+      "letterGroup": "vowel",
+      "glyph": "उ",
+      "meaningEn": "u",
+      "meaningNe": null,
+      "howTo": null,
+      "recognitionMethod": "none",
+      "recognitionKey": "u",
+      "verification": "placeholder",
+      "attribution": "NSL23 dataset – Sunuwar, Borah & Kharga (2024), Data in Brief 53:110080, doi:10.1016/j.dib.2024.110080, CC BY 4.0",
+      "animationUrl": null,
+      "posterUrl": null,
+      "videoUrl": null
+    },
+    {
+      "id": "a9f7478e-3da3-4078-bc0d-eb82eefb9d67",
+      "slug": "uu",
+      "kind": "letter",
+      "category": "vowel",
+      "letterGroup": "vowel",
+      "glyph": "ऊ",
+      "meaningEn": "ū",
+      "meaningNe": null,
+      "howTo": null,
+      "recognitionMethod": "none",
+      "recognitionKey": "uu",
+      "verification": "placeholder",
+      "attribution": "NSL23 dataset – Sunuwar, Borah & Kharga (2024), Data in Brief 53:110080, doi:10.1016/j.dib.2024.110080, CC BY 4.0",
+      "animationUrl": null,
+      "posterUrl": null,
+      "videoUrl": null
+    },
+    {
+      "id": "b98af8b9-ccdb-4f7f-9f04-13944f10050e",
+      "slug": "ri",
+      "kind": "letter",
+      "category": "vowel",
+      "letterGroup": "vowel",
+      "glyph": "ऋ",
+      "meaningEn": "ṛ",
+      "meaningNe": null,
+      "howTo": null,
+      "recognitionMethod": "none",
+      "recognitionKey": "ri",
+      "verification": "placeholder",
+      "attribution": "NSL23 dataset – Sunuwar, Borah & Kharga (2024), Data in Brief 53:110080, doi:10.1016/j.dib.2024.110080, CC BY 4.0",
+      "animationUrl": null,
+      "posterUrl": null,
+      "videoUrl": null
+    },
+    {
+      "id": "c3fce058-cac4-4194-bb1b-7bdf8f0d839d",
+      "slug": "e",
+      "kind": "letter",
+      "category": "vowel",
+      "letterGroup": "vowel",
+      "glyph": "ए",
+      "meaningEn": "e",
+      "meaningNe": null,
+      "howTo": null,
+      "recognitionMethod": "none",
+      "recognitionKey": "e",
+      "verification": "placeholder",
+      "attribution": "NSL23 dataset – Sunuwar, Borah & Kharga (2024), Data in Brief 53:110080, doi:10.1016/j.dib.2024.110080, CC BY 4.0",
+      "animationUrl": null,
+      "posterUrl": null,
+      "videoUrl": null
+    },
+    {
+      "id": "6a8b9171-09e8-419a-a88d-fb58173db551",
+      "slug": "ai",
+      "kind": "letter",
+      "category": "vowel",
+      "letterGroup": "vowel",
+      "glyph": "ऐ",
+      "meaningEn": "ai",
+      "meaningNe": null,
+      "howTo": null,
+      "recognitionMethod": "none",
+      "recognitionKey": "ai",
+      "verification": "placeholder",
+      "attribution": "NSL23 dataset – Sunuwar, Borah & Kharga (2024), Data in Brief 53:110080, doi:10.1016/j.dib.2024.110080, CC BY 4.0",
+      "animationUrl": null,
+      "posterUrl": null,
+      "videoUrl": null
+    },
+    {
+      "id": "42e345b9-eab4-4df8-b9c8-2f72ad186201",
+      "slug": "o",
+      "kind": "letter",
+      "category": "vowel",
+      "letterGroup": "vowel",
+      "glyph": "ओ",
+      "meaningEn": "o",
+      "meaningNe": null,
+      "howTo": null,
+      "recognitionMethod": "none",
+      "recognitionKey": "o",
+      "verification": "placeholder",
+      "attribution": "NSL23 dataset – Sunuwar, Borah & Kharga (2024), Data in Brief 53:110080, doi:10.1016/j.dib.2024.110080, CC BY 4.0",
+      "animationUrl": null,
+      "posterUrl": null,
+      "videoUrl": null
+    },
+    {
+      "id": "09068e6f-9972-497d-a019-76834c67b139",
+      "slug": "au",
+      "kind": "letter",
+      "category": "vowel",
+      "letterGroup": "vowel",
+      "glyph": "औ",
+      "meaningEn": "au",
+      "meaningNe": null,
+      "howTo": null,
+      "recognitionMethod": "none",
+      "recognitionKey": "au",
+      "verification": "placeholder",
+      "attribution": "NSL23 dataset – Sunuwar, Borah & Kharga (2024), Data in Brief 53:110080, doi:10.1016/j.dib.2024.110080, CC BY 4.0",
+      "animationUrl": null,
+      "posterUrl": null,
+      "videoUrl": null
+    },
+    {
+      "id": "4c513c84-1ea7-4ca0-bfcb-099e4b844f22",
+      "slug": "am",
+      "kind": "letter",
+      "category": "vowel",
+      "letterGroup": "vowel",
+      "glyph": "अं",
+      "meaningEn": "aṃ",
+      "meaningNe": null,
+      "howTo": null,
+      "recognitionMethod": "none",
+      "recognitionKey": "am",
+      "verification": "placeholder",
+      "attribution": "NSL23 dataset – Sunuwar, Borah & Kharga (2024), Data in Brief 53:110080, doi:10.1016/j.dib.2024.110080, CC BY 4.0",
+      "animationUrl": null,
+      "posterUrl": null,
+      "videoUrl": null
+    },
+    {
+      "id": "0fa579e0-376b-4fad-af74-62434cef8e63",
+      "slug": "ah",
+      "kind": "letter",
+      "category": "vowel",
+      "letterGroup": "vowel",
+      "glyph": "अः",
+      "meaningEn": "aḥ",
+      "meaningNe": null,
+      "howTo": null,
+      "recognitionMethod": "none",
+      "recognitionKey": "ah",
+      "verification": "placeholder",
+      "attribution": "NSL23 dataset – Sunuwar, Borah & Kharga (2024), Data in Brief 53:110080, doi:10.1016/j.dib.2024.110080, CC BY 4.0",
+      "animationUrl": null,
+      "posterUrl": null,
+      "videoUrl": null
+    }
+  ]
+}

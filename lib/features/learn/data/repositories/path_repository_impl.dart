@@ -32,6 +32,13 @@ class PathRepositoryImpl implements PathRepository {
     if (fresh.isOk || cached == null) yield fresh;
   }
 
+  @override
+  Future<Result<void>> markCompletedLocally(String lessonId) => guard(() async {
+    final dto = _local.readPath()?.value;
+    if (dto == null) return;
+    await _local.savePath(completeLocally(dto, lessonId));
+  });
+
   /// The cached path, or null if there is none or it can't be read (an
   /// unreadable entry is dropped so the next fetch replaces it).
   List<PathUnit>? _readCached() {
@@ -50,6 +57,47 @@ class PathRepositoryImpl implements PathRepository {
     } catch (_) {}
   }
 }
+
+/// [path] with [lessonId] completed and the first locked lesson after it made
+/// current. Units count the completed lesson's signs as learned.
+PathDto completeLocally(PathDto path, String lessonId) {
+  var done = false;
+  var unlocked = false;
+  final units = <PathUnitDto>[];
+  for (final unit in path.units) {
+    var learned = unit.learnedCount;
+    final stops = <PathStopDto>[];
+    for (final stop in unit.stops) {
+      var s = stop;
+      if (stop.id == lessonId || stop.lesson?.id == lessonId) {
+        if (stop.state != 'completed') {
+          learned += stop.lesson?.kind == 'lesson' ? stop.lesson!.signCount : 0;
+        }
+        s = _withState(stop, 'completed');
+        done = true;
+      } else if (done &&
+          !unlocked &&
+          stop.state == 'locked' &&
+          stop.lesson != null) {
+        s = _withState(stop, 'current');
+        unlocked = true;
+      }
+      stops.add(s);
+    }
+    units.add(
+      unit.copyWith(
+        stops: stops,
+        learnedCount: learned.clamp(0, unit.totalCount),
+      ),
+    );
+  }
+  return path.copyWith(units: units);
+}
+
+PathStopDto _withState(PathStopDto stop, String state) => stop.copyWith(
+  state: state,
+  lesson: stop.lesson?.copyWith(state: state),
+);
 
 @Riverpod(keepAlive: true)
 PathRepository pathRepository(Ref ref) => PathRepositoryImpl(

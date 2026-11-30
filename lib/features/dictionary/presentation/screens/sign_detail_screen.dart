@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/offline/offline_media.dart';
 import '../../../../core/router/app_routes.dart';
 import '../../../../core/theme/theme.dart';
 import '../../../../core/widgets/widgets.dart';
@@ -117,6 +118,9 @@ class _SignDetailBodyState extends ConsumerState<_SignDetailBody> {
                     aspectRatio: SignVideoPlayer.largeAspectRatio,
                     child: SignAnimation(
                       url: sign.animationUrl,
+                      asset: ref
+                          .watch(offlineMediaProvider)
+                          .animationAsset(sign.slug),
                       label: 'Animation of the sign for ${sign.meaningEn}',
                       mirror: mirror,
                     ),

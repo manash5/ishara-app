@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/offline/offline_media.dart';
 import '../../../../core/router/app_routes.dart';
 import '../../../../core/theme/theme.dart';
 import '../../../../core/widgets/widgets.dart';
@@ -118,6 +119,7 @@ class _SignList extends ConsumerWidget {
       );
     }
     final mirror = ref.watch(mirrorSignsProvider);
+    final media = ref.watch(offlineMediaProvider);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -129,7 +131,11 @@ class _SignList extends ConsumerWidget {
           ],
           for (var i = 0; i < groups[g].signs.length; i++) ...[
             if (i > 0) const SizedBox(height: IsharaSpacing.s2),
-            _SignTile(sign: groups[g].signs[i], mirror: mirror),
+            _SignTile(
+              sign: groups[g].signs[i],
+              mirror: mirror,
+              posterAsset: media.posterAsset(groups[g].signs[i].slug),
+            ),
           ],
         ],
       ],
@@ -139,10 +145,13 @@ class _SignList extends ConsumerWidget {
 
 /// One row: poster thumbnail, the glyph (letters) or word, and its meaning.
 class _SignTile extends StatelessWidget {
-  const _SignTile({required this.sign, required this.mirror});
+  const _SignTile({required this.sign, required this.mirror, this.posterAsset});
 
   final Sign sign;
   final bool mirror;
+
+  /// The bundled poster (offline starter pack), if this sign has one.
+  final String? posterAsset;
 
   @override
   Widget build(BuildContext context) {
@@ -152,6 +161,7 @@ class _SignTile extends StatelessWidget {
       subtitle: letter ? sign.meaningEn : sign.category.label,
       thumbnail: SignAnimation(
         url: sign.posterUrl,
+        asset: posterAsset,
         label: 'Poster of the sign for ${sign.meaningEn}',
         size: IsharaSizes.signThumb,
         mirror: mirror,

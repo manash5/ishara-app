@@ -113,6 +113,24 @@ flutter:
     - assets/mock_api/path/
     - assets/mock_api/progress/
     - assets/mock_api/signs/
+    # Offline starter pack (ishara-systems: npm run content:offline-seed): roadmap, first lessons,
+    # dictionary and a starter profile, loaded into the Hive cache on first launch.
+    - assets/offline_seed/
+    - assets/offline_seed/lessons/
+    # Bundled animation + poster of the signs those lessons show (used when there's no signed URL).
+    - assets/offline_media/a/
+    - assets/offline_media/aa/
+    - assets/offline_media/ah/
+    - assets/offline_media/ai/
+    - assets/offline_media/am/
+    - assets/offline_media/au/
+    - assets/offline_media/e/
+    - assets/offline_media/i/
+    - assets/offline_media/ii/
+    - assets/offline_media/o/
+    - assets/offline_media/ri/
+    - assets/offline_media/u/
+    - assets/offline_media/uu/
     # Greeting reference templates for DTW (synthetic until ishara-systems/ml).
     - assets/ml/templates/greetings/
 

@@ -72,12 +72,24 @@ class HiveService {
     ),
   );
 
-  /// Empties every box (logout, tests).
+  /// Empties every box (logout, tests), then runs [afterClear] (e.g. putting
+  /// the offline starter pack back).
   Future<void> clearAll() async {
     await cache.clear();
     await syncQueue.clear();
     await settings.clear();
+    final refill = afterClear;
+    if (refill != null) {
+      try {
+        await refill();
+      } catch (_) {
+        // A failed refill only costs the offline start.
+      }
+    }
   }
+
+  /// Runs after every [clearAll]. Set once in `main.dart`.
+  Future<void> Function()? afterClear;
 
   final Box<Map<dynamic, dynamic>> cache;
   final Box<Map<dynamic, dynamic>> syncQueue;
