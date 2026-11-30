@@ -127,7 +127,7 @@ void main() {
     test('lesson', () {
       final lesson = LessonDto.fromJson(data('lessons/get_200')).toEntity();
       expect(lesson.exercises, hasLength(6));
-      expect(lesson.summary!.title, 'Thank you');
+      expect(lesson.summary!.title, 'अ आ क ख');
     });
 
     test('lesson results', () {

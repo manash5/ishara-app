@@ -4,6 +4,7 @@ import '../../../../core/theme/theme.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../providers/lesson_models.dart';
 import 'exercise_prompt.dart';
+import 'lesson_signs.dart';
 import 'option_states.dart';
 
 /// Figma "21 Pick the sign": a meaning, then a 2×2 grid of sign videos.
@@ -27,6 +28,13 @@ class PickSignExerciseView extends StatelessWidget {
           ? VideoOption(
               // Never name the sign: that would give the answer away.
               semanticLabel: 'Option ${i + 1}',
+              video: i < exercise.optionSlugs.length
+                  ? optionAnimation(
+                      context,
+                      exercise.optionSlugs[i],
+                      label: 'Option ${i + 1}',
+                    )
+                  : null,
               state: optionState(state, i, exercise.answerIndex),
               onTap: answering ? () => onSelect(i) : null,
             )

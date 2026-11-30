@@ -136,19 +136,23 @@ The app maps an unknown `kind`/`category` to an error (it can't show the sign) a
 
 ### Exercise
 
-Discriminated by `type`. `signId` is the sign taught or tested. Text marked `verified: false` is an unverified
-placeholder, and the app labels it as such.
+Discriminated by `type`. `signId` is the sign taught or tested and `signSlug` its slug (the key into the lesson's
+`signs`). Options carry `optionSlugs`: the sign whose animation each option shows. Text marked `verified: false` is
+an unverified placeholder; `watch.description` is `null` until verified, and the app shows the "pending
+verification" placeholder.
 
 | `type` | Fields |
 |---|---|
-| `watch` | `title`, `description`, `tip`, `verified` |
-| `recognise` | `options` string[4], `answerIndex` (video → meaning) |
-| `pickSign` | `meaning`, `answerIndex`, `optionCount` (meaning → video) |
-| `matchPairs` | `words` string[], `videoOrder` int[] (`videoOrder[row]` = index into `words`) |
+| `watch` | `title`, `description` (string \| null), `tip`, `verified` |
+| `recognise` | `options` string[4], `optionSlugs` string[4], `answerIndex` (animation → letter) |
+| `pickSign` | `meaning`, `optionSlugs` string[2–4], `answerIndex`, `optionCount` (letter → animation) |
+| `matchPairs` | `words` string[], `optionSlugs` string[] (sign of each word), `videoOrder` int[] (`videoOrder[row]` = index into `words`) |
 | `signIt` | `title`, `almostChip`, `almostHint`, `verified`, `fallback` (a `recognise` exercise) |
 | `fingerspell` | `letters` string[], `meaning`, `fallback` (a `recognise` exercise) |
 
-`fallback` replaces a camera exercise when the learner picks "Can't use the camera now".
+`fallback` replaces a camera exercise when the learner picks "Can't use the camera now". While camera detection
+isn't shipped (`CAMERA_EXERCISES` off, the default) the player uses every fallback from the start. The letter
+curriculum has no camera exercises.
 
 ### LessonResult
 
@@ -297,7 +301,9 @@ The roadmap, first unit first, with each stop's state for this learner.
 
 ### `GET /lessons/:id` · auth
 
-`data`: `{ lesson: LessonSummary, exercises: Exercise[] }`. A locked lesson returns 404.
+`data`: `{ lesson: LessonSummary, exercises: Exercise[], signs: Sign[] }`. `signs` holds every sign the exercises
+show, with signed media URLs (valid 1 h; the lesson cache strips them). A locked lesson returns 404. Lessons unlock in
+order: completed lessons stay open, the first uncompleted one is `current`, the rest are `locked`.
 
 | Status | Fixture |
 |---|---|
@@ -409,8 +415,9 @@ checks this and that each fixture is a valid envelope.
 - `/complete` and `/progress/sync` remember each `clientEventId` (replay → duplicate).
 - `/signs/:slug` serves the full Namaste fixture. Other known slugs are built from their list entry, and unknown
   slugs get `get_404`.
-- `--dart-define=REAL_SIGNS=true` forwards only `/signs*` to the real backend (`API_BASE_URL`, default
-  `http://10.0.2.2:4000/api/v1`); everything else stays mocked. Simulations (offline, 404, 500) still apply.
+- `--dart-define=REAL_API=true` (set in `env/dev.json`) forwards every call except `/auth/*` to the real backend
+  (`API_BASE_URL`, default `http://10.0.2.2:4000/api/v1`), which serves one demo learner until auth exists; log-in
+  and tokens stay mocked. Simulations (offline, 404, 500) still apply.
 - The leaderboard's `endsAt` is set to now + 3 d 14 h.
 - `PUT /me` echoes the changed fields.
 

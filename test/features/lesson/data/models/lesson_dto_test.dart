@@ -12,7 +12,7 @@ void main() {
     final lesson = LessonDto.fromJson(fixtureData('lessons/get_200'))
         .toEntity();
     expect(lesson.id, FixtureIds.currentLesson);
-    expect(lesson.summary?.title, 'Thank you');
+    expect(lesson.summary?.title, 'अ आ क ख');
     expect(lesson.exercises.map((e) => e.runtimeType), [
       WatchExercise,
       RecogniseExercise,

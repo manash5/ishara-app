@@ -1,5 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import '../../../dictionary/data/models/sign_dto.dart';
 import '../../../learn/data/models/path_dto.dart';
 import '../../domain/entities/exercise.dart';
 import '../../domain/entities/lesson.dart';
@@ -7,7 +8,7 @@ import '../../domain/entities/lesson.dart';
 part 'lesson_dto.freezed.dart';
 part 'lesson_dto.g.dart';
 
-/// `GET /lessons/:id` data: `{ lesson, exercises }`.
+/// `GET /lessons/:id` data: `{ lesson, exercises, signs }`.
 @freezed
 abstract class LessonDto with _$LessonDto {
   const LessonDto._();
@@ -15,6 +16,7 @@ abstract class LessonDto with _$LessonDto {
   const factory LessonDto({
     required LessonSummaryDto lesson,
     required List<ExerciseDto> exercises,
+    @Default([]) List<SignDto> signs,
   }) = _LessonDto;
 
   factory LessonDto.fromJson(Map<String, dynamic> json) =>
@@ -24,6 +26,7 @@ abstract class LessonDto with _$LessonDto {
     id: lesson.id,
     summary: lesson.toEntity(),
     exercises: [for (final e in exercises) e.toEntity()],
+    signs: [for (final s in signs) s.toEntity()],
   );
 }
 
@@ -37,8 +40,9 @@ sealed class ExerciseDto with _$ExerciseDto {
   @FreezedUnionValue('watch')
   const factory ExerciseDto.watch({
     required String signId,
+    String? signSlug,
     required String title,
-    required String description,
+    String? description,
     required String tip,
     @Default(false) bool verified,
   }) = WatchExerciseDto;
@@ -46,28 +50,35 @@ sealed class ExerciseDto with _$ExerciseDto {
   @FreezedUnionValue('recognise')
   const factory ExerciseDto.recognise({
     required String signId,
+    String? signSlug,
     required List<String> options,
     required int answerIndex,
+    @Default([]) List<String> optionSlugs,
   }) = RecogniseExerciseDto;
 
   @FreezedUnionValue('pickSign')
   const factory ExerciseDto.pickSign({
     required String signId,
+    String? signSlug,
     required String meaning,
     required int answerIndex,
     @Default(4) int optionCount,
+    @Default([]) List<String> optionSlugs,
   }) = PickSignExerciseDto;
 
   @FreezedUnionValue('matchPairs')
   const factory ExerciseDto.matchPairs({
     required String signId,
+    String? signSlug,
     required List<String> words,
     required List<int> videoOrder,
+    @Default([]) List<String> optionSlugs,
   }) = MatchPairsExerciseDto;
 
   @FreezedUnionValue('signIt')
   const factory ExerciseDto.signIt({
     required String signId,
+    String? signSlug,
     required String title,
     required String almostChip,
     required String almostHint,
@@ -78,6 +89,7 @@ sealed class ExerciseDto with _$ExerciseDto {
   @FreezedUnionValue('fingerspell')
   const factory ExerciseDto.fingerspell({
     required String signId,
+    String? signSlug,
     required List<String> letters,
     required String meaning,
     required ExerciseDto fallback,
@@ -89,38 +101,65 @@ sealed class ExerciseDto with _$ExerciseDto {
   Exercise toEntity() => switch (this) {
     WatchExerciseDto(
       :final signId,
+      :final signSlug,
       :final title,
       :final description,
       :final tip,
     ) =>
       WatchExercise(
         signId: signId,
+        signSlug: signSlug,
         title: title,
         description: description,
         tip: tip,
       ),
-    RecogniseExerciseDto(:final signId, :final options, :final answerIndex) =>
+    RecogniseExerciseDto(
+      :final signId,
+      :final signSlug,
+      :final options,
+      :final answerIndex,
+      :final optionSlugs,
+    ) =>
       RecogniseExercise(
         signId: signId,
+        signSlug: signSlug,
         options: options,
         answerIndex: answerIndex,
+        optionSlugs: optionSlugs,
       ),
     PickSignExerciseDto(
       :final signId,
+      :final signSlug,
       :final meaning,
       :final answerIndex,
       :final optionCount,
+      :final optionSlugs,
     ) =>
       PickSignExercise(
         signId: signId,
+        signSlug: signSlug,
         meaning: meaning,
         answerIndex: answerIndex,
         optionCount: optionCount,
+        optionSlugs: optionSlugs,
       ),
-    MatchPairsExerciseDto(:final signId, :final words, :final videoOrder) =>
-      MatchPairsExercise(signId: signId, words: words, videoOrder: videoOrder),
+    MatchPairsExerciseDto(
+      :final signId,
+      :final signSlug,
+      :final words,
+      :final videoOrder,
+      :final optionSlugs,
+    ) =>
+      MatchPairsExercise(
+        signId: signId,
+        signSlug: signSlug,
+        words: words,
+        videoOrder: videoOrder,
+        optionSlugs: optionSlugs,
+      ),
     SignItExerciseDto(
       :final signId,
+      :final signSlug,
       :final title,
       :final almostChip,
       :final almostHint,
@@ -128,6 +167,7 @@ sealed class ExerciseDto with _$ExerciseDto {
     ) =>
       SignItExercise(
         signId: signId,
+        signSlug: signSlug,
         title: title,
         almostChip: almostChip,
         almostHint: almostHint,
@@ -135,12 +175,14 @@ sealed class ExerciseDto with _$ExerciseDto {
       ),
     FingerspellExerciseDto(
       :final signId,
+      :final signSlug,
       :final letters,
       :final meaning,
       :final fallback,
     ) =>
       FingerspellExercise(
         signId: signId,
+        signSlug: signSlug,
         letters: letters,
         meaning: meaning,
         fallback: _recognise(fallback),

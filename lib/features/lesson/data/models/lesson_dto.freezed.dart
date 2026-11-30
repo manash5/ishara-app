@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$LessonDto {
 
- LessonSummaryDto get lesson; List<ExerciseDto> get exercises;
+ LessonSummaryDto get lesson; List<ExerciseDto> get exercises; List<SignDto> get signs;
 /// Create a copy of LessonDto
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $LessonDtoCopyWith<LessonDto> get copyWith => _$LessonDtoCopyWithImpl<LessonDto>
 @override
 bool operator ==(Object other) {
   final _this = this as LessonDto;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LessonDto&&(identical(other.lesson, _this.lesson) || other.lesson == _this.lesson)&&const DeepCollectionEquality().equals(other.exercises, _this.exercises));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LessonDto&&(identical(other.lesson, _this.lesson) || other.lesson == _this.lesson)&&const DeepCollectionEquality().equals(other.exercises, _this.exercises)&&const DeepCollectionEquality().equals(other.signs, _this.signs));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as LessonDto;
-  return Object.hash(runtimeType,_this.lesson,const DeepCollectionEquality().hash(_this.exercises));
+  return Object.hash(runtimeType,_this.lesson,const DeepCollectionEquality().hash(_this.exercises),const DeepCollectionEquality().hash(_this.signs));
 }
 
 @override
 String toString() {
   final _this = this as LessonDto;
-  return 'LessonDto(lesson: ${_this.lesson}, exercises: ${_this.exercises})';
+  return 'LessonDto(lesson: ${_this.lesson}, exercises: ${_this.exercises}, signs: ${_this.signs})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $LessonDtoCopyWith<$Res>  {
   factory $LessonDtoCopyWith(LessonDto value, $Res Function(LessonDto) _then) = _$LessonDtoCopyWithImpl;
 @useResult
 $Res call({
- LessonSummaryDto lesson, List<ExerciseDto> exercises
+ LessonSummaryDto lesson, List<ExerciseDto> exercises, List<SignDto> signs
 });
 
 
@@ -71,11 +71,12 @@ class _$LessonDtoCopyWithImpl<$Res>
 
 /// Create a copy of LessonDto
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? lesson = null,Object? exercises = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? lesson = null,Object? exercises = null,Object? signs = null,}) {
   return _then(LessonDto(
 lesson: null == lesson ? _self.lesson : lesson // ignore: cast_nullable_to_non_nullable
 as LessonSummaryDto,exercises: null == exercises ? _self.exercises : exercises // ignore: cast_nullable_to_non_nullable
-as List<ExerciseDto>,
+as List<ExerciseDto>,signs: null == signs ? _self.signs : signs // ignore: cast_nullable_to_non_nullable
+as List<SignDto>,
   ));
 }
 /// Create a copy of LessonDto
@@ -169,10 +170,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( LessonSummaryDto lesson,  List<ExerciseDto> exercises)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( LessonSummaryDto lesson,  List<ExerciseDto> exercises,  List<SignDto> signs)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _LessonDto() when $default != null:
-return $default(_that.lesson,_that.exercises);case _:
+return $default(_that.lesson,_that.exercises,_that.signs);case _:
   return orElse();
 
 }
@@ -190,10 +191,10 @@ return $default(_that.lesson,_that.exercises);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( LessonSummaryDto lesson,  List<ExerciseDto> exercises)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( LessonSummaryDto lesson,  List<ExerciseDto> exercises,  List<SignDto> signs)  $default,) {final _that = this;
 switch (_that) {
 case _LessonDto():
-return $default(_that.lesson,_that.exercises);case _:
+return $default(_that.lesson,_that.exercises,_that.signs);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -210,10 +211,10 @@ return $default(_that.lesson,_that.exercises);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( LessonSummaryDto lesson,  List<ExerciseDto> exercises)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( LessonSummaryDto lesson,  List<ExerciseDto> exercises,  List<SignDto> signs)?  $default,) {final _that = this;
 switch (_that) {
 case _LessonDto() when $default != null:
-return $default(_that.lesson,_that.exercises);case _:
+return $default(_that.lesson,_that.exercises,_that.signs);case _:
   return null;
 
 }
@@ -225,7 +226,7 @@ return $default(_that.lesson,_that.exercises);case _:
 @JsonSerializable()
 
 class _LessonDto extends LessonDto {
-  const _LessonDto({required this.lesson, required  List<ExerciseDto> exercises}): _exercises = exercises,super._();
+  const _LessonDto({required this.lesson, required  List<ExerciseDto> exercises,  List<SignDto> signs = const []}): _exercises = exercises,_signs = signs,super._();
   factory _LessonDto.fromJson(Map<String, dynamic> json) => _$LessonDtoFromJson(json);
 
 @override final  LessonSummaryDto lesson;
@@ -234,6 +235,13 @@ class _LessonDto extends LessonDto {
   if (_exercises is EqualUnmodifiableListView) return _exercises;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(_exercises);
+}
+
+ final  List<SignDto> _signs;
+@override@JsonKey() List<SignDto> get signs {
+  if (_signs is EqualUnmodifiableListView) return _signs;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_signs);
 }
 
 
@@ -250,18 +258,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LessonDto&&(identical(other.lesson, lesson) || other.lesson == lesson)&&const DeepCollectionEquality().equals(other.exercises, _exercises));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LessonDto&&(identical(other.lesson, lesson) || other.lesson == lesson)&&const DeepCollectionEquality().equals(other.exercises, _exercises)&&const DeepCollectionEquality().equals(other.signs, _signs));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,lesson,const DeepCollectionEquality().hash(_exercises));
+    return Object.hash(runtimeType,lesson,const DeepCollectionEquality().hash(_exercises),const DeepCollectionEquality().hash(_signs));
 }
 
 @override
 String toString() {
-    return 'LessonDto(lesson: $lesson, exercises: $exercises)';
+    return 'LessonDto(lesson: $lesson, exercises: $exercises, signs: $signs)';
 }
 
 
@@ -272,7 +280,7 @@ abstract mixin class _$LessonDtoCopyWith<$Res> implements $LessonDtoCopyWith<$Re
   factory _$LessonDtoCopyWith(_LessonDto value, $Res Function(_LessonDto) _then) = __$LessonDtoCopyWithImpl;
 @override @useResult
 $Res call({
- LessonSummaryDto lesson, List<ExerciseDto> exercises
+ LessonSummaryDto lesson, List<ExerciseDto> exercises, List<SignDto> signs
 });
 
 
@@ -289,11 +297,12 @@ class __$LessonDtoCopyWithImpl<$Res>
 
 /// Create a copy of LessonDto
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? lesson = null,Object? exercises = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? lesson = null,Object? exercises = null,Object? signs = null,}) {
   return _then(_LessonDto(
 lesson: null == lesson ? _self.lesson : lesson // ignore: cast_nullable_to_non_nullable
 as LessonSummaryDto,exercises: null == exercises ? _self._exercises : exercises // ignore: cast_nullable_to_non_nullable
-as List<ExerciseDto>,
+as List<ExerciseDto>,signs: null == signs ? _self._signs : signs // ignore: cast_nullable_to_non_nullable
+as List<SignDto>,
   ));
 }
 
@@ -352,7 +361,7 @@ ExerciseDto _$ExerciseDtoFromJson(
 /// @nodoc
 mixin _$ExerciseDto {
 
- String get signId;
+ String get signId; String? get signSlug;
 /// Create a copy of ExerciseDto
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -366,20 +375,20 @@ $ExerciseDtoCopyWith<ExerciseDto> get copyWith => _$ExerciseDtoCopyWithImpl<Exer
 @override
 bool operator ==(Object other) {
   final _this = this as ExerciseDto;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ExerciseDto&&(identical(other.signId, _this.signId) || other.signId == _this.signId));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ExerciseDto&&(identical(other.signId, _this.signId) || other.signId == _this.signId)&&(identical(other.signSlug, _this.signSlug) || other.signSlug == _this.signSlug));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as ExerciseDto;
-  return Object.hash(runtimeType,_this.signId);
+  return Object.hash(runtimeType,_this.signId,_this.signSlug);
 }
 
 @override
 String toString() {
   final _this = this as ExerciseDto;
-  return 'ExerciseDto(signId: ${_this.signId})';
+  return 'ExerciseDto(signId: ${_this.signId}, signSlug: ${_this.signSlug})';
 }
 
 
@@ -390,7 +399,7 @@ abstract mixin class $ExerciseDtoCopyWith<$Res>  {
   factory $ExerciseDtoCopyWith(ExerciseDto value, $Res Function(ExerciseDto) _then) = _$ExerciseDtoCopyWithImpl;
 @useResult
 $Res call({
- String signId
+ String signId, String? signSlug
 });
 
 
@@ -407,10 +416,11 @@ class _$ExerciseDtoCopyWithImpl<$Res>
 
 /// Create a copy of ExerciseDto
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? signId = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? signId = null,Object? signSlug = freezed,}) {
   return _then(_self.copyWith(
 signId: null == signId ? _self.signId : signId // ignore: cast_nullable_to_non_nullable
-as String,
+as String,signSlug: freezed == signSlug ? _self.signSlug : signSlug // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -507,15 +517,15 @@ return fingerspell(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String signId,  String title,  String description,  String tip,  bool verified)?  watch,TResult Function( String signId,  List<String> options,  int answerIndex)?  recognise,TResult Function( String signId,  String meaning,  int answerIndex,  int optionCount)?  pickSign,TResult Function( String signId,  List<String> words,  List<int> videoOrder)?  matchPairs,TResult Function( String signId,  String title,  String almostChip,  String almostHint,  ExerciseDto fallback,  bool verified)?  signIt,TResult Function( String signId,  List<String> letters,  String meaning,  ExerciseDto fallback)?  fingerspell,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String signId,  String? signSlug,  String title,  String? description,  String tip,  bool verified)?  watch,TResult Function( String signId,  String? signSlug,  List<String> options,  int answerIndex,  List<String> optionSlugs)?  recognise,TResult Function( String signId,  String? signSlug,  String meaning,  int answerIndex,  int optionCount,  List<String> optionSlugs)?  pickSign,TResult Function( String signId,  String? signSlug,  List<String> words,  List<int> videoOrder,  List<String> optionSlugs)?  matchPairs,TResult Function( String signId,  String? signSlug,  String title,  String almostChip,  String almostHint,  ExerciseDto fallback,  bool verified)?  signIt,TResult Function( String signId,  String? signSlug,  List<String> letters,  String meaning,  ExerciseDto fallback)?  fingerspell,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case WatchExerciseDto() when watch != null:
-return watch(_that.signId,_that.title,_that.description,_that.tip,_that.verified);case RecogniseExerciseDto() when recognise != null:
-return recognise(_that.signId,_that.options,_that.answerIndex);case PickSignExerciseDto() when pickSign != null:
-return pickSign(_that.signId,_that.meaning,_that.answerIndex,_that.optionCount);case MatchPairsExerciseDto() when matchPairs != null:
-return matchPairs(_that.signId,_that.words,_that.videoOrder);case SignItExerciseDto() when signIt != null:
-return signIt(_that.signId,_that.title,_that.almostChip,_that.almostHint,_that.fallback,_that.verified);case FingerspellExerciseDto() when fingerspell != null:
-return fingerspell(_that.signId,_that.letters,_that.meaning,_that.fallback);case _:
+return watch(_that.signId,_that.signSlug,_that.title,_that.description,_that.tip,_that.verified);case RecogniseExerciseDto() when recognise != null:
+return recognise(_that.signId,_that.signSlug,_that.options,_that.answerIndex,_that.optionSlugs);case PickSignExerciseDto() when pickSign != null:
+return pickSign(_that.signId,_that.signSlug,_that.meaning,_that.answerIndex,_that.optionCount,_that.optionSlugs);case MatchPairsExerciseDto() when matchPairs != null:
+return matchPairs(_that.signId,_that.signSlug,_that.words,_that.videoOrder,_that.optionSlugs);case SignItExerciseDto() when signIt != null:
+return signIt(_that.signId,_that.signSlug,_that.title,_that.almostChip,_that.almostHint,_that.fallback,_that.verified);case FingerspellExerciseDto() when fingerspell != null:
+return fingerspell(_that.signId,_that.signSlug,_that.letters,_that.meaning,_that.fallback);case _:
   return orElse();
 
 }
@@ -533,15 +543,15 @@ return fingerspell(_that.signId,_that.letters,_that.meaning,_that.fallback);case
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String signId,  String title,  String description,  String tip,  bool verified)  watch,required TResult Function( String signId,  List<String> options,  int answerIndex)  recognise,required TResult Function( String signId,  String meaning,  int answerIndex,  int optionCount)  pickSign,required TResult Function( String signId,  List<String> words,  List<int> videoOrder)  matchPairs,required TResult Function( String signId,  String title,  String almostChip,  String almostHint,  ExerciseDto fallback,  bool verified)  signIt,required TResult Function( String signId,  List<String> letters,  String meaning,  ExerciseDto fallback)  fingerspell,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String signId,  String? signSlug,  String title,  String? description,  String tip,  bool verified)  watch,required TResult Function( String signId,  String? signSlug,  List<String> options,  int answerIndex,  List<String> optionSlugs)  recognise,required TResult Function( String signId,  String? signSlug,  String meaning,  int answerIndex,  int optionCount,  List<String> optionSlugs)  pickSign,required TResult Function( String signId,  String? signSlug,  List<String> words,  List<int> videoOrder,  List<String> optionSlugs)  matchPairs,required TResult Function( String signId,  String? signSlug,  String title,  String almostChip,  String almostHint,  ExerciseDto fallback,  bool verified)  signIt,required TResult Function( String signId,  String? signSlug,  List<String> letters,  String meaning,  ExerciseDto fallback)  fingerspell,}) {final _that = this;
 switch (_that) {
 case WatchExerciseDto():
-return watch(_that.signId,_that.title,_that.description,_that.tip,_that.verified);case RecogniseExerciseDto():
-return recognise(_that.signId,_that.options,_that.answerIndex);case PickSignExerciseDto():
-return pickSign(_that.signId,_that.meaning,_that.answerIndex,_that.optionCount);case MatchPairsExerciseDto():
-return matchPairs(_that.signId,_that.words,_that.videoOrder);case SignItExerciseDto():
-return signIt(_that.signId,_that.title,_that.almostChip,_that.almostHint,_that.fallback,_that.verified);case FingerspellExerciseDto():
-return fingerspell(_that.signId,_that.letters,_that.meaning,_that.fallback);}
+return watch(_that.signId,_that.signSlug,_that.title,_that.description,_that.tip,_that.verified);case RecogniseExerciseDto():
+return recognise(_that.signId,_that.signSlug,_that.options,_that.answerIndex,_that.optionSlugs);case PickSignExerciseDto():
+return pickSign(_that.signId,_that.signSlug,_that.meaning,_that.answerIndex,_that.optionCount,_that.optionSlugs);case MatchPairsExerciseDto():
+return matchPairs(_that.signId,_that.signSlug,_that.words,_that.videoOrder,_that.optionSlugs);case SignItExerciseDto():
+return signIt(_that.signId,_that.signSlug,_that.title,_that.almostChip,_that.almostHint,_that.fallback,_that.verified);case FingerspellExerciseDto():
+return fingerspell(_that.signId,_that.signSlug,_that.letters,_that.meaning,_that.fallback);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -555,15 +565,15 @@ return fingerspell(_that.signId,_that.letters,_that.meaning,_that.fallback);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String signId,  String title,  String description,  String tip,  bool verified)?  watch,TResult? Function( String signId,  List<String> options,  int answerIndex)?  recognise,TResult? Function( String signId,  String meaning,  int answerIndex,  int optionCount)?  pickSign,TResult? Function( String signId,  List<String> words,  List<int> videoOrder)?  matchPairs,TResult? Function( String signId,  String title,  String almostChip,  String almostHint,  ExerciseDto fallback,  bool verified)?  signIt,TResult? Function( String signId,  List<String> letters,  String meaning,  ExerciseDto fallback)?  fingerspell,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String signId,  String? signSlug,  String title,  String? description,  String tip,  bool verified)?  watch,TResult? Function( String signId,  String? signSlug,  List<String> options,  int answerIndex,  List<String> optionSlugs)?  recognise,TResult? Function( String signId,  String? signSlug,  String meaning,  int answerIndex,  int optionCount,  List<String> optionSlugs)?  pickSign,TResult? Function( String signId,  String? signSlug,  List<String> words,  List<int> videoOrder,  List<String> optionSlugs)?  matchPairs,TResult? Function( String signId,  String? signSlug,  String title,  String almostChip,  String almostHint,  ExerciseDto fallback,  bool verified)?  signIt,TResult? Function( String signId,  String? signSlug,  List<String> letters,  String meaning,  ExerciseDto fallback)?  fingerspell,}) {final _that = this;
 switch (_that) {
 case WatchExerciseDto() when watch != null:
-return watch(_that.signId,_that.title,_that.description,_that.tip,_that.verified);case RecogniseExerciseDto() when recognise != null:
-return recognise(_that.signId,_that.options,_that.answerIndex);case PickSignExerciseDto() when pickSign != null:
-return pickSign(_that.signId,_that.meaning,_that.answerIndex,_that.optionCount);case MatchPairsExerciseDto() when matchPairs != null:
-return matchPairs(_that.signId,_that.words,_that.videoOrder);case SignItExerciseDto() when signIt != null:
-return signIt(_that.signId,_that.title,_that.almostChip,_that.almostHint,_that.fallback,_that.verified);case FingerspellExerciseDto() when fingerspell != null:
-return fingerspell(_that.signId,_that.letters,_that.meaning,_that.fallback);case _:
+return watch(_that.signId,_that.signSlug,_that.title,_that.description,_that.tip,_that.verified);case RecogniseExerciseDto() when recognise != null:
+return recognise(_that.signId,_that.signSlug,_that.options,_that.answerIndex,_that.optionSlugs);case PickSignExerciseDto() when pickSign != null:
+return pickSign(_that.signId,_that.signSlug,_that.meaning,_that.answerIndex,_that.optionCount,_that.optionSlugs);case MatchPairsExerciseDto() when matchPairs != null:
+return matchPairs(_that.signId,_that.signSlug,_that.words,_that.videoOrder,_that.optionSlugs);case SignItExerciseDto() when signIt != null:
+return signIt(_that.signId,_that.signSlug,_that.title,_that.almostChip,_that.almostHint,_that.fallback,_that.verified);case FingerspellExerciseDto() when fingerspell != null:
+return fingerspell(_that.signId,_that.signSlug,_that.letters,_that.meaning,_that.fallback);case _:
   return null;
 
 }
@@ -575,12 +585,13 @@ return fingerspell(_that.signId,_that.letters,_that.meaning,_that.fallback);case
 @JsonSerializable()
 
 class WatchExerciseDto extends ExerciseDto {
-  const WatchExerciseDto({required this.signId, required this.title, required this.description, required this.tip, this.verified = false,  String? $type}): $type = $type ?? 'watch',super._();
+  const WatchExerciseDto({required this.signId, this.signSlug, required this.title, this.description, required this.tip, this.verified = false,  String? $type}): $type = $type ?? 'watch',super._();
   factory WatchExerciseDto.fromJson(Map<String, dynamic> json) => _$WatchExerciseDtoFromJson(json);
 
 @override final  String signId;
+@override final  String? signSlug;
  final  String title;
- final  String description;
+ final  String? description;
  final  String tip;
 @JsonKey() final  bool verified;
 
@@ -601,18 +612,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is WatchExerciseDto&&(identical(other.signId, signId) || other.signId == signId)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.tip, tip) || other.tip == tip)&&(identical(other.verified, verified) || other.verified == verified));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is WatchExerciseDto&&(identical(other.signId, signId) || other.signId == signId)&&(identical(other.signSlug, signSlug) || other.signSlug == signSlug)&&(identical(other.title, title) || other.title == title)&&(identical(other.description, description) || other.description == description)&&(identical(other.tip, tip) || other.tip == tip)&&(identical(other.verified, verified) || other.verified == verified));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,signId,title,description,tip,verified);
+    return Object.hash(runtimeType,signId,signSlug,title,description,tip,verified);
 }
 
 @override
 String toString() {
-    return 'ExerciseDto.watch(signId: $signId, title: $title, description: $description, tip: $tip, verified: $verified)';
+    return 'ExerciseDto.watch(signId: $signId, signSlug: $signSlug, title: $title, description: $description, tip: $tip, verified: $verified)';
 }
 
 
@@ -623,7 +634,7 @@ abstract mixin class $WatchExerciseDtoCopyWith<$Res> implements $ExerciseDtoCopy
   factory $WatchExerciseDtoCopyWith(WatchExerciseDto value, $Res Function(WatchExerciseDto) _then) = _$WatchExerciseDtoCopyWithImpl;
 @override @useResult
 $Res call({
- String signId, String title, String description, String tip, bool verified
+ String signId, String? signSlug, String title, String? description, String tip, bool verified
 });
 
 
@@ -640,12 +651,13 @@ class _$WatchExerciseDtoCopyWithImpl<$Res>
 
 /// Create a copy of ExerciseDto
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? signId = null,Object? title = null,Object? description = null,Object? tip = null,Object? verified = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? signId = null,Object? signSlug = freezed,Object? title = null,Object? description = freezed,Object? tip = null,Object? verified = null,}) {
   return _then(WatchExerciseDto(
 signId: null == signId ? _self.signId : signId // ignore: cast_nullable_to_non_nullable
-as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
-as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
-as String,tip: null == tip ? _self.tip : tip // ignore: cast_nullable_to_non_nullable
+as String,signSlug: freezed == signSlug ? _self.signSlug : signSlug // ignore: cast_nullable_to_non_nullable
+as String?,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String?,tip: null == tip ? _self.tip : tip // ignore: cast_nullable_to_non_nullable
 as String,verified: null == verified ? _self.verified : verified // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
@@ -658,10 +670,11 @@ as bool,
 @JsonSerializable()
 
 class RecogniseExerciseDto extends ExerciseDto {
-  const RecogniseExerciseDto({required this.signId, required  List<String> options, required this.answerIndex,  String? $type}): _options = options,$type = $type ?? 'recognise',super._();
+  const RecogniseExerciseDto({required this.signId, this.signSlug, required  List<String> options, required this.answerIndex,  List<String> optionSlugs = const [],  String? $type}): _options = options,_optionSlugs = optionSlugs,$type = $type ?? 'recognise',super._();
   factory RecogniseExerciseDto.fromJson(Map<String, dynamic> json) => _$RecogniseExerciseDtoFromJson(json);
 
 @override final  String signId;
+@override final  String? signSlug;
  final  List<String> _options;
  List<String> get options {
   if (_options is EqualUnmodifiableListView) return _options;
@@ -670,6 +683,13 @@ class RecogniseExerciseDto extends ExerciseDto {
 }
 
  final  int answerIndex;
+ final  List<String> _optionSlugs;
+@JsonKey() List<String> get optionSlugs {
+  if (_optionSlugs is EqualUnmodifiableListView) return _optionSlugs;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_optionSlugs);
+}
+
 
 @JsonKey(name: 'type')
 final String $type;
@@ -688,18 +708,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is RecogniseExerciseDto&&(identical(other.signId, signId) || other.signId == signId)&&const DeepCollectionEquality().equals(other.options, _options)&&(identical(other.answerIndex, answerIndex) || other.answerIndex == answerIndex));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is RecogniseExerciseDto&&(identical(other.signId, signId) || other.signId == signId)&&(identical(other.signSlug, signSlug) || other.signSlug == signSlug)&&const DeepCollectionEquality().equals(other.options, _options)&&(identical(other.answerIndex, answerIndex) || other.answerIndex == answerIndex)&&const DeepCollectionEquality().equals(other.optionSlugs, _optionSlugs));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,signId,const DeepCollectionEquality().hash(_options),answerIndex);
+    return Object.hash(runtimeType,signId,signSlug,const DeepCollectionEquality().hash(_options),answerIndex,const DeepCollectionEquality().hash(_optionSlugs));
 }
 
 @override
 String toString() {
-    return 'ExerciseDto.recognise(signId: $signId, options: $options, answerIndex: $answerIndex)';
+    return 'ExerciseDto.recognise(signId: $signId, signSlug: $signSlug, options: $options, answerIndex: $answerIndex, optionSlugs: $optionSlugs)';
 }
 
 
@@ -710,7 +730,7 @@ abstract mixin class $RecogniseExerciseDtoCopyWith<$Res> implements $ExerciseDto
   factory $RecogniseExerciseDtoCopyWith(RecogniseExerciseDto value, $Res Function(RecogniseExerciseDto) _then) = _$RecogniseExerciseDtoCopyWithImpl;
 @override @useResult
 $Res call({
- String signId, List<String> options, int answerIndex
+ String signId, String? signSlug, List<String> options, int answerIndex, List<String> optionSlugs
 });
 
 
@@ -727,12 +747,14 @@ class _$RecogniseExerciseDtoCopyWithImpl<$Res>
 
 /// Create a copy of ExerciseDto
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? signId = null,Object? options = null,Object? answerIndex = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? signId = null,Object? signSlug = freezed,Object? options = null,Object? answerIndex = null,Object? optionSlugs = null,}) {
   return _then(RecogniseExerciseDto(
 signId: null == signId ? _self.signId : signId // ignore: cast_nullable_to_non_nullable
-as String,options: null == options ? _self._options : options // ignore: cast_nullable_to_non_nullable
+as String,signSlug: freezed == signSlug ? _self.signSlug : signSlug // ignore: cast_nullable_to_non_nullable
+as String?,options: null == options ? _self._options : options // ignore: cast_nullable_to_non_nullable
 as List<String>,answerIndex: null == answerIndex ? _self.answerIndex : answerIndex // ignore: cast_nullable_to_non_nullable
-as int,
+as int,optionSlugs: null == optionSlugs ? _self._optionSlugs : optionSlugs // ignore: cast_nullable_to_non_nullable
+as List<String>,
   ));
 }
 
@@ -743,13 +765,21 @@ as int,
 @JsonSerializable()
 
 class PickSignExerciseDto extends ExerciseDto {
-  const PickSignExerciseDto({required this.signId, required this.meaning, required this.answerIndex, this.optionCount = 4,  String? $type}): $type = $type ?? 'pickSign',super._();
+  const PickSignExerciseDto({required this.signId, this.signSlug, required this.meaning, required this.answerIndex, this.optionCount = 4,  List<String> optionSlugs = const [],  String? $type}): _optionSlugs = optionSlugs,$type = $type ?? 'pickSign',super._();
   factory PickSignExerciseDto.fromJson(Map<String, dynamic> json) => _$PickSignExerciseDtoFromJson(json);
 
 @override final  String signId;
+@override final  String? signSlug;
  final  String meaning;
  final  int answerIndex;
 @JsonKey() final  int optionCount;
+ final  List<String> _optionSlugs;
+@JsonKey() List<String> get optionSlugs {
+  if (_optionSlugs is EqualUnmodifiableListView) return _optionSlugs;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_optionSlugs);
+}
+
 
 @JsonKey(name: 'type')
 final String $type;
@@ -768,18 +798,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is PickSignExerciseDto&&(identical(other.signId, signId) || other.signId == signId)&&(identical(other.meaning, meaning) || other.meaning == meaning)&&(identical(other.answerIndex, answerIndex) || other.answerIndex == answerIndex)&&(identical(other.optionCount, optionCount) || other.optionCount == optionCount));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is PickSignExerciseDto&&(identical(other.signId, signId) || other.signId == signId)&&(identical(other.signSlug, signSlug) || other.signSlug == signSlug)&&(identical(other.meaning, meaning) || other.meaning == meaning)&&(identical(other.answerIndex, answerIndex) || other.answerIndex == answerIndex)&&(identical(other.optionCount, optionCount) || other.optionCount == optionCount)&&const DeepCollectionEquality().equals(other.optionSlugs, _optionSlugs));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,signId,meaning,answerIndex,optionCount);
+    return Object.hash(runtimeType,signId,signSlug,meaning,answerIndex,optionCount,const DeepCollectionEquality().hash(_optionSlugs));
 }
 
 @override
 String toString() {
-    return 'ExerciseDto.pickSign(signId: $signId, meaning: $meaning, answerIndex: $answerIndex, optionCount: $optionCount)';
+    return 'ExerciseDto.pickSign(signId: $signId, signSlug: $signSlug, meaning: $meaning, answerIndex: $answerIndex, optionCount: $optionCount, optionSlugs: $optionSlugs)';
 }
 
 
@@ -790,7 +820,7 @@ abstract mixin class $PickSignExerciseDtoCopyWith<$Res> implements $ExerciseDtoC
   factory $PickSignExerciseDtoCopyWith(PickSignExerciseDto value, $Res Function(PickSignExerciseDto) _then) = _$PickSignExerciseDtoCopyWithImpl;
 @override @useResult
 $Res call({
- String signId, String meaning, int answerIndex, int optionCount
+ String signId, String? signSlug, String meaning, int answerIndex, int optionCount, List<String> optionSlugs
 });
 
 
@@ -807,13 +837,15 @@ class _$PickSignExerciseDtoCopyWithImpl<$Res>
 
 /// Create a copy of ExerciseDto
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? signId = null,Object? meaning = null,Object? answerIndex = null,Object? optionCount = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? signId = null,Object? signSlug = freezed,Object? meaning = null,Object? answerIndex = null,Object? optionCount = null,Object? optionSlugs = null,}) {
   return _then(PickSignExerciseDto(
 signId: null == signId ? _self.signId : signId // ignore: cast_nullable_to_non_nullable
-as String,meaning: null == meaning ? _self.meaning : meaning // ignore: cast_nullable_to_non_nullable
+as String,signSlug: freezed == signSlug ? _self.signSlug : signSlug // ignore: cast_nullable_to_non_nullable
+as String?,meaning: null == meaning ? _self.meaning : meaning // ignore: cast_nullable_to_non_nullable
 as String,answerIndex: null == answerIndex ? _self.answerIndex : answerIndex // ignore: cast_nullable_to_non_nullable
 as int,optionCount: null == optionCount ? _self.optionCount : optionCount // ignore: cast_nullable_to_non_nullable
-as int,
+as int,optionSlugs: null == optionSlugs ? _self._optionSlugs : optionSlugs // ignore: cast_nullable_to_non_nullable
+as List<String>,
   ));
 }
 
@@ -824,10 +856,11 @@ as int,
 @JsonSerializable()
 
 class MatchPairsExerciseDto extends ExerciseDto {
-  const MatchPairsExerciseDto({required this.signId, required  List<String> words, required  List<int> videoOrder,  String? $type}): _words = words,_videoOrder = videoOrder,$type = $type ?? 'matchPairs',super._();
+  const MatchPairsExerciseDto({required this.signId, this.signSlug, required  List<String> words, required  List<int> videoOrder,  List<String> optionSlugs = const [],  String? $type}): _words = words,_videoOrder = videoOrder,_optionSlugs = optionSlugs,$type = $type ?? 'matchPairs',super._();
   factory MatchPairsExerciseDto.fromJson(Map<String, dynamic> json) => _$MatchPairsExerciseDtoFromJson(json);
 
 @override final  String signId;
+@override final  String? signSlug;
  final  List<String> _words;
  List<String> get words {
   if (_words is EqualUnmodifiableListView) return _words;
@@ -840,6 +873,13 @@ class MatchPairsExerciseDto extends ExerciseDto {
   if (_videoOrder is EqualUnmodifiableListView) return _videoOrder;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(_videoOrder);
+}
+
+ final  List<String> _optionSlugs;
+@JsonKey() List<String> get optionSlugs {
+  if (_optionSlugs is EqualUnmodifiableListView) return _optionSlugs;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_optionSlugs);
 }
 
 
@@ -860,18 +900,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is MatchPairsExerciseDto&&(identical(other.signId, signId) || other.signId == signId)&&const DeepCollectionEquality().equals(other.words, _words)&&const DeepCollectionEquality().equals(other.videoOrder, _videoOrder));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is MatchPairsExerciseDto&&(identical(other.signId, signId) || other.signId == signId)&&(identical(other.signSlug, signSlug) || other.signSlug == signSlug)&&const DeepCollectionEquality().equals(other.words, _words)&&const DeepCollectionEquality().equals(other.videoOrder, _videoOrder)&&const DeepCollectionEquality().equals(other.optionSlugs, _optionSlugs));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,signId,const DeepCollectionEquality().hash(_words),const DeepCollectionEquality().hash(_videoOrder));
+    return Object.hash(runtimeType,signId,signSlug,const DeepCollectionEquality().hash(_words),const DeepCollectionEquality().hash(_videoOrder),const DeepCollectionEquality().hash(_optionSlugs));
 }
 
 @override
 String toString() {
-    return 'ExerciseDto.matchPairs(signId: $signId, words: $words, videoOrder: $videoOrder)';
+    return 'ExerciseDto.matchPairs(signId: $signId, signSlug: $signSlug, words: $words, videoOrder: $videoOrder, optionSlugs: $optionSlugs)';
 }
 
 
@@ -882,7 +922,7 @@ abstract mixin class $MatchPairsExerciseDtoCopyWith<$Res> implements $ExerciseDt
   factory $MatchPairsExerciseDtoCopyWith(MatchPairsExerciseDto value, $Res Function(MatchPairsExerciseDto) _then) = _$MatchPairsExerciseDtoCopyWithImpl;
 @override @useResult
 $Res call({
- String signId, List<String> words, List<int> videoOrder
+ String signId, String? signSlug, List<String> words, List<int> videoOrder, List<String> optionSlugs
 });
 
 
@@ -899,12 +939,14 @@ class _$MatchPairsExerciseDtoCopyWithImpl<$Res>
 
 /// Create a copy of ExerciseDto
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? signId = null,Object? words = null,Object? videoOrder = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? signId = null,Object? signSlug = freezed,Object? words = null,Object? videoOrder = null,Object? optionSlugs = null,}) {
   return _then(MatchPairsExerciseDto(
 signId: null == signId ? _self.signId : signId // ignore: cast_nullable_to_non_nullable
-as String,words: null == words ? _self._words : words // ignore: cast_nullable_to_non_nullable
+as String,signSlug: freezed == signSlug ? _self.signSlug : signSlug // ignore: cast_nullable_to_non_nullable
+as String?,words: null == words ? _self._words : words // ignore: cast_nullable_to_non_nullable
 as List<String>,videoOrder: null == videoOrder ? _self._videoOrder : videoOrder // ignore: cast_nullable_to_non_nullable
-as List<int>,
+as List<int>,optionSlugs: null == optionSlugs ? _self._optionSlugs : optionSlugs // ignore: cast_nullable_to_non_nullable
+as List<String>,
   ));
 }
 
@@ -915,10 +957,11 @@ as List<int>,
 @JsonSerializable()
 
 class SignItExerciseDto extends ExerciseDto {
-  const SignItExerciseDto({required this.signId, required this.title, required this.almostChip, required this.almostHint, required this.fallback, this.verified = false,  String? $type}): $type = $type ?? 'signIt',super._();
+  const SignItExerciseDto({required this.signId, this.signSlug, required this.title, required this.almostChip, required this.almostHint, required this.fallback, this.verified = false,  String? $type}): $type = $type ?? 'signIt',super._();
   factory SignItExerciseDto.fromJson(Map<String, dynamic> json) => _$SignItExerciseDtoFromJson(json);
 
 @override final  String signId;
+@override final  String? signSlug;
  final  String title;
  final  String almostChip;
  final  String almostHint;
@@ -942,18 +985,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is SignItExerciseDto&&(identical(other.signId, signId) || other.signId == signId)&&(identical(other.title, title) || other.title == title)&&(identical(other.almostChip, almostChip) || other.almostChip == almostChip)&&(identical(other.almostHint, almostHint) || other.almostHint == almostHint)&&(identical(other.fallback, fallback) || other.fallback == fallback)&&(identical(other.verified, verified) || other.verified == verified));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is SignItExerciseDto&&(identical(other.signId, signId) || other.signId == signId)&&(identical(other.signSlug, signSlug) || other.signSlug == signSlug)&&(identical(other.title, title) || other.title == title)&&(identical(other.almostChip, almostChip) || other.almostChip == almostChip)&&(identical(other.almostHint, almostHint) || other.almostHint == almostHint)&&(identical(other.fallback, fallback) || other.fallback == fallback)&&(identical(other.verified, verified) || other.verified == verified));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,signId,title,almostChip,almostHint,fallback,verified);
+    return Object.hash(runtimeType,signId,signSlug,title,almostChip,almostHint,fallback,verified);
 }
 
 @override
 String toString() {
-    return 'ExerciseDto.signIt(signId: $signId, title: $title, almostChip: $almostChip, almostHint: $almostHint, fallback: $fallback, verified: $verified)';
+    return 'ExerciseDto.signIt(signId: $signId, signSlug: $signSlug, title: $title, almostChip: $almostChip, almostHint: $almostHint, fallback: $fallback, verified: $verified)';
 }
 
 
@@ -964,7 +1007,7 @@ abstract mixin class $SignItExerciseDtoCopyWith<$Res> implements $ExerciseDtoCop
   factory $SignItExerciseDtoCopyWith(SignItExerciseDto value, $Res Function(SignItExerciseDto) _then) = _$SignItExerciseDtoCopyWithImpl;
 @override @useResult
 $Res call({
- String signId, String title, String almostChip, String almostHint, ExerciseDto fallback, bool verified
+ String signId, String? signSlug, String title, String almostChip, String almostHint, ExerciseDto fallback, bool verified
 });
 
 
@@ -981,10 +1024,11 @@ class _$SignItExerciseDtoCopyWithImpl<$Res>
 
 /// Create a copy of ExerciseDto
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? signId = null,Object? title = null,Object? almostChip = null,Object? almostHint = null,Object? fallback = null,Object? verified = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? signId = null,Object? signSlug = freezed,Object? title = null,Object? almostChip = null,Object? almostHint = null,Object? fallback = null,Object? verified = null,}) {
   return _then(SignItExerciseDto(
 signId: null == signId ? _self.signId : signId // ignore: cast_nullable_to_non_nullable
-as String,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,signSlug: freezed == signSlug ? _self.signSlug : signSlug // ignore: cast_nullable_to_non_nullable
+as String?,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,almostChip: null == almostChip ? _self.almostChip : almostChip // ignore: cast_nullable_to_non_nullable
 as String,almostHint: null == almostHint ? _self.almostHint : almostHint // ignore: cast_nullable_to_non_nullable
 as String,fallback: null == fallback ? _self.fallback : fallback // ignore: cast_nullable_to_non_nullable
@@ -1009,10 +1053,11 @@ $ExerciseDtoCopyWith<$Res> get fallback {
 @JsonSerializable()
 
 class FingerspellExerciseDto extends ExerciseDto {
-  const FingerspellExerciseDto({required this.signId, required  List<String> letters, required this.meaning, required this.fallback,  String? $type}): _letters = letters,$type = $type ?? 'fingerspell',super._();
+  const FingerspellExerciseDto({required this.signId, this.signSlug, required  List<String> letters, required this.meaning, required this.fallback,  String? $type}): _letters = letters,$type = $type ?? 'fingerspell',super._();
   factory FingerspellExerciseDto.fromJson(Map<String, dynamic> json) => _$FingerspellExerciseDtoFromJson(json);
 
 @override final  String signId;
+@override final  String? signSlug;
  final  List<String> _letters;
  List<String> get letters {
   if (_letters is EqualUnmodifiableListView) return _letters;
@@ -1040,18 +1085,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is FingerspellExerciseDto&&(identical(other.signId, signId) || other.signId == signId)&&const DeepCollectionEquality().equals(other.letters, _letters)&&(identical(other.meaning, meaning) || other.meaning == meaning)&&(identical(other.fallback, fallback) || other.fallback == fallback));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is FingerspellExerciseDto&&(identical(other.signId, signId) || other.signId == signId)&&(identical(other.signSlug, signSlug) || other.signSlug == signSlug)&&const DeepCollectionEquality().equals(other.letters, _letters)&&(identical(other.meaning, meaning) || other.meaning == meaning)&&(identical(other.fallback, fallback) || other.fallback == fallback));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,signId,const DeepCollectionEquality().hash(_letters),meaning,fallback);
+    return Object.hash(runtimeType,signId,signSlug,const DeepCollectionEquality().hash(_letters),meaning,fallback);
 }
 
 @override
 String toString() {
-    return 'ExerciseDto.fingerspell(signId: $signId, letters: $letters, meaning: $meaning, fallback: $fallback)';
+    return 'ExerciseDto.fingerspell(signId: $signId, signSlug: $signSlug, letters: $letters, meaning: $meaning, fallback: $fallback)';
 }
 
 
@@ -1062,7 +1107,7 @@ abstract mixin class $FingerspellExerciseDtoCopyWith<$Res> implements $ExerciseD
   factory $FingerspellExerciseDtoCopyWith(FingerspellExerciseDto value, $Res Function(FingerspellExerciseDto) _then) = _$FingerspellExerciseDtoCopyWithImpl;
 @override @useResult
 $Res call({
- String signId, List<String> letters, String meaning, ExerciseDto fallback
+ String signId, String? signSlug, List<String> letters, String meaning, ExerciseDto fallback
 });
 
 
@@ -1079,10 +1124,11 @@ class _$FingerspellExerciseDtoCopyWithImpl<$Res>
 
 /// Create a copy of ExerciseDto
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? signId = null,Object? letters = null,Object? meaning = null,Object? fallback = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? signId = null,Object? signSlug = freezed,Object? letters = null,Object? meaning = null,Object? fallback = null,}) {
   return _then(FingerspellExerciseDto(
 signId: null == signId ? _self.signId : signId // ignore: cast_nullable_to_non_nullable
-as String,letters: null == letters ? _self._letters : letters // ignore: cast_nullable_to_non_nullable
+as String,signSlug: freezed == signSlug ? _self.signSlug : signSlug // ignore: cast_nullable_to_non_nullable
+as String?,letters: null == letters ? _self._letters : letters // ignore: cast_nullable_to_non_nullable
 as List<String>,meaning: null == meaning ? _self.meaning : meaning // ignore: cast_nullable_to_non_nullable
 as String,fallback: null == fallback ? _self.fallback : fallback // ignore: cast_nullable_to_non_nullable
 as ExerciseDto,

@@ -1,5 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import '../../../dictionary/domain/entities/sign.dart';
 import '../../../learn/domain/entities/lesson_summary.dart';
 import 'exercise.dart';
 
@@ -15,5 +16,9 @@ abstract class Lesson with _$Lesson {
 
     /// Title, kind and size, as on the path.
     LessonSummary? summary,
+
+    /// Every sign the exercises show, with short-lived signed media URLs
+    /// (never cache these).
+    @Default([]) List<Sign> signs,
   }) = _Lesson;
 }

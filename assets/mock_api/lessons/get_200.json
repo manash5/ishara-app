@@ -6,46 +6,67 @@
     "lesson": {
       "id": "bd40c5dd-7e41-5609-bc81-7a678fe0967c",
       "unitId": "430d1101-6f2d-5de5-b201-d1d632b83de7",
-      "title": "Thank you",
+      "title": "अ आ क ख",
       "kind": "lesson",
       "state": "current",
-      "signCount": 3,
+      "signCount": 4,
       "minutes": 5
     },
     "exercises": [
       {
         "type": "watch",
-        "signId": "9010db34-4029-511e-bbed-d00a6b244f75",
-        "title": "Thank you",
-        "description": "Touch your chin with a flat hand, then move it forward and down — like blowing a gentle kiss.",
-        "tip": "Tip: play at 0.5× to see the handshape clearly.",
+        "signId": "5df176f2-104c-5f01-8325-e1bc73cb8e14",
+        "signSlug": "a",
+        "title": "अ  a",
+        "description": null,
+        "tip": "Watch the hand shape. Slow motion and the mirror button can help.",
         "verified": false
       },
       {
         "type": "recognise",
-        "signId": "9010db34-4029-511e-bbed-d00a6b244f75",
+        "signId": "5df176f2-104c-5f01-8325-e1bc73cb8e14",
+        "signSlug": "a",
         "options": [
-          "Thank you",
-          "Sorry",
-          "Hello",
-          "Please"
+          "अ  a",
+          "आ  ā",
+          "क  ka",
+          "ख  kha"
+        ],
+        "optionSlugs": [
+          "a",
+          "aa",
+          "ka",
+          "kha"
         ],
         "answerIndex": 0
       },
       {
         "type": "pickSign",
-        "signId": "386bd0e8-8cf0-51ae-8f63-59b5e755b82b",
-        "meaning": "Sorry",
+        "signId": "3504f383-3b56-51a1-b8b7-09b97a76e37c",
+        "signSlug": "ka",
+        "meaning": "क  ka",
+        "optionSlugs": [
+          "a",
+          "ka",
+          "kha",
+          "ga"
+        ],
         "answerIndex": 1,
         "optionCount": 4
       },
       {
         "type": "matchPairs",
-        "signId": "15b80b31-b832-58ab-9a83-b8f93bb144e6",
+        "signId": "5062312a-230d-5b06-a9b5-205df2e7f20f",
+        "signSlug": "ga",
         "words": [
-          "Hello",
-          "Please",
-          "Sorry"
+          "ग  ga",
+          "घ  gha",
+          "क  ka"
+        ],
+        "optionSlugs": [
+          "ga",
+          "gha",
+          "ka"
         ],
         "videoOrder": [
           0,
@@ -56,25 +77,34 @@
       {
         "type": "signIt",
         "signId": "91a1aaec-304d-5c72-8be7-3404cc351df2",
+        "signSlug": "namaste",
         "title": "Namaste",
         "almostChip": "Index finger",
-        "almostHint": "Curl your index finger toward your palm.",
+        "almostHint": "Hold the handshape still for a moment.",
         "verified": false,
         "fallback": {
           "type": "recognise",
           "signId": "91a1aaec-304d-5c72-8be7-3404cc351df2",
+          "signSlug": "namaste",
           "options": [
             "Namaste",
+            "Thank you",
             "Sorry",
-            "Hello",
             "Please"
+          ],
+          "optionSlugs": [
+            "namaste",
+            "thank_you",
+            "sorry",
+            "please"
           ],
           "answerIndex": 0
         }
       },
       {
         "type": "fingerspell",
-        "signId": "b4b6da53-a4ea-50c0-a933-4a32d08704dc",
+        "signId": "3504f383-3b56-51a1-b8b7-09b97a76e37c",
+        "signSlug": "ka",
         "letters": [
           "क",
           "म",
@@ -83,7 +113,8 @@
         "meaning": "lotus",
         "fallback": {
           "type": "recognise",
-          "signId": "b4b6da53-a4ea-50c0-a933-4a32d08704dc",
+          "signId": "3504f383-3b56-51a1-b8b7-09b97a76e37c",
+          "signSlug": "ka",
           "options": [
             "कमल · lotus",
             "Namaste",
@@ -92,6 +123,188 @@
           ],
           "answerIndex": 0
         }
+      }
+    ],
+    "signs": [
+      {
+        "id": "5df176f2-104c-5f01-8325-e1bc73cb8e14",
+        "slug": "a",
+        "kind": "letter",
+        "category": "vowel",
+        "letterGroup": "vowel",
+        "glyph": "अ",
+        "meaningEn": "a",
+        "meaningNe": null,
+        "howTo": null,
+        "recognitionMethod": "none",
+        "recognitionKey": "a",
+        "verification": "placeholder",
+        "attribution": "NSL23 dataset – Sunuwar, Borah & Kharga (2024), Data in Brief 53:110080, doi:10.1016/j.dib.2024.110080, CC BY 4.0",
+        "animationUrl": null,
+        "posterUrl": null,
+        "videoUrl": null
+      },
+      {
+        "id": "223c9df7-0fc9-5c68-a379-93ea8c9ee051",
+        "slug": "aa",
+        "kind": "letter",
+        "category": "vowel",
+        "letterGroup": "vowel",
+        "glyph": "आ",
+        "meaningEn": "ā",
+        "meaningNe": null,
+        "howTo": null,
+        "recognitionMethod": "none",
+        "recognitionKey": "aa",
+        "verification": "placeholder",
+        "attribution": "NSL23 dataset – Sunuwar, Borah & Kharga (2024), Data in Brief 53:110080, doi:10.1016/j.dib.2024.110080, CC BY 4.0",
+        "animationUrl": null,
+        "posterUrl": null,
+        "videoUrl": null
+      },
+      {
+        "id": "3504f383-3b56-51a1-b8b7-09b97a76e37c",
+        "slug": "ka",
+        "kind": "letter",
+        "category": "consonant",
+        "letterGroup": "ka_varga",
+        "glyph": "क",
+        "meaningEn": "ka",
+        "meaningNe": null,
+        "howTo": null,
+        "recognitionMethod": "none",
+        "recognitionKey": "ka",
+        "verification": "placeholder",
+        "attribution": "NSL23 dataset – Sunuwar, Borah & Kharga (2024), Data in Brief 53:110080, doi:10.1016/j.dib.2024.110080, CC BY 4.0",
+        "animationUrl": null,
+        "posterUrl": null,
+        "videoUrl": null
+      },
+      {
+        "id": "3c56f89a-7fc0-5679-9f44-53f68bd916d5",
+        "slug": "kha",
+        "kind": "letter",
+        "category": "consonant",
+        "letterGroup": "ka_varga",
+        "glyph": "ख",
+        "meaningEn": "kha",
+        "meaningNe": null,
+        "howTo": null,
+        "recognitionMethod": "none",
+        "recognitionKey": "kha",
+        "verification": "placeholder",
+        "attribution": "NSL23 dataset – Sunuwar, Borah & Kharga (2024), Data in Brief 53:110080, doi:10.1016/j.dib.2024.110080, CC BY 4.0",
+        "animationUrl": null,
+        "posterUrl": null,
+        "videoUrl": null
+      },
+      {
+        "id": "5062312a-230d-5b06-a9b5-205df2e7f20f",
+        "slug": "ga",
+        "kind": "letter",
+        "category": "consonant",
+        "letterGroup": "ka_varga",
+        "glyph": "ग",
+        "meaningEn": "ga",
+        "meaningNe": null,
+        "howTo": null,
+        "recognitionMethod": "none",
+        "recognitionKey": "ga",
+        "verification": "placeholder",
+        "attribution": "NSL23 dataset – Sunuwar, Borah & Kharga (2024), Data in Brief 53:110080, doi:10.1016/j.dib.2024.110080, CC BY 4.0",
+        "animationUrl": null,
+        "posterUrl": null,
+        "videoUrl": null
+      },
+      {
+        "id": "a411b89d-8abe-5101-a7b5-ea5c8f760cd0",
+        "slug": "gha",
+        "kind": "letter",
+        "category": "consonant",
+        "letterGroup": "ka_varga",
+        "glyph": "घ",
+        "meaningEn": "gha",
+        "meaningNe": null,
+        "howTo": null,
+        "recognitionMethod": "none",
+        "recognitionKey": "gha",
+        "verification": "placeholder",
+        "attribution": "NSL23 dataset – Sunuwar, Borah & Kharga (2024), Data in Brief 53:110080, doi:10.1016/j.dib.2024.110080, CC BY 4.0",
+        "animationUrl": null,
+        "posterUrl": null,
+        "videoUrl": null
+      },
+      {
+        "id": "91a1aaec-304d-5c72-8be7-3404cc351df2",
+        "slug": "namaste",
+        "kind": "word",
+        "category": "greeting",
+        "letterGroup": null,
+        "glyph": null,
+        "meaningEn": "Namaste",
+        "meaningNe": null,
+        "howTo": null,
+        "recognitionMethod": "none",
+        "recognitionKey": null,
+        "verification": "placeholder",
+        "attribution": null,
+        "animationUrl": null,
+        "posterUrl": null,
+        "videoUrl": null
+      },
+      {
+        "id": "9010db34-4029-511e-bbed-d00a6b244f75",
+        "slug": "thank_you",
+        "kind": "word",
+        "category": "greeting",
+        "letterGroup": null,
+        "glyph": null,
+        "meaningEn": "Thank you",
+        "meaningNe": null,
+        "howTo": null,
+        "recognitionMethod": "none",
+        "recognitionKey": null,
+        "verification": "placeholder",
+        "attribution": null,
+        "animationUrl": null,
+        "posterUrl": null,
+        "videoUrl": null
+      },
+      {
+        "id": "386bd0e8-8cf0-51ae-8f63-59b5e755b82b",
+        "slug": "sorry",
+        "kind": "word",
+        "category": "etiquette",
+        "letterGroup": null,
+        "glyph": null,
+        "meaningEn": "Sorry",
+        "meaningNe": null,
+        "howTo": null,
+        "recognitionMethod": "none",
+        "recognitionKey": null,
+        "verification": "placeholder",
+        "attribution": null,
+        "animationUrl": null,
+        "posterUrl": null,
+        "videoUrl": null
+      },
+      {
+        "id": "1b0bf8c5-93aa-5fd0-82a0-882635a496c3",
+        "slug": "please",
+        "kind": "word",
+        "category": "etiquette",
+        "letterGroup": null,
+        "glyph": null,
+        "meaningEn": "Please",
+        "meaningNe": null,
+        "howTo": null,
+        "recognitionMethod": "none",
+        "recognitionKey": null,
+        "verification": "placeholder",
+        "attribution": null,
+        "animationUrl": null,
+        "posterUrl": null,
+        "videoUrl": null
       }
     ]
   }

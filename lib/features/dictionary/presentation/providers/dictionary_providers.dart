@@ -5,18 +5,10 @@ import '../../../../core/error/result.dart';
 import '../../../../core/utils/async_value_x.dart';
 import '../../data/repositories/sign_repository_impl.dart';
 import '../../domain/usecases/watch_sign.dart';
-import '../../../profile/domain/entities/user_profile.dart';
-import '../../../profile/presentation/providers/profile_provider.dart';
 import '../../domain/usecases/watch_signs.dart';
 import 'dictionary_models.dart';
 
 part 'dictionary_providers.g.dart';
-
-/// Mirror sign media for a left-handed learner (dominant hand from the
-/// profile, chosen in onboarding). Not mirrored while the profile loads.
-@riverpod
-bool mirrorSigns(Ref ref) =>
-    ref.watch(userProfileProvider).value?.dominantHand == Hand.left;
 
 /// [filteredDictionarySigns] under Devanagari-chart headings (see
 /// [groupSigns]). With "A–Z" on, one untitled group in alphabetical order.

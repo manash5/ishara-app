@@ -79,7 +79,7 @@ final class LessonPlayerProvider
   }
 }
 
-String _$lessonPlayerHash() => r'f0b8f9ab4c165501f6648fbf75c195893274fa71';
+String _$lessonPlayerHash() => r'0a05b79a7c54be54373fa668a48698f0afc90e49';
 
 /// Drives the lesson player (Figma 18–25) over the loaded lesson. The
 /// screen builds it only once [lessonProvider] has data.

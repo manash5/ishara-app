@@ -96,7 +96,7 @@ void main() {
     IsharaButton check() =>
         tester.widget<IsharaButton>(find.widgetWithText(IsharaButton, 'Check'));
     expect(check().onPressed, isNull);
-    await tapAndSettle(tester, find.text('Sorry'));
+    await tapAndSettle(tester, find.text('आ  ā'));
     expect(check().onPressed, isNotNull);
   });
 
@@ -104,20 +104,20 @@ void main() {
       'the pick turns wrong', (tester) async {
     await pumpPlayer(tester);
     await tapAndSettle(tester, find.text('Continue'));
-    await tapAndSettle(tester, find.text('Sorry'));
+    await tapAndSettle(tester, find.text('आ  ā'));
     haptics.clear();
     await tapAndSettle(tester, find.text('Check'));
     expect(find.text('Not quite'), findsOneWidget);
-    expect(find.text('The answer is “Thank you”.'), findsOneWidget);
+    expect(find.text('The answer is “अ  a”.'), findsOneWidget);
     expect(heartsShown(tester), GameRules.maxHearts - 1);
     expect(haptics, contains('HapticFeedbackType.mediumImpact'));
     final sorry = tester.widget<AnswerOption>(
-      find.widgetWithText(AnswerOption, 'Sorry'),
+      find.widgetWithText(AnswerOption, 'आ  ā'),
     );
     expect(sorry.state, AnswerState.wrong);
     // "Got it" moves on.
     await tapAndSettle(tester, find.text('Got it'));
-    expect(find.text('Which sign means “Sorry”?'), findsOneWidget);
+    expect(find.text('Which sign means “क  ka”?'), findsOneWidget);
   });
 
   testWidgets('correct answer: light haptic and the Figma 20 message', (
@@ -125,11 +125,11 @@ void main() {
   ) async {
     await pumpPlayer(tester);
     await tapAndSettle(tester, find.text('Continue'));
-    await tapAndSettle(tester, find.text('Thank you'));
+    await tapAndSettle(tester, find.text('अ  a'));
     haptics.clear();
     await tapAndSettle(tester, find.text('Check'));
     expect(find.text('Nicely done!'), findsOneWidget);
-    expect(find.text('“Thank you” — +3 XP'), findsOneWidget);
+    expect(find.text('“अ  a” — +3 XP'), findsOneWidget);
     expect(haptics, contains('HapticFeedbackType.lightImpact'));
     expect(heartsShown(tester), GameRules.maxHearts);
   });
@@ -138,7 +138,7 @@ void main() {
     final c = await pumpPlayer(tester);
     await jumpTo(tester, c, 3);
     haptics.clear();
-    await tapAndSettle(tester, find.text('Hello'));
+    await tapAndSettle(tester, find.text('ग  ga'));
     await tapAndSettle(tester, find.byType(VideoOption).at(2));
     expect(heartsShown(tester), GameRules.maxHearts - 1);
     expect(haptics, contains('HapticFeedbackType.mediumImpact'));
@@ -162,7 +162,7 @@ void main() {
       await signOnCamera(tester);
       expect(find.text('Almost there'), findsOneWidget);
       expect(
-        find.text('Curl your index finger toward your palm.'),
+        find.text('Hold the handshape still for a moment.'),
         findsOneWidget,
       );
       expect(heartsShown(tester), GameRules.maxHearts);
@@ -229,7 +229,7 @@ void main() {
   testWidgets('0 hearts goes to the Out of hearts page', (tester) async {
     await pumpPlayer(tester, hearts: 1);
     await tapAndSettle(tester, find.text('Continue'));
-    await tapAndSettle(tester, find.text('Hello'));
+    await tapAndSettle(tester, find.text('क  ka'));
     await tapAndSettle(tester, find.text('Check'));
     expect(find.byType(OutOfHeartsScreen), findsOneWidget);
     expect(find.byType(FeedbackSheet), findsNothing);

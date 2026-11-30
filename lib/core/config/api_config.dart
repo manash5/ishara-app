@@ -7,11 +7,17 @@ abstract final class ApiConfig {
     defaultValue: true,
   );
 
-  /// With the mock API on, send only `/signs*` to the real server
-  /// ([realBaseUrl]); everything else stays mocked. For checking the
-  /// Dictionary against the local backend while auth/path/lessons don't
-  /// exist there yet.
-  static const bool realSigns = bool.fromEnvironment('REAL_SIGNS');
+  /// With the mock API on, send every call except `/auth/*` to the real
+  /// server ([realBaseUrl]): the backend serves the learner (a demo learner
+  /// until auth exists) and the sign media, while log-in and sign-up stay
+  /// mocked. **On by default**, so a plain `flutter run` (or Android
+  /// Studio's Run button) uses the local backend; pass `REAL_API=false` for
+  /// the old all-fixtures mode. Tests never use it: they inject their own
+  /// mock client.
+  static const bool realApi = bool.fromEnvironment(
+    'REAL_API',
+    defaultValue: true,
+  );
 
   static const String _configuredBaseUrl = String.fromEnvironment(
     'API_BASE_URL',

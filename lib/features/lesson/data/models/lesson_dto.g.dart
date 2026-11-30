@@ -11,19 +11,26 @@ _LessonDto _$LessonDtoFromJson(Map<String, dynamic> json) => _LessonDto(
   exercises: (json['exercises'] as List<dynamic>)
       .map((e) => ExerciseDto.fromJson(e as Map<String, dynamic>))
       .toList(),
+  signs:
+      (json['signs'] as List<dynamic>?)
+          ?.map((e) => SignDto.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const [],
 );
 
 Map<String, dynamic> _$LessonDtoToJson(_LessonDto instance) =>
     <String, dynamic>{
       'lesson': instance.lesson,
       'exercises': instance.exercises,
+      'signs': instance.signs,
     };
 
 WatchExerciseDto _$WatchExerciseDtoFromJson(Map<String, dynamic> json) =>
     WatchExerciseDto(
       signId: json['signId'] as String,
+      signSlug: json['signSlug'] as String?,
       title: json['title'] as String,
-      description: json['description'] as String,
+      description: json['description'] as String?,
       tip: json['tip'] as String,
       verified: json['verified'] as bool? ?? false,
       $type: json['type'] as String?,
@@ -32,6 +39,7 @@ WatchExerciseDto _$WatchExerciseDtoFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$WatchExerciseDtoToJson(WatchExerciseDto instance) =>
     <String, dynamic>{
       'signId': instance.signId,
+      'signSlug': instance.signSlug,
       'title': instance.title,
       'description': instance.description,
       'tip': instance.tip,
@@ -43,8 +51,14 @@ RecogniseExerciseDto _$RecogniseExerciseDtoFromJson(
   Map<String, dynamic> json,
 ) => RecogniseExerciseDto(
   signId: json['signId'] as String,
+  signSlug: json['signSlug'] as String?,
   options: (json['options'] as List<dynamic>).map((e) => e as String).toList(),
   answerIndex: (json['answerIndex'] as num).toInt(),
+  optionSlugs:
+      (json['optionSlugs'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      const [],
   $type: json['type'] as String?,
 );
 
@@ -52,17 +66,25 @@ Map<String, dynamic> _$RecogniseExerciseDtoToJson(
   RecogniseExerciseDto instance,
 ) => <String, dynamic>{
   'signId': instance.signId,
+  'signSlug': instance.signSlug,
   'options': instance.options,
   'answerIndex': instance.answerIndex,
+  'optionSlugs': instance.optionSlugs,
   'type': instance.$type,
 };
 
 PickSignExerciseDto _$PickSignExerciseDtoFromJson(Map<String, dynamic> json) =>
     PickSignExerciseDto(
       signId: json['signId'] as String,
+      signSlug: json['signSlug'] as String?,
       meaning: json['meaning'] as String,
       answerIndex: (json['answerIndex'] as num).toInt(),
       optionCount: (json['optionCount'] as num?)?.toInt() ?? 4,
+      optionSlugs:
+          (json['optionSlugs'] as List<dynamic>?)
+              ?.map((e) => e as String)
+              .toList() ??
+          const [],
       $type: json['type'] as String?,
     );
 
@@ -70,9 +92,11 @@ Map<String, dynamic> _$PickSignExerciseDtoToJson(
   PickSignExerciseDto instance,
 ) => <String, dynamic>{
   'signId': instance.signId,
+  'signSlug': instance.signSlug,
   'meaning': instance.meaning,
   'answerIndex': instance.answerIndex,
   'optionCount': instance.optionCount,
+  'optionSlugs': instance.optionSlugs,
   'type': instance.$type,
 };
 
@@ -80,10 +104,16 @@ MatchPairsExerciseDto _$MatchPairsExerciseDtoFromJson(
   Map<String, dynamic> json,
 ) => MatchPairsExerciseDto(
   signId: json['signId'] as String,
+  signSlug: json['signSlug'] as String?,
   words: (json['words'] as List<dynamic>).map((e) => e as String).toList(),
   videoOrder: (json['videoOrder'] as List<dynamic>)
       .map((e) => (e as num).toInt())
       .toList(),
+  optionSlugs:
+      (json['optionSlugs'] as List<dynamic>?)
+          ?.map((e) => e as String)
+          .toList() ??
+      const [],
   $type: json['type'] as String?,
 );
 
@@ -91,14 +121,17 @@ Map<String, dynamic> _$MatchPairsExerciseDtoToJson(
   MatchPairsExerciseDto instance,
 ) => <String, dynamic>{
   'signId': instance.signId,
+  'signSlug': instance.signSlug,
   'words': instance.words,
   'videoOrder': instance.videoOrder,
+  'optionSlugs': instance.optionSlugs,
   'type': instance.$type,
 };
 
 SignItExerciseDto _$SignItExerciseDtoFromJson(Map<String, dynamic> json) =>
     SignItExerciseDto(
       signId: json['signId'] as String,
+      signSlug: json['signSlug'] as String?,
       title: json['title'] as String,
       almostChip: json['almostChip'] as String,
       almostHint: json['almostHint'] as String,
@@ -110,6 +143,7 @@ SignItExerciseDto _$SignItExerciseDtoFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$SignItExerciseDtoToJson(SignItExerciseDto instance) =>
     <String, dynamic>{
       'signId': instance.signId,
+      'signSlug': instance.signSlug,
       'title': instance.title,
       'almostChip': instance.almostChip,
       'almostHint': instance.almostHint,
@@ -122,6 +156,7 @@ FingerspellExerciseDto _$FingerspellExerciseDtoFromJson(
   Map<String, dynamic> json,
 ) => FingerspellExerciseDto(
   signId: json['signId'] as String,
+  signSlug: json['signSlug'] as String?,
   letters: (json['letters'] as List<dynamic>).map((e) => e as String).toList(),
   meaning: json['meaning'] as String,
   fallback: ExerciseDto.fromJson(json['fallback'] as Map<String, dynamic>),
@@ -132,6 +167,7 @@ Map<String, dynamic> _$FingerspellExerciseDtoToJson(
   FingerspellExerciseDto instance,
 ) => <String, dynamic>{
   'signId': instance.signId,
+  'signSlug': instance.signSlug,
   'letters': instance.letters,
   'meaning': instance.meaning,
   'fallback': instance.fallback,

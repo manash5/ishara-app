@@ -8,6 +8,8 @@ import '../../../../core/widgets/widgets.dart';
 import '../providers/lesson_models.dart';
 import '../providers/lesson_player_provider.dart';
 import '../providers/lesson_providers.dart';
+import '../widgets/lesson_signs.dart';
+import '../../../profile/presentation/providers/profile_provider.dart';
 import '../widgets/fingerspell_exercise_view.dart';
 import '../widgets/match_pairs_exercise_view.dart';
 import '../widgets/pick_sign_exercise_view.dart';
@@ -65,12 +67,16 @@ class LessonPlayerScreen extends ConsumerWidget {
     final page = Builder(
       // Sheets are shown from this context so they pick up the camera
       // screens' dark theme.
-      builder: (context) => _PlayerPage(
-        state: state,
-        controller: _PlayerController(
-          context,
-          ref.read(provider.notifier),
-          state,
+      builder: (context) => LessonSigns(
+        signs: lesson.requireValue.signs,
+        mirror: ref.watch(mirrorSignsProvider),
+        child: _PlayerPage(
+          state: state,
+          controller: _PlayerController(
+            context,
+            ref.read(provider.notifier),
+            state,
+          ),
         ),
       ),
     );

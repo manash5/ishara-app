@@ -7,6 +7,7 @@ import '../../../../core/theme/theme.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../providers/dictionary_models.dart';
 import '../providers/dictionary_providers.dart';
+import '../../../profile/presentation/providers/profile_provider.dart';
 import '../providers/signer_video_provider.dart';
 import '../widgets/sign_detail_sections.dart';
 import '../../../../core/connectivity/is_online.dart';

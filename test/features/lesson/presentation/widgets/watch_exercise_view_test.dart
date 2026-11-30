@@ -19,18 +19,20 @@ void main() {
       await pumpExercise(tester, WatchExerciseView(exercise: e), mode: mode);
       expect(find.text('NEW SIGN'), findsOneWidget);
       expect(textColor(tester, 'NEW SIGN'), c.accentText);
-      expect(find.text('Thank you'), findsOneWidget);
-      expect(textColor(tester, 'Thank you'), c.textPrimary);
+      expect(find.text('अ  a'), findsOneWidget);
+      expect(textColor(tester, 'अ  a'), c.textPrimary);
       expect(find.text('Watch closely, then try it yourself.'), findsOneWidget);
-      expect(find.text(e.description), findsOneWidget);
-      expect(textColor(tester, e.description), c.textSecondary);
+      // Unverified: the fixture has no description, so the placeholder shows.
+      expect(e.description, isNull);
+      expect(find.text(watchDescriptionPending), findsOneWidget);
+      expect(textColor(tester, watchDescriptionPending), c.textSecondary);
       expect(find.byType(LessonTipCard), findsOneWidget);
       expect(find.text(e.tip), findsOneWidget);
       expect(
         tester.widget<Icon>(find.byIcon(IsharaIcons.lightbulb)).color,
         c.accentText,
       );
-      expect(find.bySemanticsLabel('Sign video: Thank you'), findsOneWidget);
+      expect(find.bySemanticsLabel('Sign video: अ  a'), findsOneWidget);
     });
   }
 

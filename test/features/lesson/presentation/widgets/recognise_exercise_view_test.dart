@@ -37,7 +37,7 @@ void main() {
       // The video must not give the answer away.
       expect(find.bySemanticsLabel('Sign video'), findsOneWidget);
       expect(find.byType(AnswerOption), findsNWidgets(4));
-      await tester.tap(find.text('Hello'));
+      await tester.tap(find.text('क  ka'));
       expect(picked, 2);
     });
 
@@ -47,8 +47,8 @@ void main() {
         view(stateOn<RecogniseExercise>(selected: 0)),
         mode: mode,
       );
-      expect(stateOf(tester, 'Thank you'), AnswerState.selected);
-      expect(stateOf(tester, 'Sorry'), AnswerState.idle);
+      expect(stateOf(tester, 'अ  a'), AnswerState.selected);
+      expect(stateOf(tester, 'आ  ā'), AnswerState.idle);
     });
   }
 
@@ -67,8 +67,8 @@ void main() {
         onSelect: (_) => taps++,
       ),
     );
-    expect(stateOf(tester, 'Thank you'), AnswerState.correct);
-    await tester.tap(find.text('Sorry'));
+    expect(stateOf(tester, 'अ  a'), AnswerState.correct);
+    await tester.tap(find.text('आ  ā'));
     expect(taps, 0);
   });
 
@@ -91,11 +91,11 @@ void main() {
       ),
       disableAnimations: false,
     );
-    expect(stateOf(tester, 'Sorry'), AnswerState.wrong);
-    expect(stateOf(tester, 'Thank you'), AnswerState.correct);
+    expect(stateOf(tester, 'आ  ā'), AnswerState.wrong);
+    expect(stateOf(tester, 'अ  a'), AnswerState.correct);
     await tester.pump(IsharaMotion.shakeDuration ~/ 4);
     final shake = find.descendant(
-      of: find.widgetWithText(AnswerOption, 'Sorry'),
+      of: find.widgetWithText(AnswerOption, 'आ  ā'),
       matching: find.byType(Transform),
     );
     final dx = tester

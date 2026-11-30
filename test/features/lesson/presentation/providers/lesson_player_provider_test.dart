@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ishara_app/core/config/feature_flags.dart';
 import 'package:ishara_app/core/config/game_rules.dart';
 import 'package:ishara_app/core/widgets/widgets.dart';
 import 'package:ishara_app/features/lesson/presentation/providers/lesson_providers.dart';
@@ -18,6 +19,7 @@ void main() {
   ProviderContainer makeContainer({int? hearts}) {
     final c = ProviderContainer(
       overrides: [
+        cameraExercisesEnabledProvider.overrideWithValue(true),
         if (hearts != null) startingHeartsProvider.overrideWithValue(hearts),
         lessonProvider(id).overrideWithValue(
           AsyncData(Lesson(id: id, exercises: fakeExercises())),
@@ -43,6 +45,33 @@ void main() {
   }
 
   setUp(() => container = makeContainer());
+
+  test(
+    'with camera detection off, camera exercises start as their fallback',
+    () {
+      final c = ProviderContainer(
+        overrides: [
+          cameraExercisesEnabledProvider.overrideWithValue(false),
+          lessonProvider(id).overrideWithValue(
+            AsyncData(Lesson(id: id, exercises: fakeExercises())),
+          ),
+        ],
+      );
+      addTearDown(c.dispose);
+      c.listen(lessonPlayerProvider(id), (_, _) {});
+      final exercises = c.read(lessonPlayerProvider(id)).exercises;
+      expect(exercises.whereType<CameraExercise>(), isEmpty);
+      expect(exercises.map((e) => e.runtimeType).toList(), [
+        WatchExercise,
+        RecogniseExercise,
+        PickSignExercise,
+        MatchPairsExercise,
+        RecogniseExercise, // Sign it → its fallback
+        RecogniseExercise, // Fingerspell → its fallback
+      ]);
+      expect(c.read(lessonPlayerProvider(id)).cameraSkipped, isFalse);
+    },
+  );
 
   test('starts on the watch exercise with full hearts and no progress', () {
     expect(state().exercise, isA<WatchExercise>());
@@ -280,7 +309,10 @@ void main() {
     final lessons = StreamController<Lesson>();
     addTearDown(lessons.close);
     final c = ProviderContainer(
-      overrides: [lessonProvider(id).overrideWith((ref) => lessons.stream)],
+      overrides: [
+        cameraExercisesEnabledProvider.overrideWithValue(true),
+        lessonProvider(id).overrideWith((ref) => lessons.stream),
+      ],
     );
     addTearDown(c.dispose);
     c.listen(lessonProvider(id), (_, _) {});

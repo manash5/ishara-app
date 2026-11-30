@@ -29,7 +29,7 @@ void main() {
         mode: mode,
       );
       expect(find.text('PICK THE SIGN'), findsOneWidget);
-      expect(find.text('Which sign means “Sorry”?'), findsOneWidget);
+      expect(find.text('Which sign means “क  ka”?'), findsOneWidget);
       expect(find.byType(VideoOption), findsNWidgets(4));
       // Two per row.
       final first = tester.getTopLeft(find.byType(VideoOption).at(0));

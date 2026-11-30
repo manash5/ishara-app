@@ -11,6 +11,7 @@ import 'package:ishara_app/features/dictionary/data/datasources/sign_local_data_
 import 'package:ishara_app/features/dictionary/data/models/sign_dto.dart';
 import 'package:ishara_app/features/dictionary/domain/entities/sign.dart';
 import 'package:ishara_app/features/dictionary/presentation/providers/dictionary_providers.dart';
+import 'package:ishara_app/features/profile/presentation/providers/profile_provider.dart';
 import 'package:ishara_app/features/dictionary/presentation/providers/signer_video_provider.dart';
 import 'package:ishara_app/features/dictionary/presentation/screens/dictionary_screen.dart';
 import 'package:ishara_app/features/dictionary/presentation/screens/sign_detail_screen.dart';

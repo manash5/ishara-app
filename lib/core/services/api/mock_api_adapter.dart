@@ -84,8 +84,8 @@ class MockApiAdapter implements HttpClientAdapter {
     this.latency = const Duration(milliseconds: 300),
     List<MockRoute>? routes,
     DateTime Function()? clock,
-    this.signsPassthrough,
-    this.signsBaseUrl,
+    this.realPassthrough,
+    this.realBaseUrl,
   }) : _simulation = simulation ?? (() => MockApiSimulation.none),
        _bundle = bundle ?? rootBundle,
        _clock = clock ?? DateTime.now {
@@ -111,11 +111,11 @@ class MockApiAdapter implements HttpClientAdapter {
   /// Generic errors for simulations and unknown routes.
   static const errorFixtures = ['error_401', 'error_404', 'error_500'];
 
-  /// When set, `/signs*` requests go to the real server through this adapter
-  /// (at [signsBaseUrl]) instead of the fixtures; everything else stays
-  /// mocked (`REAL_SIGNS=true`).
-  final HttpClientAdapter? signsPassthrough;
-  final String? signsBaseUrl;
+  /// When set, every request except `/auth/*` goes to the real server
+  /// through this adapter (at [realBaseUrl]) instead of the fixtures
+  /// (`REAL_API=true`): only log-in, sign-up and tokens stay mocked.
+  final HttpClientAdapter? realPassthrough;
+  final String? realBaseUrl;
 
   final Duration latency;
   late final List<MockRoute> routes;
@@ -374,11 +374,9 @@ class MockApiAdapter implements HttpClientAdapter {
         break;
     }
 
-    if (signsPassthrough case final real? when _isSignsPath(path)) {
+    if (realPassthrough case final real? when _isForwarded(path)) {
       return real.fetch(
-        signsBaseUrl == null
-            ? options
-            : options.copyWith(baseUrl: signsBaseUrl),
+        realBaseUrl == null ? options : options.copyWith(baseUrl: realBaseUrl),
         requestStream,
         cancelFuture,
       );
@@ -400,9 +398,8 @@ class MockApiAdapter implements HttpClientAdapter {
     return _serve(const MockReply('error_404'));
   }
 
-  static bool _isSignsPath(String path) =>
-      path == ApiEndpoints.getSigns ||
-      path.startsWith('${ApiEndpoints.getSigns}/');
+  /// Everything but auth goes to the real server in `REAL_API` mode.
+  static bool _isForwarded(String path) => !path.startsWith('/auth/');
 
   Future<ResponseBody> _serve(MockReply reply) async {
     final body = await _load(reply.fixture);

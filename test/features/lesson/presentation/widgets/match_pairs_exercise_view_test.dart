@@ -38,7 +38,7 @@ void main() {
       );
       expect(find.text('MATCH THE PAIRS'), findsOneWidget);
       expect(find.text('Tap a word, then its sign'), findsOneWidget);
-      expect(word(tester, 'Hello'), MatchTileState.matched);
+      expect(word(tester, 'ग  ga'), MatchTileState.matched);
       expect(video(tester, 0), AnswerState.correct);
       // Matched videos are VideoOption(correct) at 45% opacity.
       final opacity = tester.widget<Opacity>(
@@ -48,9 +48,9 @@ void main() {
         ),
       );
       expect(opacity.opacity, IsharaSizes.matchedOpacity);
-      expect(word(tester, 'Please'), MatchTileState.selected);
+      expect(word(tester, 'घ  gha'), MatchTileState.selected);
       expect(video(tester, 1), AnswerState.selected);
-      expect(word(tester, 'Sorry'), MatchTileState.idle);
+      expect(word(tester, 'क  ka'), MatchTileState.idle);
       // Word and video share a row height.
       expect(
         tester.getSize(find.byType(MatchTile).at(2)).height,
@@ -66,7 +66,7 @@ void main() {
       tester,
       view(const MatchProgress(), onWord: words.add, onVideo: videos.add),
     );
-    await tester.tap(find.text('Sorry'));
+    await tester.tap(find.text('क  ka'));
     await tester.tap(find.byType(VideoOption).at(1));
     expect(words, [2]);
     expect(videos, [1]);
@@ -87,7 +87,7 @@ void main() {
       tester,
       view(const MatchProgress(wrongWord: 0, wrongVideo: 2)),
     );
-    expect(word(tester, 'Hello'), MatchTileState.wrong);
+    expect(word(tester, 'ग  ga'), MatchTileState.wrong);
     expect(video(tester, 2), AnswerState.wrong);
   });
 }

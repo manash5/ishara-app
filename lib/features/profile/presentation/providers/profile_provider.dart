@@ -20,6 +20,13 @@ Stream<UserProfile> userProfile(Ref ref) => WatchProfile(
   ref.watch(profileRepositoryProvider),
 )().map((result) => result.getOrThrow());
 
+/// Mirror sign media for a left-handed learner (dominant hand from the
+/// profile, chosen in onboarding). Not mirrored while the profile loads.
+/// Used by the Dictionary and the lesson player.
+@riverpod
+bool mirrorSigns(Ref ref) =>
+    ref.watch(userProfileProvider).value?.dominantHand == Hand.left;
+
 /// What Figma "16 Profile" shows about the learner.
 @immutable
 class ProfileSummary {

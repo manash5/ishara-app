@@ -66,7 +66,7 @@ void main() {
 
     // 19/20 Recognise.
     expect(find.byType(RecogniseExerciseView), findsOneWidget);
-    await tapAndSettle(tester, find.text('Thank you'));
+    await tapAndSettle(tester, find.text('अ  a'));
     await checkAndContinue(tester);
 
     // 21 Pick the sign.
@@ -76,7 +76,7 @@ void main() {
 
     // 22 Match pairs: Check is disabled until every pair is matched.
     expect(find.byType(MatchPairsExerciseView), findsOneWidget);
-    for (final (row, word) in ['Hello', 'Please', 'Sorry'].indexed) {
+    for (final (row, word) in ['ग  ga', 'घ  gha', 'क  ka'].indexed) {
       await tapAndSettle(tester, find.text(word));
       await tapAndSettle(tester, find.byType(VideoOption).at(row));
     }
@@ -130,7 +130,7 @@ void main() {
   ) async {
     await openLesson(tester, hearts: 1);
     await tapAndSettle(tester, find.text('Continue'));
-    await tapAndSettle(tester, find.text('Sorry'));
+    await tapAndSettle(tester, find.text('आ  ā'));
     await tapAndSettle(tester, find.text('Check'));
     expect(find.byType(OutOfHeartsScreen), findsOneWidget);
     expect(find.text('You’re out of hearts'), findsOneWidget);

@@ -224,6 +224,11 @@ class WaypointLabel extends StatelessWidget {
           style: s.titleMedium.copyWith(
             color: locked ? c.textTertiary : c.textPrimary,
           ),
+          // Same line height for Devanagari titles as for Latin ones.
+          strutStyle: StrutStyle.fromTextStyle(
+            s.titleMedium,
+            forceStrutHeight: true,
+          ),
         ),
         Text(
           statusOf(stop, unitNumber),
@@ -282,6 +287,13 @@ class CurrentLessonCard extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: s.titleLarge.copyWith(color: c.textPrimary),
+            // Letter lessons are titled in Devanagari ("अ आ इ ई"), whose
+            // fallback font has taller lines: keep the design's line height so
+            // the card never overflows its slot.
+            strutStyle: StrutStyle.fromTextStyle(
+              s.titleLarge,
+              forceStrutHeight: true,
+            ),
           ),
           Text(
             '${stop.signs} signs · ${stop.minutes} min',

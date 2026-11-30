@@ -22,15 +22,25 @@ void main() {
     expect(local.readLesson(FixtureIds.currentLesson)!.value, dto);
   });
 
-  test('no video URL is cached with a lesson', () async {
-    await local.writeLesson(
-      FixtureIds.currentLesson,
-      LessonDto.fromJson(fixtureData('lessons/get_200')),
+  test('no signed media URL is cached with a lesson', () async {
+    final dto = LessonDto.fromJson(fixtureData('lessons/get_200'));
+    final withUrls = dto.copyWith(
+      signs: [
+        for (final s in dto.signs)
+          s.copyWith(
+            animationUrl: 'https://cdn.test/${s.slug}.webp?token=secret',
+            posterUrl: 'https://cdn.test/${s.slug}-poster.webp?token=secret',
+            videoUrl: 'https://cdn.test/${s.slug}.mp4?token=secret',
+          ),
+      ],
     );
+    await local.writeLesson(FixtureIds.currentLesson, withUrls);
     final raw = TestHive.instance.cache.get(
       'lesson.${FixtureIds.currentLesson}',
     )!;
-    expect(raw['value'] as String, isNot(contains('videoUrl')));
     expect(raw['value'] as String, isNot(contains('http')));
+    final cached = local.readLesson(FixtureIds.currentLesson)!.value;
+    expect(cached.signs, hasLength(dto.signs.length));
+    expect(cached.signs.every((s) => s.animationUrl == null), isTrue);
   });
 }

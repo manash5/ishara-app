@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ishara_app/core/config/feature_flags.dart';
 import 'package:ishara_app/core/services/api/api_client.dart';
 import 'package:ishara_app/core/services/api/mock_api_adapter.dart';
 import 'package:ishara_app/core/services/api/mock_api_settings.dart';
@@ -74,6 +75,9 @@ List<Override> mockApiOverrides({
       ),
     ),
     hiveServiceProvider.overrideWithValue(TestHive.instance),
+    // Camera exercises are off in the app until detection ships; the existing
+    // tests cover the camera flow, so they run with it on.
+    cameraExercisesEnabledProvider.overrideWithValue(true),
     // Greeting templates read from disk (instant under fake time).
     signTemplateSourceProvider.overrideWithValue(
       SignTemplateSource(FixtureBundle()),

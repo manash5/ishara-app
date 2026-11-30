@@ -8,54 +8,6 @@ part of 'dictionary_providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Mirror sign media for a left-handed learner (dominant hand from the
-/// profile, chosen in onboarding). Not mirrored while the profile loads.
-
-@ProviderFor(mirrorSigns)
-final mirrorSignsProvider = MirrorSignsProvider._();
-
-/// Mirror sign media for a left-handed learner (dominant hand from the
-/// profile, chosen in onboarding). Not mirrored while the profile loads.
-
-final class MirrorSignsProvider extends $FunctionalProvider<bool, bool, bool>
-    with $Provider<bool> {
-  /// Mirror sign media for a left-handed learner (dominant hand from the
-  /// profile, chosen in onboarding). Not mirrored while the profile loads.
-  MirrorSignsProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'mirrorSignsProvider',
-        isAutoDispose: true,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
-
-  @override
-  String debugGetCreateSourceHash() => _$mirrorSignsHash();
-
-  @$internal
-  @override
-  $ProviderElement<bool> $createElement($ProviderPointer pointer) =>
-      $ProviderElement(pointer);
-
-  @override
-  bool create(Ref ref) {
-    return mirrorSigns(ref);
-  }
-
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(bool value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<bool>(value),
-    );
-  }
-}
-
-String _$mirrorSignsHash() => r'6ec536b0d63402806518442e8b78d542f3bdf4d0';
-
 /// [filteredDictionarySigns] under Devanagari-chart headings (see
 /// [groupSigns]). With "A–Z" on, one untitled group in alphabetical order.
 

@@ -7,6 +7,7 @@ import '../../../../core/theme/theme.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../providers/dictionary_models.dart';
 import '../providers/dictionary_providers.dart';
+import '../../../profile/presentation/providers/profile_provider.dart';
 import '../widgets/category_filter_bar.dart';
 import '../widgets/dictionary_hero_header.dart';
 import '../widgets/dictionary_search_field.dart';

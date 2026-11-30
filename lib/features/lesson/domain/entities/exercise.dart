@@ -5,10 +5,13 @@ library;
 /// One exercise of a lesson (lessons-gamification.md). The player shows one
 /// at a time — exercises are states, not routes.
 sealed class Exercise {
-  const Exercise({required this.signId});
+  const Exercise({required this.signId, this.signSlug});
 
   /// The sign this exercise teaches or tests.
   final String signId;
+
+  /// Its slug: the key into the lesson's signs (media). Null in old payloads.
+  final String? signSlug;
 
   /// Figma prompt eyebrow (label/small, upper-cased by the style).
   String get eyebrow;
@@ -20,6 +23,7 @@ sealed class Exercise {
 final class WatchExercise extends Exercise {
   const WatchExercise({
     required super.signId,
+    super.signSlug,
     required this.title,
     required this.description,
     required this.tip,
@@ -27,9 +31,9 @@ final class WatchExercise extends Exercise {
 
   final String title;
 
-  /// Placeholder from Figma — unverified until checked against the NDFN NSL
-  /// dictionary (CLAUDE.md content rule).
-  final String description;
+  /// How the sign is formed. Null until checked against the NDFN NSL
+  /// dictionary (CLAUDE.md content rule) — the view shows a placeholder.
+  final String? description;
   final String tip;
 
   @override
@@ -40,12 +44,17 @@ final class WatchExercise extends Exercise {
 final class RecogniseExercise extends Exercise {
   const RecogniseExercise({
     required super.signId,
+    super.signSlug,
     required this.options,
     required this.answerIndex,
+    this.optionSlugs = const [],
   });
 
   final List<String> options;
   final int answerIndex;
+
+  /// The sign each option names (same order as [options]); may be empty.
+  final List<String> optionSlugs;
 
   String get answer => options[answerIndex];
 
@@ -57,14 +66,19 @@ final class RecogniseExercise extends Exercise {
 final class PickSignExercise extends Exercise {
   const PickSignExercise({
     required super.signId,
+    super.signSlug,
     required this.meaning,
     required this.answerIndex,
     this.optionCount = 4,
+    this.optionSlugs = const [],
   });
 
   final String meaning;
   final int answerIndex;
   final int optionCount;
+
+  /// The sign each video option shows; may be empty (placeholder videos).
+  final List<String> optionSlugs;
 
   @override
   String get eyebrow => 'Pick the sign';
@@ -74,12 +88,17 @@ final class PickSignExercise extends Exercise {
 final class MatchPairsExercise extends Exercise {
   const MatchPairsExercise({
     required super.signId,
+    super.signSlug,
     required this.words,
     required this.videoOrder,
+    this.optionSlugs = const [],
   });
 
   /// Left column, top to bottom.
   final List<String> words;
+
+  /// The sign of each word (same order as [words]); may be empty.
+  final List<String> optionSlugs;
 
   /// Right column: `videoOrder[row]` is the index into [words] whose sign
   /// that video shows.
@@ -92,7 +111,11 @@ final class MatchPairsExercise extends Exercise {
 /// Camera exercises (23–25). "Can't use the camera now" swaps each for
 /// [fallback], a recognise exercise on the same sign.
 sealed class CameraExercise extends Exercise {
-  const CameraExercise({required super.signId, required this.fallback});
+  const CameraExercise({
+    required super.signId,
+    super.signSlug,
+    required this.fallback,
+  });
 
   final RecogniseExercise fallback;
 
@@ -104,6 +127,7 @@ sealed class CameraExercise extends Exercise {
 final class SignItExercise extends CameraExercise {
   const SignItExercise({
     required super.signId,
+    super.signSlug,
     required super.fallback,
     required this.title,
     required this.almostChip,
@@ -126,6 +150,7 @@ final class SignItExercise extends CameraExercise {
 final class FingerspellExercise extends CameraExercise {
   const FingerspellExercise({
     required super.signId,
+    super.signSlug,
     required super.fallback,
     required this.letters,
     required this.meaning,

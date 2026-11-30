@@ -16,7 +16,9 @@ T _$identity<T>(T value) => value;
 mixin _$Lesson {
 
  String get id; List<Exercise> get exercises;/// Title, kind and size, as on the path.
- LessonSummary? get summary;
+ LessonSummary? get summary;/// Every sign the exercises show, with short-lived signed media URLs
+/// (never cache these).
+ List<Sign> get signs;
 /// Create a copy of Lesson
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,20 +30,20 @@ $LessonCopyWith<Lesson> get copyWith => _$LessonCopyWithImpl<Lesson>(this as Les
 @override
 bool operator ==(Object other) {
   final _this = this as Lesson;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Lesson&&(identical(other.id, _this.id) || other.id == _this.id)&&const DeepCollectionEquality().equals(other.exercises, _this.exercises)&&(identical(other.summary, _this.summary) || other.summary == _this.summary));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Lesson&&(identical(other.id, _this.id) || other.id == _this.id)&&const DeepCollectionEquality().equals(other.exercises, _this.exercises)&&(identical(other.summary, _this.summary) || other.summary == _this.summary)&&const DeepCollectionEquality().equals(other.signs, _this.signs));
 }
 
 
 @override
 int get hashCode {
   final _this = this as Lesson;
-  return Object.hash(runtimeType,_this.id,const DeepCollectionEquality().hash(_this.exercises),_this.summary);
+  return Object.hash(runtimeType,_this.id,const DeepCollectionEquality().hash(_this.exercises),_this.summary,const DeepCollectionEquality().hash(_this.signs));
 }
 
 @override
 String toString() {
   final _this = this as Lesson;
-  return 'Lesson(id: ${_this.id}, exercises: ${_this.exercises}, summary: ${_this.summary})';
+  return 'Lesson(id: ${_this.id}, exercises: ${_this.exercises}, summary: ${_this.summary}, signs: ${_this.signs})';
 }
 
 
@@ -52,7 +54,7 @@ abstract mixin class $LessonCopyWith<$Res>  {
   factory $LessonCopyWith(Lesson value, $Res Function(Lesson) _then) = _$LessonCopyWithImpl;
 @useResult
 $Res call({
- String id, List<Exercise> exercises, LessonSummary? summary
+ String id, List<Exercise> exercises, LessonSummary? summary, List<Sign> signs
 });
 
 
@@ -69,12 +71,13 @@ class _$LessonCopyWithImpl<$Res>
 
 /// Create a copy of Lesson
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? exercises = null,Object? summary = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? exercises = null,Object? summary = freezed,Object? signs = null,}) {
   return _then(Lesson(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,exercises: null == exercises ? _self.exercises : exercises // ignore: cast_nullable_to_non_nullable
 as List<Exercise>,summary: freezed == summary ? _self.summary : summary // ignore: cast_nullable_to_non_nullable
-as LessonSummary?,
+as LessonSummary?,signs: null == signs ? _self.signs : signs // ignore: cast_nullable_to_non_nullable
+as List<Sign>,
   ));
 }
 /// Create a copy of Lesson
@@ -171,10 +174,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  List<Exercise> exercises,  LessonSummary? summary)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  List<Exercise> exercises,  LessonSummary? summary,  List<Sign> signs)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Lesson() when $default != null:
-return $default(_that.id,_that.exercises,_that.summary);case _:
+return $default(_that.id,_that.exercises,_that.summary,_that.signs);case _:
   return orElse();
 
 }
@@ -192,10 +195,10 @@ return $default(_that.id,_that.exercises,_that.summary);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  List<Exercise> exercises,  LessonSummary? summary)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  List<Exercise> exercises,  LessonSummary? summary,  List<Sign> signs)  $default,) {final _that = this;
 switch (_that) {
 case _Lesson():
-return $default(_that.id,_that.exercises,_that.summary);case _:
+return $default(_that.id,_that.exercises,_that.summary,_that.signs);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -212,10 +215,10 @@ return $default(_that.id,_that.exercises,_that.summary);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  List<Exercise> exercises,  LessonSummary? summary)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  List<Exercise> exercises,  LessonSummary? summary,  List<Sign> signs)?  $default,) {final _that = this;
 switch (_that) {
 case _Lesson() when $default != null:
-return $default(_that.id,_that.exercises,_that.summary);case _:
+return $default(_that.id,_that.exercises,_that.summary,_that.signs);case _:
   return null;
 
 }
@@ -227,7 +230,7 @@ return $default(_that.id,_that.exercises,_that.summary);case _:
 
 
 class _Lesson implements Lesson {
-  const _Lesson({required this.id, required  List<Exercise> exercises, this.summary}): _exercises = exercises;
+  const _Lesson({required this.id, required  List<Exercise> exercises, this.summary,  List<Sign> signs = const []}): _exercises = exercises,_signs = signs;
   
 
 @override final  String id;
@@ -240,6 +243,17 @@ class _Lesson implements Lesson {
 
 /// Title, kind and size, as on the path.
 @override final  LessonSummary? summary;
+/// Every sign the exercises show, with short-lived signed media URLs
+/// (never cache these).
+ final  List<Sign> _signs;
+/// Every sign the exercises show, with short-lived signed media URLs
+/// (never cache these).
+@override@JsonKey() List<Sign> get signs {
+  if (_signs is EqualUnmodifiableListView) return _signs;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_signs);
+}
+
 
 /// Create a copy of Lesson
 /// with the given fields replaced by the non-null parameter values.
@@ -251,18 +265,18 @@ _$LessonCopyWith<_Lesson> get copyWith => __$LessonCopyWithImpl<_Lesson>(this, _
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Lesson&&(identical(other.id, id) || other.id == id)&&const DeepCollectionEquality().equals(other.exercises, _exercises)&&(identical(other.summary, summary) || other.summary == summary));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Lesson&&(identical(other.id, id) || other.id == id)&&const DeepCollectionEquality().equals(other.exercises, _exercises)&&(identical(other.summary, summary) || other.summary == summary)&&const DeepCollectionEquality().equals(other.signs, _signs));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,const DeepCollectionEquality().hash(_exercises),summary);
+    return Object.hash(runtimeType,id,const DeepCollectionEquality().hash(_exercises),summary,const DeepCollectionEquality().hash(_signs));
 }
 
 @override
 String toString() {
-    return 'Lesson(id: $id, exercises: $exercises, summary: $summary)';
+    return 'Lesson(id: $id, exercises: $exercises, summary: $summary, signs: $signs)';
 }
 
 
@@ -273,7 +287,7 @@ abstract mixin class _$LessonCopyWith<$Res> implements $LessonCopyWith<$Res> {
   factory _$LessonCopyWith(_Lesson value, $Res Function(_Lesson) _then) = __$LessonCopyWithImpl;
 @override @useResult
 $Res call({
- String id, List<Exercise> exercises, LessonSummary? summary
+ String id, List<Exercise> exercises, LessonSummary? summary, List<Sign> signs
 });
 
 
@@ -290,12 +304,13 @@ class __$LessonCopyWithImpl<$Res>
 
 /// Create a copy of Lesson
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? exercises = null,Object? summary = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? exercises = null,Object? summary = freezed,Object? signs = null,}) {
   return _then(_Lesson(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,exercises: null == exercises ? _self._exercises : exercises // ignore: cast_nullable_to_non_nullable
 as List<Exercise>,summary: freezed == summary ? _self.summary : summary // ignore: cast_nullable_to_non_nullable
-as LessonSummary?,
+as LessonSummary?,signs: null == signs ? _self._signs : signs // ignore: cast_nullable_to_non_nullable
+as List<Sign>,
   ));
 }
 

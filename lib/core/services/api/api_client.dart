@@ -23,10 +23,8 @@ ApiClient apiClient(Ref ref) {
     adapter: ApiConfig.useMockApi
         ? MockApiAdapter(
             simulation: () => ref.read(mockApiSettingsProvider),
-            signsPassthrough: ApiConfig.realSigns
-                ? IOHttpClientAdapter()
-                : null,
-            signsBaseUrl: ApiConfig.realBaseUrl,
+            realPassthrough: ApiConfig.realApi ? IOHttpClientAdapter() : null,
+            realBaseUrl: ApiConfig.realBaseUrl,
           )
         : null,
   );

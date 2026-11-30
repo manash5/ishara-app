@@ -1,6 +1,7 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../../../core/config/feature_flags.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../domain/entities/lesson_result.dart';
 import 'lesson_models.dart';
@@ -27,10 +28,17 @@ class LessonPlayer extends _$LessonPlayer {
   LessonPlayerState build(String lessonId) {
     _clientEventId = const Uuid().v4();
     _startedAt = DateTime.now();
+    final exercises = ref.read(lessonProvider(lessonId)).requireValue.exercises;
+    // Camera detection isn't shipped: play each camera exercise's recognise
+    // fallback from the start (no penalty, nothing to skip).
+    final camera = ref.read(cameraExercisesEnabledProvider);
     return LessonPlayerState(
       // Read once: the cache-first lesson refreshes in the background, and
       // that mustn't restart a lesson in progress.
-      exercises: ref.read(lessonProvider(lessonId)).requireValue.exercises,
+      exercises: [
+        for (final e in exercises)
+          if (!camera && e is CameraExercise) e.fallback else e,
+      ],
       // Read once: a later profile refresh mustn't restart the lesson.
       hearts: ref.read(startingHeartsProvider),
     );

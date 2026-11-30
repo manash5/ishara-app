@@ -10,8 +10,8 @@ import 'package:ishara_app/core/services/api/token_storage.dart';
 import '../../../helpers/fake_http_adapter.dart';
 import '../../../helpers/mock_api.dart';
 
-/// `REAL_SIGNS=true`: the mock API forwards only `/signs*` to the real
-/// server; everything else is still served from the fixtures.
+/// `REAL_API=true`: the mock API forwards everything except `/auth/*` to
+/// the real server; log-in and tokens are still served from the fixtures.
 void main() {
   const realBase = 'http://localhost:4000/api/v1';
   late FakeHttpAdapter real;
@@ -38,8 +38,8 @@ void main() {
         simulation: () => simulation,
         bundle: FixtureBundle(),
         latency: Duration.zero,
-        signsPassthrough: real,
-        signsBaseUrl: realBase,
+        realPassthrough: real,
+        realBaseUrl: realBase,
       ),
       retryDelays: const [],
       enableLogging: false,
@@ -63,8 +63,26 @@ void main() {
     expect(real.requests.single.uri.toString(), '$realBase/signs/ka');
   });
 
-  test('everything else is still served from the fixtures', () async {
-    final response = await client.get(ApiEndpoints.health);
+  test(
+    "the learner's data (path, lessons, me) goes to the real server too",
+    () async {
+      await client.get(ApiEndpoints.getPath);
+      await client.get(ApiEndpoints.getProfile);
+      await client.get(ApiEndpoints.getLessonById('l1'));
+
+      expect(real.requests.map((r) => r.uri.toString()), [
+        '$realBase/path',
+        '$realBase/me',
+        '$realBase/lessons/l1',
+      ]);
+    },
+  );
+
+  test('auth stays mocked', () async {
+    final response = await client.post(
+      ApiEndpoints.userLogin,
+      data: {'email': 'learner@ishara.test', 'password': 'password123'},
+    );
 
     expect((response.data as Map)['success'], isTrue);
     expect(real.requests, isEmpty);
@@ -83,10 +101,11 @@ void main() {
       expect(ApiConfig.realBaseUrl, ApiConfig.defaultRealBaseUrl);
     });
 
-    test('mock mode keeps the mock host and does not forward signs', () {
+    test('a plain run uses the local backend for everything but auth', () {
+      // Mock adapter on (auth stays mocked) + forwarding on: a plain
+      // `flutter run` / Run button reaches the backend without any flags.
       expect(ApiConfig.useMockApi, isTrue);
-      expect(ApiConfig.realSigns, isFalse);
-      expect(ApiConfig.baseUrl, ApiConfig.mockBaseUrl);
+      expect(ApiConfig.realApi, isTrue);
     });
   });
 }

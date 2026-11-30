@@ -4,6 +4,7 @@ import '../../../../core/theme/theme.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../providers/lesson_models.dart';
 import 'exercise_prompt.dart';
+import 'lesson_signs.dart';
 
 /// Figma "22 Match pairs": tap a word (left), then its sign video (right).
 /// A matched pair turns success at 45% opacity; a wrong pair turns danger
@@ -42,7 +43,7 @@ class MatchPairsExerciseView extends StatelessWidget {
                   children: [
                     Expanded(child: _word(row, answering)),
                     const SizedBox(width: IsharaSpacing.s2),
-                    Expanded(child: _video(row, answering)),
+                    Expanded(child: _video(context, row, answering)),
                   ],
                 ),
               ),
@@ -68,12 +69,20 @@ class MatchPairsExerciseView extends StatelessWidget {
     );
   }
 
-  Widget _video(int row, bool answering) {
+  Widget _video(BuildContext context, int row, bool answering) {
     final m = state.match;
-    final matched = m.matched.contains(exercise.videoOrder[row]);
+    final wordIndex = exercise.videoOrder[row];
+    final matched = m.matched.contains(wordIndex);
     final option = VideoOption(
       // Never name the sign: that would give the answer away.
       semanticLabel: matched ? 'Video ${row + 1}, matched' : 'Video ${row + 1}',
+      video: wordIndex < exercise.optionSlugs.length
+          ? optionAnimation(
+              context,
+              exercise.optionSlugs[wordIndex],
+              label: 'Video ${row + 1}',
+            )
+          : null,
       state: matched
           ? AnswerState.correct
           : m.wrongVideo == row
