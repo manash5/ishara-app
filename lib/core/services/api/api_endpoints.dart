@@ -32,7 +32,7 @@ class ApiEndpoints {
 
   // =========== Sign Endpoints ===========
   static const String getSigns = '/signs';
-  static String getSignById(String signId) => '/signs/$signId';
+  static String getSignBySlug(String slug) => '/signs/$slug';
 
   // =========== Leaderboard Endpoint ===========
   static const String getWeeklyLeaderboard = '/leaderboard/weekly';

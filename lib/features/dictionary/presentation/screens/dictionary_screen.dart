@@ -10,7 +10,6 @@ import '../providers/dictionary_providers.dart';
 import '../widgets/category_filter_bar.dart';
 import '../widgets/dictionary_hero_header.dart';
 import '../widgets/dictionary_search_field.dart';
-import '../widgets/sign_status_tone.dart';
 
 /// Figma "13 Dictionary" (Light 12:820 · Dark 60:6816): a tab root in the
 /// bottom-bar shell. Hero header with search, then a content panel with the
@@ -21,7 +20,7 @@ class DictionaryScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final c = context.colors;
-    final count = ref.watch(dictionarySignsProvider).value?.length;
+    final count = ref.watch(signsProvider()).value?.length;
     final category = ref.watch(dictionaryCategoryProvider);
     return AnnotatedRegion<SystemUiOverlayStyle>(
       // White status-bar icons over the teal hero.
@@ -80,14 +79,14 @@ class _SignList extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final signs = ref.watch(filteredDictionarySignsProvider);
-    return switch (signs) {
+    final groups = ref.watch(groupedDictionarySignsProvider);
+    return switch (groups) {
       AsyncValue(:final value?, hasValue: true) => _data(context, ref, value),
       AsyncValue(hasError: true) => StateMessage(
         title: 'Couldn’t load signs',
         body: 'Check your connection and try again.',
         actionLabel: 'Try again',
-        onAction: () => ref.invalidate(dictionarySignsProvider),
+        onAction: () => ref.invalidate(signsProvider()),
       ),
       _ => const ListSkeleton(
         itemHeight: IsharaSizes.listTileHeight,
@@ -96,8 +95,8 @@ class _SignList extends ConsumerWidget {
     };
   }
 
-  Widget _data(BuildContext context, WidgetRef ref, List<DictionarySign> list) {
-    if (list.isEmpty) {
+  Widget _data(BuildContext context, WidgetRef ref, List<SignGroup> groups) {
+    if (groups.isEmpty) {
       final filtered =
           ref.watch(dictionaryQueryProvider).trim().isNotEmpty ||
           ref.watch(dictionaryCategoryProvider) != null;
@@ -117,20 +116,46 @@ class _SignList extends ConsumerWidget {
         onAction: () => _clearFilters(ref),
       );
     }
+    final mirror = ref.watch(mirrorSignsProvider);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (var i = 0; i < list.length; i++) ...[
-          if (i > 0) const SizedBox(height: IsharaSpacing.s2),
-          SignListTile(
-            title: list[i].name,
-            subtitle: list[i].category.label,
-            statusLabel: list[i].status.label,
-            statusTone: list[i].status.chipTone,
-            onTap: () => SignDetailRoute(signId: list[i].id).go(context),
-          ),
+        for (var g = 0; g < groups.length; g++) ...[
+          if (groups[g].title.isNotEmpty) ...[
+            if (g > 0) const SizedBox(height: IsharaSpacing.s4),
+            SectionHeader(title: groups[g].title),
+            const SizedBox(height: IsharaSpacing.s2),
+          ],
+          for (var i = 0; i < groups[g].signs.length; i++) ...[
+            if (i > 0) const SizedBox(height: IsharaSpacing.s2),
+            _SignTile(sign: groups[g].signs[i], mirror: mirror),
+          ],
         ],
       ],
+    );
+  }
+}
+
+/// One row: poster thumbnail, the glyph (letters) or word, and its meaning.
+class _SignTile extends StatelessWidget {
+  const _SignTile({required this.sign, required this.mirror});
+
+  final Sign sign;
+  final bool mirror;
+
+  @override
+  Widget build(BuildContext context) {
+    final letter = sign.kind == SignKind.letter && sign.glyph != null;
+    return SignListTile(
+      title: letter ? sign.glyph! : sign.meaningEn,
+      subtitle: letter ? sign.meaningEn : sign.category.label,
+      thumbnail: SignAnimation(
+        url: sign.posterUrl,
+        label: 'Poster of the sign for ${sign.meaningEn}',
+        size: IsharaSizes.signThumb,
+        mirror: mirror,
+      ),
+      onTap: () => SignDetailRoute(slug: sign.slug).go(context),
     );
   }
 }

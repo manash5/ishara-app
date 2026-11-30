@@ -3,70 +3,51 @@ import 'package:ishara_app/core/error/failure.dart';
 import 'package:ishara_app/core/error/result.dart';
 import 'package:ishara_app/features/dictionary/domain/entities/sign.dart';
 import 'package:ishara_app/features/dictionary/domain/repositories/sign_repository.dart';
-import 'package:ishara_app/features/dictionary/domain/usecases/search_signs.dart';
 import 'package:ishara_app/features/dictionary/domain/usecases/watch_sign.dart';
 import 'package:ishara_app/features/dictionary/domain/usecases/watch_signs.dart';
 import 'package:mocktail/mocktail.dart';
 
-class _MockSignRepository extends Mock implements SignRepository {}
+import '../../../../helpers/sign_builder.dart';
 
-const _namaste = Sign(
-  id: 'id-1',
-  name: 'Namaste',
-  category: SignCategory.greetings,
-  status: SignStatus.learned,
-);
+class _MockSignRepository extends Mock implements SignRepository {}
 
 void main() {
   late _MockSignRepository repository;
+  final ka = testSign();
 
   setUp(() => repository = _MockSignRepository());
 
   test('WatchSigns streams the repository list', () async {
     when(() => repository.watchSigns()).thenAnswer(
       (_) => Stream.fromIterable([
-        const Ok([_namaste]),
+        Ok([ka]),
         const Ok(<Sign>[]),
       ]),
     );
     final results = await WatchSigns(repository)().toList();
     expect(results.map((r) => r.valueOrNull), [
-      [_namaste],
+      [ka],
       <Sign>[],
     ]);
   });
 
-  test('SearchSigns trims the query and passes the category', () async {
-    when(
-      () => repository.searchSigns(
-        query: any(named: 'query'),
-        category: any(named: 'category'),
-      ),
-    ).thenAnswer((_) async => const Ok([_namaste]));
+  test('WatchSigns passes the kind through', () async {
+    when(() => repository.watchSigns(kind: SignKind.letter))
+        .thenAnswer((_) => Stream.value(Ok([ka])));
 
-    final result = await SearchSigns(repository)(
-      query: '  nam ',
-      category: SignCategory.greetings,
-    );
+    final results = await WatchSigns(repository)(kind: SignKind.letter)
+        .toList();
 
-    expect(result.valueOrNull, [_namaste]);
-    verify(
-      () => repository.searchSigns(
-        query: 'nam',
-        category: SignCategory.greetings,
-      ),
-    ).called(1);
+    expect(results.single.valueOrNull, [ka]);
+    verify(() => repository.watchSigns(kind: SignKind.letter)).called(1);
   });
 
-  test('WatchSign streams one sign, failures included', () async {
-    when(() => repository.watchSign('id-1')).thenAnswer(
-      (_) => Stream.fromIterable([
-        const Ok(_namaste),
-        const Err(NotFoundFailure()),
-      ]),
+  test('WatchSign streams one sign by slug, failures included', () async {
+    when(() => repository.watchSign('ka')).thenAnswer(
+      (_) => Stream.fromIterable([Ok(ka), const Err(NotFoundFailure())]),
     );
-    final results = await WatchSign(repository)('id-1').toList();
-    expect(results.first.valueOrNull, _namaste);
+    final results = await WatchSign(repository)('ka').toList();
+    expect(results.first.valueOrNull, ka);
     expect((results.last as Err).failure, isA<NotFoundFailure>());
   });
 }

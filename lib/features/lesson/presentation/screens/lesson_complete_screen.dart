@@ -154,11 +154,11 @@ class _LessonCompleteScreenState extends ConsumerState<LessonCompleteScreen> {
               for (final sign in summary.signs) ...[
                 const SizedBox(height: IsharaSpacing.s3),
                 SignListTile(
-                  title: sign.name,
+                  title: sign.title,
                   subtitle: sign.category.label,
                   statusLabel: 'Learned',
                   onTap: () =>
-                      SignDetailRoute(signId: sign.id).push<void>(context),
+                      SignDetailRoute(slug: sign.slug).push<void>(context),
                 ),
               ],
             ],

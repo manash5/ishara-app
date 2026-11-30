@@ -8,22 +8,26 @@ import 'package:ishara_app/core/services/api/mock_api_settings.dart';
 import 'package:ishara_app/core/widgets/widgets.dart';
 import 'package:ishara_app/features/dictionary/data/datasources/sign_local_data_source.dart';
 import 'package:ishara_app/features/dictionary/data/models/sign_dto.dart';
-import 'package:ishara_app/features/dictionary/presentation/providers/dictionary_models.dart';
+import 'package:ishara_app/features/dictionary/domain/entities/sign.dart';
 import 'package:ishara_app/features/dictionary/presentation/providers/dictionary_providers.dart';
 import 'package:ishara_app/features/dictionary/presentation/screens/dictionary_screen.dart';
 import 'package:ishara_app/features/dictionary/presentation/screens/sign_detail_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../helpers/mock_api.dart';
 import '../../../../helpers/pump_app.dart';
 import '../../../../helpers/pump_themed.dart';
-import '../../../../helpers/mock_api.dart';
+import '../../../../helpers/sign_builder.dart';
 import '../../../../helpers/test_hive.dart';
 
+/// The mock API serves 6 letters (अ आ / क ख ग घ) and 5 words (3 greetings,
+/// 2 etiquette); none has media yet, so every poster is a placeholder.
 Future<void> _pump(
   WidgetTester tester, {
   ThemeMode mode = ThemeMode.light,
   List<Override> overrides = const [],
   MockApiSimulation? simulation,
+  bool leftHanded = false,
 }) async {
   tester.view.physicalSize = const Size(1080, 2400);
   tester.view.devicePixelRatio = 2.625;
@@ -33,6 +37,7 @@ Future<void> _pump(
     ProviderScope(
       overrides: [
         ...mockApiOverrides(simulation: simulation),
+        mirrorSignsProvider.overrideWithValue(leftHanded),
         ...overrides,
       ],
       child: const DictionaryScreen(),
@@ -44,50 +49,143 @@ Future<void> _pump(
   await tester.pump();
 }
 
+Finder _tile(String title) =>
+    find.widgetWithText(SignListTile, title, skipOffstage: false);
+
+double _y(WidgetTester tester, Finder f) => tester.getTopLeft(f.first).dy;
+
 void main() {
   group('data', () {
     for (final mode in themeModes) {
-      testWidgets('renders the header, filters and sign list ($mode)', (
+      testWidgets('renders the header, filters and grouped list ($mode)', (
         tester,
       ) async {
         await _pump(tester, mode: mode);
         final c = tokensFor(mode);
 
         expect(find.text('Dictionary'), findsOneWidget);
-        expect(find.text('12 signs · Nepali Sign Language'), findsOneWidget);
+        expect(find.text('11 signs · Nepali Sign Language'), findsOneWidget);
         expect(find.text('Search signs'), findsOneWidget);
         expect(find.text('All signs'), findsOneWidget);
         expect(find.text('A–Z'), findsOneWidget);
-        for (final chip in ['All', 'Greetings', 'Alphabet', 'Numbers']) {
+        for (final chip in [
+          'All',
+          'Vowels',
+          'Consonants',
+          'Greetings',
+          'Etiquette',
+        ]) {
           expect(find.widgetWithText(IsharaChip, chip), findsOneWidget);
         }
-        expect(find.byType(SignListTile), findsNWidgets(12));
+        expect(
+          find.byType(SignListTile, skipOffstage: false),
+          findsNWidgets(11),
+        );
         expect(find.byType(HeroBackdrop), findsOneWidget);
         expect(find.byType(ContentPanel), findsOneWidget);
 
         expect(textColor(tester, 'Dictionary'), c.staticWhite);
-        expect(textColor(tester, 'Namaste'), c.textPrimary);
+        expect(textColor(tester, 'क'), c.textPrimary);
         expect(tester.takeException(), isNull);
       });
     }
+
+    testWidgets(
+      'letters sit under chart headings, in chart order, then words',
+      (tester) async {
+        await _pump(tester);
+
+        final headings = ['Vowels', 'क-वर्ग', 'Greetings', 'Etiquette'];
+        for (final h in headings) {
+          expect(
+            find.widgetWithText(SectionHeader, h, skipOffstage: false),
+            findsOneWidget,
+            reason: h,
+          );
+        }
+        final ys = [
+          for (final h in headings)
+            _y(
+              tester,
+              find.widgetWithText(SectionHeader, h, skipOffstage: false),
+            ),
+        ];
+        expect(ys, orderedEquals([...ys]..sort()));
+        // Groups with no signs in the fixtures get no heading.
+        expect(find.text('च-वर्ग', skipOffstage: false), findsNothing);
+
+        // Each tile sits between its heading and the next one.
+        double heading(String h) => _y(
+          tester,
+          find.widgetWithText(SectionHeader, h, skipOffstage: false),
+        );
+        expect(_y(tester, _tile('अ')), greaterThan(heading('Vowels')));
+        expect(_y(tester, _tile('आ')), lessThan(heading('क-वर्ग')));
+        expect(_y(tester, _tile('क')), greaterThan(heading('क-वर्ग')));
+        expect(_y(tester, _tile('घ')), lessThan(heading('Greetings')));
+        expect(_y(tester, _tile('Namaste')), greaterThan(heading('Greetings')));
+        expect(_y(tester, _tile('Sorry')), greaterThan(heading('Etiquette')));
+      },
+    );
+
+    testWidgets('a letter tile shows the glyph, its meaning and a poster', (
+      tester,
+    ) async {
+      await _pump(tester);
+
+      expect(
+        find.descendant(of: _tile('क'), matching: find.text('ka')),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(of: _tile('Namaste'), matching: find.text('Greetings')),
+        findsOneWidget,
+      );
+      final poster = tester.widget<SignAnimation>(
+        find.descendant(of: _tile('क'), matching: find.byType(SignAnimation)),
+      );
+      expect(poster.url, isNull); // the fixtures have no media: placeholder
+      expect(poster.label, 'Poster of the sign for ka');
+      expect(poster.mirror, isFalse);
+    });
+
+    testWidgets('a left-handed learner sees mirrored posters', (tester) async {
+      await _pump(tester, leftHanded: true);
+
+      final posters = tester.widgetList<SignAnimation>(
+        find.byType(SignAnimation, skipOffstage: false),
+      );
+      expect(posters, isNotEmpty);
+      expect(posters.every((p) => p.mirror), isTrue);
+    });
 
     testWidgets('fits at 1.3x text scale', (tester) async {
       tester.platformDispatcher.textScaleFactorTestValue = 1.3;
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
       await _pump(tester);
-      expect(find.text('Namaste'), findsOneWidget);
+      expect(find.text('Vowels'), findsWidgets);
       expect(tester.takeException(), isNull);
     });
   });
 
   group('search and filters', () {
-    testWidgets('search narrows the list', (tester) async {
+    testWidgets('search narrows the list and its headings', (tester) async {
       await _pump(tester);
       await tester.enterText(find.byType(TextField), 'thank');
       await tester.pump();
 
-      expect(find.text('Thank you'), findsOneWidget);
-      expect(find.text('Namaste'), findsNothing);
+      expect(_tile('Thank you'), findsOneWidget);
+      expect(find.byType(SignListTile), findsOneWidget);
+      expect(find.widgetWithText(SectionHeader, 'Greetings'), findsOneWidget);
+      expect(find.widgetWithText(SectionHeader, 'Vowels'), findsNothing);
+    });
+
+    testWidgets('search matches the Devanagari glyph', (tester) async {
+      await _pump(tester);
+      await tester.enterText(find.byType(TextField), 'ख');
+      await tester.pump();
+
+      expect(_tile('ख'), findsOneWidget);
       expect(find.byType(SignListTile), findsOneWidget);
     });
 
@@ -102,7 +200,7 @@ void main() {
 
       await tester.tap(find.text('Clear search'));
       await tester.pump();
-      expect(find.text('Namaste'), findsOneWidget);
+      expect(_tile('क'), findsOneWidget);
       expect(
         tester.widget<TextField>(find.byType(TextField)).controller!.text,
         isEmpty,
@@ -111,39 +209,50 @@ void main() {
 
     testWidgets('category chip filters and is marked selected', (tester) async {
       await _pump(tester);
-      await tester.tap(find.widgetWithText(IsharaChip, 'Alphabet'));
+      await tester.tap(find.widgetWithText(IsharaChip, 'Consonants'));
       await tester.pump();
 
-      expect(find.text('Ka'), findsOneWidget);
-      expect(find.text('Namaste'), findsNothing);
+      expect(_tile('क'), findsOneWidget);
+      expect(_tile('अ'), findsNothing);
+      expect(_tile('Namaste'), findsNothing);
       final chip = tester.widget<IsharaChip>(
-        find.widgetWithText(IsharaChip, 'Alphabet'),
+        find.widgetWithText(IsharaChip, 'Consonants'),
       );
       expect(chip.selected, isTrue);
 
       await tester.tap(find.widgetWithText(IsharaChip, 'All'));
       await tester.pump();
-      expect(find.text('Namaste'), findsOneWidget);
+      expect(_tile('Namaste'), findsOneWidget);
     });
 
-    testWidgets('A–Z sorts alphabetically', (tester) async {
+    testWidgets('A–Z is one alphabetical list without headings', (
+      tester,
+    ) async {
       await _pump(tester);
-      double y(String t) => tester.getTopLeft(find.text(t)).dy;
-      expect(y('Namaste'), lessThan(y('Good morning')));
-
       await tester.tap(find.text('A–Z'));
       await tester.pump();
-      expect(y('Good morning'), lessThan(y('Namaste')));
+
+      expect(
+        find.widgetWithText(SectionHeader, 'Vowels', skipOffstage: false),
+        findsNothing,
+      );
+      expect(
+        _y(tester, _tile('Good morning')),
+        lessThan(_y(tester, _tile('Namaste'))),
+      );
+      // "a" < "gha" < "ka": by English meaning.
+      expect(_y(tester, _tile('अ')), lessThan(_y(tester, _tile('घ'))));
+      expect(_y(tester, _tile('घ')), lessThan(_y(tester, _tile('क'))));
     });
   });
 
   group('states', () {
     testWidgets('loading shows the skeleton', (tester) async {
-      final pending = Completer<List<DictionarySign>>();
+      final pending = Completer<List<Sign>>();
       await _pump(
         tester,
         overrides: [
-          dictionarySignsProvider.overrideWith(
+          signsProvider().overrideWith(
             (_) => Stream.fromFuture(pending.future),
           ),
         ],
@@ -152,18 +261,30 @@ void main() {
       expect(find.text('Nepali Sign Language'), findsOneWidget);
     });
 
-    testWidgets('error shows a retry message', (tester) async {
+    testWidgets('error shows a message; Try again loads again', (tester) async {
+      var loads = 0;
       await _pump(
         tester,
         overrides: [
-          dictionarySignsProvider.overrideWith(
-            (_) => Stream.error(Exception('offline')),
-          ),
+          signsProvider().overrideWith((_) {
+            loads++;
+            return loads == 1
+                ? Stream.error(Exception('offline'))
+                : Stream.value([testSign()]);
+          }),
         ],
       );
       expect(find.text('Couldn’t load signs'), findsOneWidget);
       expect(find.text('Try again'), findsOneWidget);
       expect(find.textContaining('offline'), findsNothing);
+
+      await tester.tap(find.text('Try again'));
+      await tester.pump();
+      await tester.pump();
+
+      expect(loads, 2);
+      expect(find.text('Couldn’t load signs'), findsNothing);
+      expect(_tile('क'), findsOneWidget);
     });
 
     testWidgets('offline with nothing cached shows the error', (tester) async {
@@ -174,11 +295,29 @@ void main() {
     testWidgets('empty dictionary', (tester) async {
       await _pump(
         tester,
-        overrides: [
-          dictionarySignsProvider.overrideWith((_) => Stream.value([])),
-        ],
+        overrides: [signsProvider().overrideWith((_) => Stream.value([]))],
       );
       expect(find.text('No signs yet'), findsOneWidget);
+    });
+
+    testWidgets('signs with posters pass the URL to the thumbnail', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        overrides: [
+          signsProvider().overrideWith(
+            (_) => Stream.value([
+              testSign(
+                posterUrl: 'https://cdn.test/signs/ka/poster-1.webp?t=x',
+              ),
+            ]),
+          ),
+        ],
+      );
+      final poster = tester.widget<SignAnimation>(find.byType(SignAnimation));
+      expect(poster.url, 'https://cdn.test/signs/ka/poster-1.webp?t=x');
+      expect(poster.size, 48);
     });
   });
 
@@ -187,19 +326,20 @@ void main() {
       tester,
     ) async {
       await SignLocalDataSource(TestHive.instance).writeSigns([
-        for (final s in fixtureData<List<dynamic>>('signs/list_page1'))
-          SignDto.fromJson(s as Map<String, dynamic>),
+        for (final page in ['signs/list_page1', 'signs/list_page2'])
+          for (final s in fixtureData<List<dynamic>>(page))
+            SignDto.fromJson(s as Map<String, dynamic>),
       ]);
       await _pump(tester, simulation: MockApiSimulation.offline);
 
-      expect(find.text('8 signs · Nepali Sign Language'), findsOneWidget);
-      expect(find.byType(SignListTile), findsNWidgets(8));
+      expect(find.text('11 signs · Nepali Sign Language'), findsOneWidget);
+      expect(find.byType(SignListTile, skipOffstage: false), findsNWidgets(11));
       expect(find.text('Couldn’t load signs'), findsNothing);
 
       await tester.enterText(find.byType(TextField), 'thank');
       await tester.pump();
       expect(find.byType(SignListTile), findsOneWidget);
-      expect(find.text('Thank you'), findsOneWidget);
+      expect(_tile('Thank you'), findsOneWidget);
     });
   });
 
@@ -212,12 +352,13 @@ void main() {
       onboardingDone: true,
       location: const DictionaryRoute().location,
     );
-    await tester.tap(find.text('Namaste'));
+    // The first row of the list (Vowels come first).
+    await tester.tap(find.text('अ'));
     await tester.pumpAndSettle();
 
     expect(
       currentLocation(container),
-      const SignDetailRoute(signId: FixtureIds.namaste).location,
+      const SignDetailRoute(slug: 'a').location,
     );
     expect(find.byType(SignDetailScreen), findsOneWidget);
     expect(find.byType(IsharaBottomBar), findsOneWidget);

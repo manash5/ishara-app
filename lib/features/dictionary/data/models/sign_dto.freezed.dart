@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$SignDto {
 
- String get id; String get name; String get category; String get status; String? get videoUrl; String? get meaning; List<String> get steps; String? get etiquetteTip;
+ String get id; String get slug; String get kind; String get category; String get meaningEn; String? get letterGroup; String? get glyph; String? get meaningNe; String? get howTo; String get recognitionMethod; String? get recognitionKey; String get verification; String? get attribution; String? get animationUrl; String? get posterUrl; String? get videoUrl;
 /// Create a copy of SignDto
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $SignDtoCopyWith<SignDto> get copyWith => _$SignDtoCopyWithImpl<SignDto>(this as
 @override
 bool operator ==(Object other) {
   final _this = this as SignDto;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SignDto&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.name, _this.name) || other.name == _this.name)&&(identical(other.category, _this.category) || other.category == _this.category)&&(identical(other.status, _this.status) || other.status == _this.status)&&(identical(other.videoUrl, _this.videoUrl) || other.videoUrl == _this.videoUrl)&&(identical(other.meaning, _this.meaning) || other.meaning == _this.meaning)&&const DeepCollectionEquality().equals(other.steps, _this.steps)&&(identical(other.etiquetteTip, _this.etiquetteTip) || other.etiquetteTip == _this.etiquetteTip));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SignDto&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.slug, _this.slug) || other.slug == _this.slug)&&(identical(other.kind, _this.kind) || other.kind == _this.kind)&&(identical(other.category, _this.category) || other.category == _this.category)&&(identical(other.meaningEn, _this.meaningEn) || other.meaningEn == _this.meaningEn)&&(identical(other.letterGroup, _this.letterGroup) || other.letterGroup == _this.letterGroup)&&(identical(other.glyph, _this.glyph) || other.glyph == _this.glyph)&&(identical(other.meaningNe, _this.meaningNe) || other.meaningNe == _this.meaningNe)&&(identical(other.howTo, _this.howTo) || other.howTo == _this.howTo)&&(identical(other.recognitionMethod, _this.recognitionMethod) || other.recognitionMethod == _this.recognitionMethod)&&(identical(other.recognitionKey, _this.recognitionKey) || other.recognitionKey == _this.recognitionKey)&&(identical(other.verification, _this.verification) || other.verification == _this.verification)&&(identical(other.attribution, _this.attribution) || other.attribution == _this.attribution)&&(identical(other.animationUrl, _this.animationUrl) || other.animationUrl == _this.animationUrl)&&(identical(other.posterUrl, _this.posterUrl) || other.posterUrl == _this.posterUrl)&&(identical(other.videoUrl, _this.videoUrl) || other.videoUrl == _this.videoUrl));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as SignDto;
-  return Object.hash(runtimeType,_this.id,_this.name,_this.category,_this.status,_this.videoUrl,_this.meaning,const DeepCollectionEquality().hash(_this.steps),_this.etiquetteTip);
+  return Object.hash(runtimeType,_this.id,_this.slug,_this.kind,_this.category,_this.meaningEn,_this.letterGroup,_this.glyph,_this.meaningNe,_this.howTo,_this.recognitionMethod,_this.recognitionKey,_this.verification,_this.attribution,_this.animationUrl,_this.posterUrl,_this.videoUrl);
 }
 
 @override
 String toString() {
   final _this = this as SignDto;
-  return 'SignDto(id: ${_this.id}, name: ${_this.name}, category: ${_this.category}, status: ${_this.status}, videoUrl: ${_this.videoUrl}, meaning: ${_this.meaning}, steps: ${_this.steps}, etiquetteTip: ${_this.etiquetteTip})';
+  return 'SignDto(id: ${_this.id}, slug: ${_this.slug}, kind: ${_this.kind}, category: ${_this.category}, meaningEn: ${_this.meaningEn}, letterGroup: ${_this.letterGroup}, glyph: ${_this.glyph}, meaningNe: ${_this.meaningNe}, howTo: ${_this.howTo}, recognitionMethod: ${_this.recognitionMethod}, recognitionKey: ${_this.recognitionKey}, verification: ${_this.verification}, attribution: ${_this.attribution}, animationUrl: ${_this.animationUrl}, posterUrl: ${_this.posterUrl}, videoUrl: ${_this.videoUrl})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $SignDtoCopyWith<$Res>  {
   factory $SignDtoCopyWith(SignDto value, $Res Function(SignDto) _then) = _$SignDtoCopyWithImpl;
 @useResult
 $Res call({
- String id, String name, String category, String status, String? videoUrl, String? meaning, List<String> steps, String? etiquetteTip
+ String id, String slug, String kind, String category, String meaningEn, String? letterGroup, String? glyph, String? meaningNe, String? howTo, String recognitionMethod, String? recognitionKey, String verification, String? attribution, String? animationUrl, String? posterUrl, String? videoUrl
 });
 
 
@@ -71,16 +71,24 @@ class _$SignDtoCopyWithImpl<$Res>
 
 /// Create a copy of SignDto
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? category = null,Object? status = null,Object? videoUrl = freezed,Object? meaning = freezed,Object? steps = null,Object? etiquetteTip = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? slug = null,Object? kind = null,Object? category = null,Object? meaningEn = null,Object? letterGroup = freezed,Object? glyph = freezed,Object? meaningNe = freezed,Object? howTo = freezed,Object? recognitionMethod = null,Object? recognitionKey = freezed,Object? verification = null,Object? attribution = freezed,Object? animationUrl = freezed,Object? posterUrl = freezed,Object? videoUrl = freezed,}) {
   return _then(SignDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,slug: null == slug ? _self.slug : slug // ignore: cast_nullable_to_non_nullable
+as String,kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
 as String,category: null == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
-as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as String,videoUrl: freezed == videoUrl ? _self.videoUrl : videoUrl // ignore: cast_nullable_to_non_nullable
-as String?,meaning: freezed == meaning ? _self.meaning : meaning // ignore: cast_nullable_to_non_nullable
-as String?,steps: null == steps ? _self.steps : steps // ignore: cast_nullable_to_non_nullable
-as List<String>,etiquetteTip: freezed == etiquetteTip ? _self.etiquetteTip : etiquetteTip // ignore: cast_nullable_to_non_nullable
+as String,meaningEn: null == meaningEn ? _self.meaningEn : meaningEn // ignore: cast_nullable_to_non_nullable
+as String,letterGroup: freezed == letterGroup ? _self.letterGroup : letterGroup // ignore: cast_nullable_to_non_nullable
+as String?,glyph: freezed == glyph ? _self.glyph : glyph // ignore: cast_nullable_to_non_nullable
+as String?,meaningNe: freezed == meaningNe ? _self.meaningNe : meaningNe // ignore: cast_nullable_to_non_nullable
+as String?,howTo: freezed == howTo ? _self.howTo : howTo // ignore: cast_nullable_to_non_nullable
+as String?,recognitionMethod: null == recognitionMethod ? _self.recognitionMethod : recognitionMethod // ignore: cast_nullable_to_non_nullable
+as String,recognitionKey: freezed == recognitionKey ? _self.recognitionKey : recognitionKey // ignore: cast_nullable_to_non_nullable
+as String?,verification: null == verification ? _self.verification : verification // ignore: cast_nullable_to_non_nullable
+as String,attribution: freezed == attribution ? _self.attribution : attribution // ignore: cast_nullable_to_non_nullable
+as String?,animationUrl: freezed == animationUrl ? _self.animationUrl : animationUrl // ignore: cast_nullable_to_non_nullable
+as String?,posterUrl: freezed == posterUrl ? _self.posterUrl : posterUrl // ignore: cast_nullable_to_non_nullable
+as String?,videoUrl: freezed == videoUrl ? _self.videoUrl : videoUrl // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
@@ -166,10 +174,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  String category,  String status,  String? videoUrl,  String? meaning,  List<String> steps,  String? etiquetteTip)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String slug,  String kind,  String category,  String meaningEn,  String? letterGroup,  String? glyph,  String? meaningNe,  String? howTo,  String recognitionMethod,  String? recognitionKey,  String verification,  String? attribution,  String? animationUrl,  String? posterUrl,  String? videoUrl)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _SignDto() when $default != null:
-return $default(_that.id,_that.name,_that.category,_that.status,_that.videoUrl,_that.meaning,_that.steps,_that.etiquetteTip);case _:
+return $default(_that.id,_that.slug,_that.kind,_that.category,_that.meaningEn,_that.letterGroup,_that.glyph,_that.meaningNe,_that.howTo,_that.recognitionMethod,_that.recognitionKey,_that.verification,_that.attribution,_that.animationUrl,_that.posterUrl,_that.videoUrl);case _:
   return orElse();
 
 }
@@ -187,10 +195,10 @@ return $default(_that.id,_that.name,_that.category,_that.status,_that.videoUrl,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  String category,  String status,  String? videoUrl,  String? meaning,  List<String> steps,  String? etiquetteTip)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String slug,  String kind,  String category,  String meaningEn,  String? letterGroup,  String? glyph,  String? meaningNe,  String? howTo,  String recognitionMethod,  String? recognitionKey,  String verification,  String? attribution,  String? animationUrl,  String? posterUrl,  String? videoUrl)  $default,) {final _that = this;
 switch (_that) {
 case _SignDto():
-return $default(_that.id,_that.name,_that.category,_that.status,_that.videoUrl,_that.meaning,_that.steps,_that.etiquetteTip);case _:
+return $default(_that.id,_that.slug,_that.kind,_that.category,_that.meaningEn,_that.letterGroup,_that.glyph,_that.meaningNe,_that.howTo,_that.recognitionMethod,_that.recognitionKey,_that.verification,_that.attribution,_that.animationUrl,_that.posterUrl,_that.videoUrl);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -207,10 +215,10 @@ return $default(_that.id,_that.name,_that.category,_that.status,_that.videoUrl,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  String category,  String status,  String? videoUrl,  String? meaning,  List<String> steps,  String? etiquetteTip)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String slug,  String kind,  String category,  String meaningEn,  String? letterGroup,  String? glyph,  String? meaningNe,  String? howTo,  String recognitionMethod,  String? recognitionKey,  String verification,  String? attribution,  String? animationUrl,  String? posterUrl,  String? videoUrl)?  $default,) {final _that = this;
 switch (_that) {
 case _SignDto() when $default != null:
-return $default(_that.id,_that.name,_that.category,_that.status,_that.videoUrl,_that.meaning,_that.steps,_that.etiquetteTip);case _:
+return $default(_that.id,_that.slug,_that.kind,_that.category,_that.meaningEn,_that.letterGroup,_that.glyph,_that.meaningNe,_that.howTo,_that.recognitionMethod,_that.recognitionKey,_that.verification,_that.attribution,_that.animationUrl,_that.posterUrl,_that.videoUrl);case _:
   return null;
 
 }
@@ -222,23 +230,25 @@ return $default(_that.id,_that.name,_that.category,_that.status,_that.videoUrl,_
 @JsonSerializable()
 
 class _SignDto extends SignDto {
-  const _SignDto({required this.id, required this.name, required this.category, required this.status, this.videoUrl, this.meaning,  List<String> steps = const [], this.etiquetteTip}): _steps = steps,super._();
+  const _SignDto({required this.id, required this.slug, required this.kind, required this.category, required this.meaningEn, this.letterGroup, this.glyph, this.meaningNe, this.howTo, this.recognitionMethod = 'none', this.recognitionKey, this.verification = 'placeholder', this.attribution, this.animationUrl, this.posterUrl, this.videoUrl}): super._();
   factory _SignDto.fromJson(Map<String, dynamic> json) => _$SignDtoFromJson(json);
 
 @override final  String id;
-@override final  String name;
+@override final  String slug;
+@override final  String kind;
 @override final  String category;
-@override final  String status;
+@override final  String meaningEn;
+@override final  String? letterGroup;
+@override final  String? glyph;
+@override final  String? meaningNe;
+@override final  String? howTo;
+@override@JsonKey() final  String recognitionMethod;
+@override final  String? recognitionKey;
+@override@JsonKey() final  String verification;
+@override final  String? attribution;
+@override final  String? animationUrl;
+@override final  String? posterUrl;
 @override final  String? videoUrl;
-@override final  String? meaning;
- final  List<String> _steps;
-@override@JsonKey() List<String> get steps {
-  if (_steps is EqualUnmodifiableListView) return _steps;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_steps);
-}
-
-@override final  String? etiquetteTip;
 
 /// Create a copy of SignDto
 /// with the given fields replaced by the non-null parameter values.
@@ -253,18 +263,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SignDto&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.category, category) || other.category == category)&&(identical(other.status, status) || other.status == status)&&(identical(other.videoUrl, videoUrl) || other.videoUrl == videoUrl)&&(identical(other.meaning, meaning) || other.meaning == meaning)&&const DeepCollectionEquality().equals(other.steps, _steps)&&(identical(other.etiquetteTip, etiquetteTip) || other.etiquetteTip == etiquetteTip));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _SignDto&&(identical(other.id, id) || other.id == id)&&(identical(other.slug, slug) || other.slug == slug)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.category, category) || other.category == category)&&(identical(other.meaningEn, meaningEn) || other.meaningEn == meaningEn)&&(identical(other.letterGroup, letterGroup) || other.letterGroup == letterGroup)&&(identical(other.glyph, glyph) || other.glyph == glyph)&&(identical(other.meaningNe, meaningNe) || other.meaningNe == meaningNe)&&(identical(other.howTo, howTo) || other.howTo == howTo)&&(identical(other.recognitionMethod, recognitionMethod) || other.recognitionMethod == recognitionMethod)&&(identical(other.recognitionKey, recognitionKey) || other.recognitionKey == recognitionKey)&&(identical(other.verification, verification) || other.verification == verification)&&(identical(other.attribution, attribution) || other.attribution == attribution)&&(identical(other.animationUrl, animationUrl) || other.animationUrl == animationUrl)&&(identical(other.posterUrl, posterUrl) || other.posterUrl == posterUrl)&&(identical(other.videoUrl, videoUrl) || other.videoUrl == videoUrl));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,name,category,status,videoUrl,meaning,const DeepCollectionEquality().hash(_steps),etiquetteTip);
+    return Object.hash(runtimeType,id,slug,kind,category,meaningEn,letterGroup,glyph,meaningNe,howTo,recognitionMethod,recognitionKey,verification,attribution,animationUrl,posterUrl,videoUrl);
 }
 
 @override
 String toString() {
-    return 'SignDto(id: $id, name: $name, category: $category, status: $status, videoUrl: $videoUrl, meaning: $meaning, steps: $steps, etiquetteTip: $etiquetteTip)';
+    return 'SignDto(id: $id, slug: $slug, kind: $kind, category: $category, meaningEn: $meaningEn, letterGroup: $letterGroup, glyph: $glyph, meaningNe: $meaningNe, howTo: $howTo, recognitionMethod: $recognitionMethod, recognitionKey: $recognitionKey, verification: $verification, attribution: $attribution, animationUrl: $animationUrl, posterUrl: $posterUrl, videoUrl: $videoUrl)';
 }
 
 
@@ -275,7 +285,7 @@ abstract mixin class _$SignDtoCopyWith<$Res> implements $SignDtoCopyWith<$Res> {
   factory _$SignDtoCopyWith(_SignDto value, $Res Function(_SignDto) _then) = __$SignDtoCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String name, String category, String status, String? videoUrl, String? meaning, List<String> steps, String? etiquetteTip
+ String id, String slug, String kind, String category, String meaningEn, String? letterGroup, String? glyph, String? meaningNe, String? howTo, String recognitionMethod, String? recognitionKey, String verification, String? attribution, String? animationUrl, String? posterUrl, String? videoUrl
 });
 
 
@@ -292,16 +302,24 @@ class __$SignDtoCopyWithImpl<$Res>
 
 /// Create a copy of SignDto
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? category = null,Object? status = null,Object? videoUrl = freezed,Object? meaning = freezed,Object? steps = null,Object? etiquetteTip = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? slug = null,Object? kind = null,Object? category = null,Object? meaningEn = null,Object? letterGroup = freezed,Object? glyph = freezed,Object? meaningNe = freezed,Object? howTo = freezed,Object? recognitionMethod = null,Object? recognitionKey = freezed,Object? verification = null,Object? attribution = freezed,Object? animationUrl = freezed,Object? posterUrl = freezed,Object? videoUrl = freezed,}) {
   return _then(_SignDto(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,slug: null == slug ? _self.slug : slug // ignore: cast_nullable_to_non_nullable
+as String,kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
 as String,category: null == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
-as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
-as String,videoUrl: freezed == videoUrl ? _self.videoUrl : videoUrl // ignore: cast_nullable_to_non_nullable
-as String?,meaning: freezed == meaning ? _self.meaning : meaning // ignore: cast_nullable_to_non_nullable
-as String?,steps: null == steps ? _self._steps : steps // ignore: cast_nullable_to_non_nullable
-as List<String>,etiquetteTip: freezed == etiquetteTip ? _self.etiquetteTip : etiquetteTip // ignore: cast_nullable_to_non_nullable
+as String,meaningEn: null == meaningEn ? _self.meaningEn : meaningEn // ignore: cast_nullable_to_non_nullable
+as String,letterGroup: freezed == letterGroup ? _self.letterGroup : letterGroup // ignore: cast_nullable_to_non_nullable
+as String?,glyph: freezed == glyph ? _self.glyph : glyph // ignore: cast_nullable_to_non_nullable
+as String?,meaningNe: freezed == meaningNe ? _self.meaningNe : meaningNe // ignore: cast_nullable_to_non_nullable
+as String?,howTo: freezed == howTo ? _self.howTo : howTo // ignore: cast_nullable_to_non_nullable
+as String?,recognitionMethod: null == recognitionMethod ? _self.recognitionMethod : recognitionMethod // ignore: cast_nullable_to_non_nullable
+as String,recognitionKey: freezed == recognitionKey ? _self.recognitionKey : recognitionKey // ignore: cast_nullable_to_non_nullable
+as String?,verification: null == verification ? _self.verification : verification // ignore: cast_nullable_to_non_nullable
+as String,attribution: freezed == attribution ? _self.attribution : attribution // ignore: cast_nullable_to_non_nullable
+as String?,animationUrl: freezed == animationUrl ? _self.animationUrl : animationUrl // ignore: cast_nullable_to_non_nullable
+as String?,posterUrl: freezed == posterUrl ? _self.posterUrl : posterUrl // ignore: cast_nullable_to_non_nullable
+as String?,videoUrl: freezed == videoUrl ? _self.videoUrl : videoUrl // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }

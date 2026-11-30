@@ -21,6 +21,7 @@ import '../../features/onboarding/presentation/screens/dominant_hand_screen.dart
 import '../../features/practice/presentation/screens/practice_screen.dart';
 import '../../features/profile/presentation/screens/profile_screen.dart';
 import '../../features/ranks/presentation/screens/ranks_screen.dart';
+import '../../features/settings/presentation/screens/credits_screen.dart';
 import '../../features/settings/presentation/screens/settings_screen.dart';
 import 'app_shell.dart';
 
@@ -128,7 +129,7 @@ class CameraCheckRoute extends GoRouteData with $CameraCheckRoute {
       routes: [
         TypedGoRoute<DictionaryRoute>(
           path: '/dictionary',
-          routes: [TypedGoRoute<SignDetailRoute>(path: ':signId')],
+          routes: [TypedGoRoute<SignDetailRoute>(path: ':slug')],
         ),
       ],
     ),
@@ -184,13 +185,13 @@ class DictionaryRoute extends GoRouteData with $DictionaryRoute {
 }
 
 class SignDetailRoute extends GoRouteData with $SignDetailRoute {
-  const SignDetailRoute({required this.signId});
+  const SignDetailRoute({required this.slug});
 
-  final String signId;
+  final String slug;
 
   @override
   Widget build(BuildContext context, GoRouterState state) =>
-      SignDetailScreen(signId: signId);
+      SignDetailScreen(slug: slug);
 }
 
 class RanksRoute extends GoRouteData with $RanksRoute {
@@ -220,6 +221,18 @@ class SettingsRoute extends GoRouteData with $SettingsRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) =>
       const SettingsScreen();
+}
+
+/// Settings → Credits (NSL23 dataset, CC BY 4.0).
+@TypedGoRoute<CreditsRoute>(path: '/settings/credits')
+class CreditsRoute extends GoRouteData with $CreditsRoute {
+  const CreditsRoute();
+
+  static final GlobalKey<NavigatorState> $parentNavigatorKey = rootNavigatorKey;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const CreditsScreen();
 }
 
 /// Centre bottom-bar action — not a tab.

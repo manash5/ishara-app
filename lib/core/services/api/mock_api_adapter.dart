@@ -84,6 +84,8 @@ class MockApiAdapter implements HttpClientAdapter {
     this.latency = const Duration(milliseconds: 300),
     List<MockRoute>? routes,
     DateTime Function()? clock,
+    this.signsPassthrough,
+    this.signsBaseUrl,
   }) : _simulation = simulation ?? (() => MockApiSimulation.none),
        _bundle = bundle ?? rootBundle,
        _clock = clock ?? DateTime.now {
@@ -108,6 +110,12 @@ class MockApiAdapter implements HttpClientAdapter {
 
   /// Generic errors for simulations and unknown routes.
   static const errorFixtures = ['error_401', 'error_404', 'error_500'];
+
+  /// When set, `/signs*` requests go to the real server through this adapter
+  /// (at [signsBaseUrl]) instead of the fixtures; everything else stays
+  /// mocked (`REAL_SIGNS=true`).
+  final HttpClientAdapter? signsPassthrough;
+  final String? signsBaseUrl;
 
   final Duration latency;
   late final List<MockRoute> routes;
@@ -275,21 +283,23 @@ class MockApiAdapter implements HttpClientAdapter {
       const [
         'signs/list_page1',
         'signs/list_page2',
+        'signs/list_letters',
+        'signs/list_words',
         'signs/list_category',
-        'signs/list_search',
       ],
       (r) => MockReply(switch (r.query) {
-        {'search': final Object s} when '$s'.isNotEmpty => 'signs/list_search',
         {'category': final Object c} when '$c'.isNotEmpty =>
           'signs/list_category',
+        {'kind': 'letter'} => 'signs/list_letters',
+        {'kind': 'word'} => 'signs/list_words',
         {'page': final Object p} when '$p' == '2' => 'signs/list_page2',
         _ => 'signs/list_page1',
       }),
     ),
-    MockRoute('GET', ApiEndpoints.getSignById(':id'), const [
+    MockRoute('GET', ApiEndpoints.getSignBySlug(':slug'), const [
       'signs/get_200',
       'signs/get_404',
-    ], (r) => _signDetail(r.params['id']!)),
+    ], (r) => _signDetail(r.params['slug']!)),
 
     // =========== Leaderboard ===========
     MockRoute(
@@ -307,15 +317,15 @@ class MockApiAdapter implements HttpClientAdapter {
 
   /// Namaste has a full detail fixture; other known signs are built from
   /// their list entry; anything else is a 404.
-  Future<MockReply> _signDetail(String id) async {
+  Future<MockReply> _signDetail(String slug) async {
     final detail = await _load('signs/get_200');
-    if ((detail['data'] as Map<String, dynamic>)['id'] == id) {
+    if ((detail['data'] as Map<String, dynamic>)['slug'] == slug) {
       return const MockReply('signs/get_200');
     }
     for (final page in const ['signs/list_page1', 'signs/list_page2']) {
       final list = (await _load(page))['data'] as List;
       for (final sign in list.cast<Map<String, dynamic>>()) {
-        if (sign['id'] == id) {
+        if (sign['slug'] == slug) {
           return MockReply('signs/get_200', (body) => body['data'] = sign);
         }
       }
@@ -364,6 +374,16 @@ class MockApiAdapter implements HttpClientAdapter {
         break;
     }
 
+    if (signsPassthrough case final real? when _isSignsPath(path)) {
+      return real.fetch(
+        signsBaseUrl == null
+            ? options
+            : options.copyWith(baseUrl: signsBaseUrl),
+        requestStream,
+        cancelFuture,
+      );
+    }
+
     final method = options.method.toUpperCase();
     for (final route in routes) {
       final params = route.match(method, path);
@@ -379,6 +399,10 @@ class MockApiAdapter implements HttpClientAdapter {
     }
     return _serve(const MockReply('error_404'));
   }
+
+  static bool _isSignsPath(String path) =>
+      path == ApiEndpoints.getSigns ||
+      path.startsWith('${ApiEndpoints.getSigns}/');
 
   Future<ResponseBody> _serve(MockReply reply) async {
     final body = await _load(reply.fixture);

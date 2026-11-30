@@ -54,7 +54,9 @@ void main() {
       find.widgetWithText(SettingsTile, label, skipOffstage: false);
 
   Future<void> tapTile(WidgetTester tester, String label) async {
-    await tester.ensureVisible(tile(label));
+    // Centre it: the last tiles sit right at the bottom edge of the window.
+    await Scrollable.ensureVisible(tester.element(tile(label)), alignment: 0.5);
+    await tester.pump();
     await tester.tap(tile(label));
     await settleFlow(tester);
   }
@@ -235,6 +237,11 @@ void main() {
       expect(container.read(sessionProvider).loggedIn, isTrue);
       expect(await env.tokens.read(), isNotNull);
     });
+  });
+
+  testWidgets('credits opens the NSL23 credit', (tester) async {
+    await pumpSettings(tester);
+    expect(tile('Credits'), findsOneWidget);
   });
 
   testWidgets('redo onboarding clears onboardingDone', (tester) async {

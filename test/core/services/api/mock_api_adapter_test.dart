@@ -183,24 +183,26 @@ void main() {
         return ((response.data as Map)['data'] as List).length;
       }
 
-      expect(await count({}), 8);
-      expect(await count({'page': 2}), 4);
-      expect(await count({'category': 'greetings'}), 3);
-      expect(await count({'search': 'thank'}), 1);
+      expect(await count({}), 6);
+      expect(await count({'page': 2}), 5);
+      expect(await count({'kind': 'letter'}), 6);
+      expect(await count({'kind': 'word'}), 5);
+      expect(await count({'category': 'greeting'}), 3);
     });
 
-    test('sign detail: full for Namaste, built for others, else 404', () async {
+    test('sign detail by slug: Namaste, built for others, else 404', () async {
       final namaste = data(
-        (await client.get(ApiEndpoints.getSignById(FixtureIds.namaste))).data,
+        (await client.get(ApiEndpoints.getSignBySlug(FixtureIds.namasteSlug)))
+            .data,
       );
-      expect(namaste['etiquetteTip'], isNotNull);
-      final sorry = data(
-        (await client.get(ApiEndpoints.getSignById(FixtureIds.sorry))).data,
+      expect(namaste['id'], FixtureIds.namaste);
+      final ka = data(
+        (await client.get(ApiEndpoints.getSignBySlug('ka'))).data,
       );
-      expect(sorry['name'], 'Sorry');
-      expect(sorry['etiquetteTip'], isNull);
+      expect(ka['glyph'], 'क');
+      expect(ka['kind'], 'letter');
       await expectLater(
-        client.get(ApiEndpoints.getSignById('unknown')),
+        client.get(ApiEndpoints.getSignBySlug('unknown')),
         throwsA(isA<NotFoundException>()),
       );
     });

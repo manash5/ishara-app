@@ -58,6 +58,7 @@ final List<WidgetBuilder> widgetSections = [
   _feedbackSheets,
   sharedOutOfHearts,
   _signListTiles,
+  _signAnimations,
   _leaderboardTiles,
   leaderboardAvatarName,
   sharedStateMessage,
@@ -554,6 +555,47 @@ Widget _signListTiles(BuildContext context) => GallerySection(
           statusTone: tone,
         ),
       ),
+  ]),
+);
+
+Widget _signAnimations(BuildContext context) => GallerySection(
+  title: 'SignAnimation',
+  subtitle: 'no URL (placeholder) · thumbnail · mirrored · in a SignListTile',
+  children: _spaced([
+    _phone(
+      const AspectRatio(
+        aspectRatio: SignVideoPlayer.largeAspectRatio,
+        child: SignAnimation(url: null, label: 'Animation of the sign for ka'),
+      ),
+    ),
+    const Row(
+      children: [
+        SignAnimation(
+          url: null,
+          label: 'Poster of the sign for ka',
+          size: IsharaSizes.signThumb,
+        ),
+        SizedBox(width: IsharaSpacing.s3),
+        SignAnimation(
+          url: null,
+          label: 'Poster of the sign for ka (mirrored)',
+          size: IsharaSizes.signThumb,
+          mirror: true,
+        ),
+      ],
+    ),
+    _phone(
+      const SignListTile(
+        title: 'क',
+        subtitle: 'ka',
+        onTap: _noop,
+        thumbnail: SignAnimation(
+          url: null,
+          label: 'Poster of the sign for ka',
+          size: IsharaSizes.signThumb,
+        ),
+      ),
+    ),
   ]),
 );
 

@@ -111,16 +111,28 @@ Returned by register, login, Google, refresh and reset-password.
 
 ### Sign
 
+As served by the ishara-systems backend (`docs/api.md` there). Exactly these 16 fields; there is no per-learner
+progress on a sign.
+
 | Field | Type | Notes |
 |---|---|---|
 | `id` | uuid | |
-| `name` | string | English gloss |
-| `category` | `"greetings"` \| `"alphabet"` \| `"numbers"` \| `"etiquette"` \| `"questions"` | |
-| `status` | `"learned"` \| `"practising"` \| `"new"` | the learner's progress |
-| `videoUrl` | string \| null | signed, short-lived |
-| `meaning` | string \| null | null until verified against the NDFN NSL dictionary |
-| `steps` | string[] | how to form it; empty until verified |
-| `etiquetteTip` | string \| null | about Deaf culture, not sign formation |
+| `slug` | string | `^[a-z0-9_]+$`; the key used in `GET /signs/:slug` and in app routes |
+| `kind` | `"letter"` \| `"word"` | |
+| `category` | `"vowel"` \| `"consonant"` \| `"greeting"` \| `"etiquette"` | |
+| `letterGroup` | `"vowel"` \| `"ka_varga"` \| `"cha_varga"` \| `"tta_varga"` \| `"ta_varga"` \| `"pa_varga"` \| `"ya_va"` \| `"sha_ha"` \| `"conjunct"` \| null | letters only |
+| `glyph` | string \| null | Devanagari character, letters only |
+| `meaningEn` | string | English gloss / romanisation |
+| `meaningNe` | string \| null | |
+| `howTo` | string \| null | how to form it, one step per line; null until verified against the NDFN NSL dictionary |
+| `recognitionMethod` | `"classifier"` \| `"dtw"` \| `"none"` | |
+| `recognitionKey` | string \| null | |
+| `verification` | `"placeholder"` \| `"checked_against_ndfn"` \| `"deaf_reviewed"` | |
+| `attribution` | string \| null | credit to show (NSL23, CC BY 4.0) |
+| `animationUrl`, `posterUrl`, `videoUrl` | string \| null | signed URLs, valid 1 h; never cache them |
+
+The app maps an unknown `kind`/`category` to an error (it can't show the sign) and falls back to `none` /
+`placeholder` / no group for unknown `recognitionMethod` / `verification` / `letterGroup`.
 
 ### Exercise
 
@@ -325,22 +337,23 @@ result: LessonResult|null }] }`. There is one result per event, in the same orde
 
 ## Signs
 
-### `GET /signs` · auth
+### `GET /signs` · public for now
 
-**Query:** `page` (int, default 1), `limit` (int, default 20, max 100), `category` (Sign.category, optional),
-`search` (string, optional; case-insensitive match on `name`).
+**Query:** `kind` (`letter` \| `word`, optional), `category` (optional), `page` (int, default 1), `limit` (int,
+default 50, max 100). There is no `search`: the app searches the list locally.
 
-**Response:** `data` is Sign[] in curated order, with pagination `meta`. The app fetches every page and searches and
-filters locally.
+**Response:** published signs only, letters before words, then the curated order, with pagination `meta`. The app
+fetches every page (`limit=100`), caches the text list (never the URLs) and filters locally. A bad query is a 400.
 
 | Case | Fixture |
 |---|---|
-| page 1 | [`signs/list_page1`](../assets/mock_api/signs/list_page1.json) |
-| page 2 (last) | [`signs/list_page2`](../assets/mock_api/signs/list_page2.json) |
-| `category=greetings` | [`signs/list_category`](../assets/mock_api/signs/list_category.json) |
-| `search=thank` | [`signs/list_search`](../assets/mock_api/signs/list_search.json) |
+| page 1 (letters) | [`signs/list_page1`](../assets/mock_api/signs/list_page1.json) |
+| page 2 (last; words) | [`signs/list_page2`](../assets/mock_api/signs/list_page2.json) |
+| `kind=letter` | [`signs/list_letters`](../assets/mock_api/signs/list_letters.json) |
+| `kind=word` | [`signs/list_words`](../assets/mock_api/signs/list_words.json) |
+| `category=greeting` | [`signs/list_category`](../assets/mock_api/signs/list_category.json) |
 
-### `GET /signs/:id` · auth
+### `GET /signs/:slug` · public for now
 
 | Status | `data` / message | Fixture |
 |---|---|---|
@@ -394,8 +407,10 @@ checks this and that each fixture is a valid envelope.
 - Sessions get fresh tokens (`mock-access-<n>`), valid for 1 h.
 - `GET /lessons/:id` echoes the id.
 - `/complete` and `/progress/sync` remember each `clientEventId` (replay → duplicate).
-- `/signs/:id` serves the full Namaste fixture. Other known ids are built from their list entry, and unknown ids get
-  `get_404`.
+- `/signs/:slug` serves the full Namaste fixture. Other known slugs are built from their list entry, and unknown
+  slugs get `get_404`.
+- `--dart-define=REAL_SIGNS=true` forwards only `/signs*` to the real backend (`API_BASE_URL`, default
+  `http://10.0.2.2:4000/api/v1`); everything else stays mocked. Simulations (offline, 404, 500) still apply.
 - The leaderboard's `endsAt` is set to now + 3 d 14 h.
 - `PUT /me` echoes the changed fields.
 

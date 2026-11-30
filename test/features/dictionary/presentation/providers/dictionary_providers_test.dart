@@ -11,20 +11,19 @@ import 'package:ishara_app/features/dictionary/presentation/providers/dictionary
 import 'package:ishara_app/features/dictionary/presentation/providers/dictionary_providers.dart';
 import 'package:mocktail/mocktail.dart';
 
+import '../../../../helpers/sign_builder.dart';
+
 class _MockSignRepository extends Mock implements SignRepository {}
 
-const _namaste = Sign(
+final _namaste = testSign(
   id: 'id-namaste',
-  name: 'Namaste',
-  category: SignCategory.greetings,
-  status: SignStatus.learned,
+  slug: 'namaste',
+  kind: SignKind.word,
+  category: SignCategory.greeting,
+  meaningEn: 'Namaste',
+  glyph: null,
 );
-const _ka = Sign(
-  id: 'id-ka',
-  name: 'Ka',
-  category: SignCategory.alphabet,
-  status: SignStatus.newSign,
-);
+final _ka = testSign();
 
 void main() {
   late _MockSignRepository repository;
@@ -44,31 +43,37 @@ void main() {
     await pumpEventQueue();
   }
 
-  group('dictionarySigns', () {
+  group('signs', () {
     test('shows the cache, then the fresh list', () async {
       final controller = StreamController<Result<List<Sign>>>();
       addTearDown(controller.close);
       when(() => repository.watchSigns()).thenAnswer((_) => controller.stream);
-      await settle(dictionarySignsProvider);
+      await settle(signsProvider());
 
-      controller.add(const Ok([_namaste]));
+      controller.add(Ok([_namaste]));
       await pumpEventQueue();
-      expect(container.read(dictionarySignsProvider).value, [_namaste]);
+      expect(container.read(signsProvider()).value, [_namaste]);
 
-      controller.add(const Ok([_namaste, _ka]));
+      controller.add(Ok([_namaste, _ka]));
       await pumpEventQueue();
-      expect(container.read(dictionarySignsProvider).value, [_namaste, _ka]);
+      expect(container.read(signsProvider()).value, [_namaste, _ka]);
+    });
+
+    test('a kind is passed to the repository', () async {
+      when(() => repository.watchSigns(kind: SignKind.letter))
+          .thenAnswer((_) => Stream.value(Ok([_ka])));
+      await settle(signsProvider(kind: SignKind.letter));
+
+      expect(container.read(signsProvider(kind: SignKind.letter)).value, [_ka]);
+      verify(() => repository.watchSigns(kind: SignKind.letter)).called(1);
     });
 
     test('a failure becomes an AsyncError carrying the Failure', () async {
       when(() => repository.watchSigns())
           .thenAnswer((_) => Stream.value(const Err(NetworkFailure())));
-      await settle(dictionarySignsProvider);
+      await settle(signsProvider());
 
-      expect(
-        container.read(dictionarySignsProvider).error,
-        isA<NetworkFailure>(),
-      );
+      expect(container.read(signsProvider()).error, isA<NetworkFailure>());
       expect(
         container.read(filteredDictionarySignsProvider).error,
         isA<NetworkFailure>(),
@@ -79,38 +84,36 @@ void main() {
   group('filteredDictionarySigns', () {
     setUp(() {
       when(() => repository.watchSigns())
-          .thenAnswer((_) => Stream.value(const Ok([_namaste, _ka])));
+          .thenAnswer((_) => Stream.value(Ok([_namaste, _ka])));
     });
 
-    List<String> names() => [
+    List<String> titles() => [
       for (final s in container.read(filteredDictionarySignsProvider).value!)
-        s.name,
+        s.title,
     ];
 
     test('searches, filters and sorts locally', () async {
       await settle(filteredDictionarySignsProvider);
-      expect(names(), ['Namaste', 'Ka']);
+      expect(titles(), ['Namaste', 'क  ka']);
 
       container.read(dictionarySortAlphabeticalProvider.notifier).toggle();
-      expect(names(), ['Ka', 'Namaste']);
+      expect(titles(), ['क  ka', 'Namaste']);
 
       container.read(dictionaryQueryProvider.notifier).setQuery(' NAM ');
-      expect(names(), ['Namaste']);
+      expect(titles(), ['Namaste']);
+
+      // The glyph is searchable too.
+      container.read(dictionaryQueryProvider.notifier).setQuery('क');
+      expect(titles(), ['क  ka']);
 
       container.read(dictionaryQueryProvider.notifier).setQuery('');
       container
           .read(dictionaryCategoryProvider.notifier)
-          .select(SignCategory.alphabet);
-      expect(names(), ['Ka']);
+          .select(SignCategory.consonant);
+      expect(titles(), ['क  ka']);
 
-      // Local only: one load, no search requests.
+      // Local only: one load, no further requests.
       verify(() => repository.watchSigns()).called(1);
-      verifyNever(
-        () => repository.searchSigns(
-          query: any(named: 'query'),
-          category: any(named: 'category'),
-        ),
-      );
     });
 
     test('is loading while the list loads', () {
@@ -121,18 +124,18 @@ void main() {
   });
 
   group('signDetail', () {
-    test('maps the sign, then its fresher detail', () async {
-      when(() => repository.watchSign('id-namaste')).thenAnswer(
+    test('maps the cached sign, then its fresher version', () async {
+      when(() => repository.watchSign('namaste')).thenAnswer(
         (_) => Stream.fromIterable([
-          const Ok(_namaste),
-          Ok(_namaste.copyWith(etiquetteTip: 'Tip')),
+          Ok(_namaste),
+          Ok(_namaste.copyWith(videoUrl: 'https://cdn.test/n.mp4?token=x')),
         ]),
       );
-      await settle(signDetailProvider('id-namaste'));
+      await settle(signDetailProvider('namaste'));
 
-      final detail = container.read(signDetailProvider('id-namaste')).value!;
-      expect(detail.sign.name, 'Namaste');
-      expect(detail.etiquetteTip, 'Tip');
+      final sign = container.read(signDetailProvider('namaste')).value!;
+      expect(sign.slug, 'namaste');
+      expect(sign.videoUrl, 'https://cdn.test/n.mp4?token=x');
     });
 
     test('NotFoundFailure is data null ("Sign not found")', () async {
