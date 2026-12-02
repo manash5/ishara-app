@@ -92,7 +92,7 @@ void main() {
           scale: 0.25,
           noise: 0.004,
         );
-        final p = classifier.classify(normalizer.normalize(frame.landmarks));
+        final p = classifier.classify(normalizer.normalizeFrame(frame)!);
         expect(p.label, letter);
         expect(p.confidence, greaterThan(0.7));
       }
@@ -107,7 +107,12 @@ void main() {
         for (final l in frame.landmarks) Landmark(1 - l.x, l.y, l.z),
       ];
       final p = classifier.classify(
-        normalizer.normalize(left, leftHanded: true),
+        normalizer.normalize(
+          left,
+          imageWidth: frame.imageWidth,
+          imageHeight: frame.imageHeight,
+          leftHanded: true,
+        )!,
       );
       expect(p.label, 'म');
     });

@@ -1,0 +1,129 @@
+{
+ "model": "fingerspell_v1",
+ "model_version": 1,
+ "created": "2026-12-02",
+ "file": "fingerspell_v1.tflite",
+ "bytes": 81060,
+ "weights": "float32",
+ "normaliser_spec": 1,
+ "normaliser": "21 MediaPipe image landmarks + frame width/height: X=x*w, Y=y*h, Z=z*w; minus wrist (0); divide by the 2-D wrist->middle MCP (9) distance (< 1e-6 -> skip frame); mirror x for a left-handed user; flatten x0,y0,z0..x20,y20,z20. Parity fixture: test/fixtures/landmark_parity.json",
+ "input": {
+  "name": "landmarks",
+  "shape": [
+   1,
+   63
+  ],
+  "dtype": "float32"
+ },
+ "output": {
+  "shape": [
+   1,
+   50
+  ],
+  "dtype": "float32",
+  "activation": "softmax"
+ },
+ "landmarker": {
+  "file": "hand_landmarker.task",
+  "bytes": 7819105,
+  "sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+  "precision": "float16"
+ },
+ "threshold": 0.85,
+ "threshold_rule": "lowest t with wrong-letter accepts < 5% on validation, smoothed over 8 frames",
+ "smoothing_window": 8,
+ "classes": [
+  "a",
+  "aa",
+  "i",
+  "ii",
+  "u",
+  "uu",
+  "ri",
+  "e",
+  "ai",
+  "o",
+  "au",
+  "am",
+  "ah",
+  "ka",
+  "kha",
+  "ga",
+  "gha",
+  "nga",
+  "cha",
+  "chha",
+  "ja",
+  "jha",
+  "nya",
+  "tta",
+  "ttha",
+  "dda",
+  "ddha",
+  "nna",
+  "ta",
+  "tha",
+  "da",
+  "dha",
+  "na",
+  "pa",
+  "pha",
+  "ba",
+  "bha",
+  "ma",
+  "ya",
+  "ra",
+  "la",
+  "va",
+  "sha",
+  "ssa",
+  "sa",
+  "ha",
+  "ksha",
+  "tra",
+  "gya",
+  "_other"
+ ],
+ "signers": {
+  "train": [
+   "S1",
+   "S2",
+   "S7",
+   "S8",
+   "S10",
+   "S12"
+  ],
+  "validation_folds": [
+   [
+    "S2",
+    "S12"
+   ],
+   [
+    "S1",
+    "S7"
+   ],
+   [
+    "S8",
+    "S10"
+   ]
+  ],
+  "test": [
+   "S3",
+   "S11"
+  ]
+ },
+ "metrics_test": {
+  "clip_accuracy": 0.7411764705882353,
+  "frame_accuracy": 0.843520782396088,
+  "macro_f1": 0.7740663062095847,
+  "consonant_clip_accuracy": 0.7638888888888888,
+  "vowel_clip_accuracy": 0.6153846153846154,
+  "h1_target": 0.85,
+  "h1_met": false
+ },
+ "training": {
+  "framework": "tensorflow 2.21.0",
+  "seed": 42,
+  "dataset_sha256": "c41f143377239c49575cf1da29337230c37d74f6af88922619811e842101aa91"
+ }
+}

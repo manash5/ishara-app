@@ -39,7 +39,7 @@ void main() {
     List<Float64List>? play(SignSequenceRecorder r, List<HandFrame?> frames) {
       for (final f in frames) {
         final done = r.add(
-          f == null ? null : normalizer.normalize(f.landmarks),
+          f == null ? null : normalizer.normalizeFrame(f),
           f?.timestamp ?? Duration.zero,
         );
         if (done != null) return done;

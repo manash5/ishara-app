@@ -14,7 +14,7 @@ void main() {
   const thresholds = RecognitionFixtures.thresholds;
 
   List<Float64List> features(List<HandFrame> frames) => [
-    for (final f in frames) normalizer.normalize(f.landmarks),
+    for (final f in frames) normalizer.normalizeFrame(f)!,
   ];
 
   List<Float64List> sign(

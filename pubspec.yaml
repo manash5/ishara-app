@@ -133,6 +133,8 @@ flutter:
     - assets/offline_media/uu/
     # Greeting reference templates for DTW (synthetic until ishara-systems/ml).
     - assets/ml/templates/greetings/
+    # Fingerspelling classifier (ishara-systems ml export): fingerspell_v1.tflite, labels.json, metadata.json.
+    - assets/models/fingerspell/
 
   # Bundled fonts (no runtime fetching). Plus Jakarta Sans for all UI text;
   # Anek Devanagari (variable) for Nepali glyphs only.

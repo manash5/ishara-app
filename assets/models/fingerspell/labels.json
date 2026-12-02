@@ -1,0 +1,252 @@
+[
+ {
+  "index": 0,
+  "key": "a",
+  "glyph": "अ"
+ },
+ {
+  "index": 1,
+  "key": "aa",
+  "glyph": "आ"
+ },
+ {
+  "index": 2,
+  "key": "i",
+  "glyph": "इ"
+ },
+ {
+  "index": 3,
+  "key": "ii",
+  "glyph": "ई"
+ },
+ {
+  "index": 4,
+  "key": "u",
+  "glyph": "उ"
+ },
+ {
+  "index": 5,
+  "key": "uu",
+  "glyph": "ऊ"
+ },
+ {
+  "index": 6,
+  "key": "ri",
+  "glyph": "ऋ"
+ },
+ {
+  "index": 7,
+  "key": "e",
+  "glyph": "ए"
+ },
+ {
+  "index": 8,
+  "key": "ai",
+  "glyph": "ऐ"
+ },
+ {
+  "index": 9,
+  "key": "o",
+  "glyph": "ओ"
+ },
+ {
+  "index": 10,
+  "key": "au",
+  "glyph": "औ"
+ },
+ {
+  "index": 11,
+  "key": "am",
+  "glyph": "अं"
+ },
+ {
+  "index": 12,
+  "key": "ah",
+  "glyph": "अः"
+ },
+ {
+  "index": 13,
+  "key": "ka",
+  "glyph": "क"
+ },
+ {
+  "index": 14,
+  "key": "kha",
+  "glyph": "ख"
+ },
+ {
+  "index": 15,
+  "key": "ga",
+  "glyph": "ग"
+ },
+ {
+  "index": 16,
+  "key": "gha",
+  "glyph": "घ"
+ },
+ {
+  "index": 17,
+  "key": "nga",
+  "glyph": "ङ"
+ },
+ {
+  "index": 18,
+  "key": "cha",
+  "glyph": "च"
+ },
+ {
+  "index": 19,
+  "key": "chha",
+  "glyph": "छ"
+ },
+ {
+  "index": 20,
+  "key": "ja",
+  "glyph": "ज"
+ },
+ {
+  "index": 21,
+  "key": "jha",
+  "glyph": "झ"
+ },
+ {
+  "index": 22,
+  "key": "nya",
+  "glyph": "ञ"
+ },
+ {
+  "index": 23,
+  "key": "tta",
+  "glyph": "ट"
+ },
+ {
+  "index": 24,
+  "key": "ttha",
+  "glyph": "ठ"
+ },
+ {
+  "index": 25,
+  "key": "dda",
+  "glyph": "ड"
+ },
+ {
+  "index": 26,
+  "key": "ddha",
+  "glyph": "ढ"
+ },
+ {
+  "index": 27,
+  "key": "nna",
+  "glyph": "ण"
+ },
+ {
+  "index": 28,
+  "key": "ta",
+  "glyph": "त"
+ },
+ {
+  "index": 29,
+  "key": "tha",
+  "glyph": "थ"
+ },
+ {
+  "index": 30,
+  "key": "da",
+  "glyph": "द"
+ },
+ {
+  "index": 31,
+  "key": "dha",
+  "glyph": "ध"
+ },
+ {
+  "index": 32,
+  "key": "na",
+  "glyph": "न"
+ },
+ {
+  "index": 33,
+  "key": "pa",
+  "glyph": "प"
+ },
+ {
+  "index": 34,
+  "key": "pha",
+  "glyph": "फ"
+ },
+ {
+  "index": 35,
+  "key": "ba",
+  "glyph": "ब"
+ },
+ {
+  "index": 36,
+  "key": "bha",
+  "glyph": "भ"
+ },
+ {
+  "index": 37,
+  "key": "ma",
+  "glyph": "म"
+ },
+ {
+  "index": 38,
+  "key": "ya",
+  "glyph": "य"
+ },
+ {
+  "index": 39,
+  "key": "ra",
+  "glyph": "र"
+ },
+ {
+  "index": 40,
+  "key": "la",
+  "glyph": "ल"
+ },
+ {
+  "index": 41,
+  "key": "va",
+  "glyph": "व"
+ },
+ {
+  "index": 42,
+  "key": "sha",
+  "glyph": "श"
+ },
+ {
+  "index": 43,
+  "key": "ssa",
+  "glyph": "ष"
+ },
+ {
+  "index": 44,
+  "key": "sa",
+  "glyph": "स"
+ },
+ {
+  "index": 45,
+  "key": "ha",
+  "glyph": "ह"
+ },
+ {
+  "index": 46,
+  "key": "ksha",
+  "glyph": "क्ष"
+ },
+ {
+  "index": 47,
+  "key": "tra",
+  "glyph": "त्र"
+ },
+ {
+  "index": 48,
+  "key": "gya",
+  "glyph": "ज्ञ"
+ },
+ {
+  "index": 49,
+  "key": "_other",
+  "glyph": null
+ }
+]

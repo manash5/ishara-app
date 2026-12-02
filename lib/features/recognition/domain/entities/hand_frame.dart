@@ -23,9 +23,19 @@ class Landmark {
 
 /// The 21 landmarks of one detected hand in one camera frame.
 class HandFrame {
-  const HandFrame({required this.landmarks, required this.timestamp});
+  const HandFrame({
+    required this.landmarks,
+    required this.timestamp,
+    required this.imageWidth,
+    required this.imageHeight,
+  });
 
   final List<Landmark> landmarks;
+
+  /// Size in pixels of the camera frame the landmarks are relative to; the
+  /// normaliser needs it to undo MediaPipe's per-axis 0–1 scaling.
+  final double imageWidth;
+  final double imageHeight;
 
   /// Time since the camera stream started.
   final Duration timestamp;

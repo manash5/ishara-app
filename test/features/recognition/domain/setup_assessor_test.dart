@@ -22,7 +22,12 @@ void main() {
 
   test('a malformed detection counts as no hand', () {
     final a = assessor.assess(
-      const HandFrame(landmarks: [], timestamp: Duration.zero),
+      const HandFrame(
+        landmarks: [],
+        timestamp: Duration.zero,
+        imageWidth: 640,
+        imageHeight: 480,
+      ),
     );
     expect(a.handVisible, isFalse);
   });

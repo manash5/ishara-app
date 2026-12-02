@@ -10,9 +10,9 @@ import 'synthetic_hands.dart';
 /// `tool/generate_recognition_fixtures.dart` writes them and a test checks
 /// the checked-in copies haven't drifted.
 ///
-/// All of it is synthetic geometry — not NSL. The real parity fixture comes
-/// from `ishara-systems/shared/fixtures/` and the real templates from
-/// `ishara-systems/ml`.
+/// All of it is synthetic geometry — not NSL. The parity fixture
+/// (`test/fixtures/landmark_parity.json`) is the real one, copied from
+/// `ishara-systems/ml/fixtures/normaliser_v1.json`, and is not generated here.
 abstract final class RecognitionFixtures {
   /// Greetings with a Sign it exercise in the lesson fixtures (Namaste) and
   /// one more, so the template loader is exercised for several signs.
@@ -28,11 +28,8 @@ abstract final class RecognitionFixtures {
   /// almost ≈ 0.35, a different sign ≈ 1.7).
   static const thresholds = DtwThresholds(correct: 0.15, almost: 0.8);
 
-  static const _encoder = JsonEncoder.withIndent(' ');
-
   /// Relative path → file content.
   static Map<String, String> all() => {
-    'test/fixtures/landmark_parity.json': _encoder.convert(parity()),
     for (final s in FakeCameraScenario.values) ...{
       'test/fixtures/landmark_sequences/greeting_${s.name}.json': jsonEncode(
         _sequence(SyntheticHands().greetingScenario(greetingSignIds.first, s)),
@@ -44,46 +41,6 @@ abstract final class RecognitionFixtures {
     for (final id in greetingSignIds)
       'assets/ml/templates/greetings/$id.json': jsonEncode(template(id)),
   };
-
-  /// A synthetic stand-in for `ishara-systems`' parity fixture, in the same
-  /// shape: raw landmarks and the spec v1 features they must normalise to.
-  static Map<String, Object> parity() {
-    const normalizer = LandmarkNormalizer();
-    final hands = SyntheticHands(seed: 3);
-    final cases = <Map<String, Object>>[];
-    for (final (i, letter) in SyntheticHands.letterPoses.keys.indexed) {
-      final frame = hands.frame(
-        SyntheticHands.letterPoses[letter]!,
-        time: Duration.zero,
-        centerX: 0.3 + i * 0.08,
-        scale: 0.12 + i * 0.02,
-        noise: 0.01,
-      );
-      for (final left in const [false, true]) {
-        cases.add({
-          'leftHanded': left,
-          'landmarks': [
-            for (final l in frame.landmarks) [_r(l.x), _r(l.y), _r(l.z)],
-          ],
-          'expected': [
-            for (final v in normalizer.normalize([
-              for (final l in frame.landmarks)
-                Landmark(_r(l.x), _r(l.y), _r(l.z)),
-            ], leftHanded: left))
-              _r(v),
-          ],
-        });
-      }
-    }
-    return {
-      'specVersion': kLandmarkSpecVersion,
-      'synthetic': true,
-      'note':
-          'Synthetic placeholder. Replace with ishara-systems/shared/fixtures/'
-          'landmark_parity.json.',
-      'cases': cases,
-    };
-  }
 
   /// A greeting's reference recordings as normalised spec v1 frames.
   static Map<String, Object> template(String signId) {
@@ -100,7 +57,7 @@ abstract final class RecognitionFixtures {
         for (final recording in SyntheticHands().greetingRecordings(signId))
           [
             for (final f in recording)
-              [for (final v in normalizer.normalize(f.landmarks)) _r(v)],
+              [for (final v in normalizer.normalizeFrame(f)!) _r(v)],
           ],
       ],
     };
@@ -146,6 +103,8 @@ abstract final class RecognitionFixtures {
       f == null
           ? null
           : HandFrame(
+              imageWidth: SyntheticHands.imageWidth,
+              imageHeight: SyntheticHands.imageHeight,
               timestamp: Duration(
                 milliseconds: ((f as Map<String, dynamic>)['t'] as num).toInt(),
               ),

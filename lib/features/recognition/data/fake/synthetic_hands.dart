@@ -35,12 +35,18 @@ enum FakeCameraScenario {
 
 /// Deterministic **synthetic** hands for the fakes and the tests: plausible
 /// 21-landmark geometry, not real NSL. Real reference templates and the
-/// parity fixture come from `ishara-systems` later.
+/// parity fixture (`test/fixtures/landmark_parity.json`) come from
+/// `ishara-systems`.
 class SyntheticHands {
   SyntheticHands({this.fps = 30, int seed = 7}) : _random = math.Random(seed);
 
   final int fps;
   final math.Random _random;
+
+  /// Synthetic frames live in a unit-square image (the geometry is drawn in
+  /// 0–1 on both axes), so the normaliser's aspect correction is neutral.
+  static const double imageWidth = 1;
+  static const double imageHeight = 1;
 
   Duration get frameTime => Duration(microseconds: 1000000 ~/ fps);
 
@@ -84,6 +90,8 @@ class SyntheticHands {
     double jitter() => noise == 0 ? 0 : (_random.nextDouble() - 0.5) * noise;
     return HandFrame(
       timestamp: time,
+      imageWidth: imageWidth,
+      imageHeight: imageHeight,
       landmarks: [
         for (final (x, y, z) in points)
           Landmark(
@@ -284,9 +292,7 @@ class SyntheticHands {
 
   /// Normalised features of a letter's pose (fake classifier prototypes).
   static Float64List letterFeatures(String letter) =>
-      const LandmarkNormalizer().normalize(
-        SyntheticHands()
-            .frame(letterPoses[letter]!, time: Duration.zero)
-            .landmarks,
-      );
+      const LandmarkNormalizer().normalizeFrame(
+        SyntheticHands().frame(letterPoses[letter]!, time: Duration.zero),
+      )!;
 }

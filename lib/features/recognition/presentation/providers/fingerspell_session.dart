@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -99,14 +100,14 @@ class FingerspellSession extends _$FingerspellSession {
       );
       return;
     }
-    final LetterPrediction prediction;
+    final Float64List? features;
     try {
-      prediction = _classifier.classify(
-        _normalizer.normalize(frame.landmarks, leftHanded: _leftHanded),
-      );
+      features = _normalizer.normalizeFrame(frame, leftHanded: _leftHanded);
     } on ArgumentError {
-      return;
+      return; // A malformed detection: skip the frame.
     }
+    if (features == null) return; // No usable hand scale: skip the frame.
+    final prediction = _classifier.classify(features);
     final accepted = _smoother.add(prediction, frame.timestamp);
 
     var index = state.letterIndex;

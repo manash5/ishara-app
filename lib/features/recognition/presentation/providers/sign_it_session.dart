@@ -89,15 +89,13 @@ class SignItSession extends _$SignItSession {
       state = SignItState(unavailable: state.unavailable, stats: state.stats);
       return;
     }
-    final Float64List features;
+    final Float64List? features;
     try {
-      features = _normalizer.normalize(
-        frame.landmarks,
-        leftHanded: _leftHanded,
-      );
+      features = _normalizer.normalizeFrame(frame, leftHanded: _leftHanded);
     } on ArgumentError {
       return; // A malformed detection: skip the frame.
     }
+    if (features == null) return; // No usable hand scale: skip the frame.
     final recording = _recorder.add(features, frame.timestamp);
     RecognitionOutcome? outcome;
     Finger? weakest;

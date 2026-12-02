@@ -23,6 +23,8 @@ class ScriptedHandLandmarkDetector implements HandLandmarkDetector {
           : HandFrame(
               landmarks: frame.landmarks,
               timestamp: lap * (i ~/ script.length) + frame.timestamp,
+              imageWidth: frame.imageWidth,
+              imageHeight: frame.imageHeight,
             );
     });
     return loop ? ticks : ticks.take(script.length);
