@@ -8,27 +8,33 @@ part of 'fingerspell_session.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Runs the fingerspelling pipeline (recognition.md): detector → normaliser
-/// (dominant hand from the profile) → classifier → temporal smoother.
+/// Runs fingerspelling for a lesson word (recognition.md): camera →
+/// normaliser (dominant hand from the profile) → classifier → [LetterMatcher]
+/// for the current letter. The word's letters are glyphs; the model's labels
+/// map them to its keys.
 ///
-/// [lettersKey] is the word's letters joined with `|` (a stable family key);
-/// empty = free practice, where every accepted letter is just shown.
+/// [lettersKey] is the word's letters joined with `|`; empty = free spelling,
+/// where every letter held above the threshold is just shown as accepted.
 
 @ProviderFor(FingerspellSession)
 final fingerspellSessionProvider = FingerspellSessionFamily._();
 
-/// Runs the fingerspelling pipeline (recognition.md): detector → normaliser
-/// (dominant hand from the profile) → classifier → temporal smoother.
+/// Runs fingerspelling for a lesson word (recognition.md): camera →
+/// normaliser (dominant hand from the profile) → classifier → [LetterMatcher]
+/// for the current letter. The word's letters are glyphs; the model's labels
+/// map them to its keys.
 ///
-/// [lettersKey] is the word's letters joined with `|` (a stable family key);
-/// empty = free practice, where every accepted letter is just shown.
+/// [lettersKey] is the word's letters joined with `|`; empty = free spelling,
+/// where every letter held above the threshold is just shown as accepted.
 final class FingerspellSessionProvider
     extends $NotifierProvider<FingerspellSession, FingerspellState> {
-  /// Runs the fingerspelling pipeline (recognition.md): detector → normaliser
-  /// (dominant hand from the profile) → classifier → temporal smoother.
+  /// Runs fingerspelling for a lesson word (recognition.md): camera →
+  /// normaliser (dominant hand from the profile) → classifier → [LetterMatcher]
+  /// for the current letter. The word's letters are glyphs; the model's labels
+  /// map them to its keys.
   ///
-  /// [lettersKey] is the word's letters joined with `|` (a stable family key);
-  /// empty = free practice, where every accepted letter is just shown.
+  /// [lettersKey] is the word's letters joined with `|`; empty = free spelling,
+  /// where every letter held above the threshold is just shown as accepted.
   FingerspellSessionProvider._({
     required FingerspellSessionFamily super.from,
     required String super.argument,
@@ -74,13 +80,15 @@ final class FingerspellSessionProvider
 }
 
 String _$fingerspellSessionHash() =>
-    r'77420469f8bd8be4e939a88d2cdaa89b7f4e329c';
+    r'3b527f4bd77fe8b8c313809f9c990480910eb78f';
 
-/// Runs the fingerspelling pipeline (recognition.md): detector → normaliser
-/// (dominant hand from the profile) → classifier → temporal smoother.
+/// Runs fingerspelling for a lesson word (recognition.md): camera →
+/// normaliser (dominant hand from the profile) → classifier → [LetterMatcher]
+/// for the current letter. The word's letters are glyphs; the model's labels
+/// map them to its keys.
 ///
-/// [lettersKey] is the word's letters joined with `|` (a stable family key);
-/// empty = free practice, where every accepted letter is just shown.
+/// [lettersKey] is the word's letters joined with `|`; empty = free spelling,
+/// where every letter held above the threshold is just shown as accepted.
 
 final class FingerspellSessionFamily extends $Family
     with
@@ -100,11 +108,13 @@ final class FingerspellSessionFamily extends $Family
         isAutoDispose: true,
       );
 
-  /// Runs the fingerspelling pipeline (recognition.md): detector → normaliser
-  /// (dominant hand from the profile) → classifier → temporal smoother.
+  /// Runs fingerspelling for a lesson word (recognition.md): camera →
+  /// normaliser (dominant hand from the profile) → classifier → [LetterMatcher]
+  /// for the current letter. The word's letters are glyphs; the model's labels
+  /// map them to its keys.
   ///
-  /// [lettersKey] is the word's letters joined with `|` (a stable family key);
-  /// empty = free practice, where every accepted letter is just shown.
+  /// [lettersKey] is the word's letters joined with `|`; empty = free spelling,
+  /// where every letter held above the threshold is just shown as accepted.
 
   FingerspellSessionProvider call(String lettersKey) =>
       FingerspellSessionProvider._(argument: lettersKey, from: this);
@@ -113,11 +123,13 @@ final class FingerspellSessionFamily extends $Family
   String toString() => r'fingerspellSessionProvider';
 }
 
-/// Runs the fingerspelling pipeline (recognition.md): detector → normaliser
-/// (dominant hand from the profile) → classifier → temporal smoother.
+/// Runs fingerspelling for a lesson word (recognition.md): camera →
+/// normaliser (dominant hand from the profile) → classifier → [LetterMatcher]
+/// for the current letter. The word's letters are glyphs; the model's labels
+/// map them to its keys.
 ///
-/// [lettersKey] is the word's letters joined with `|` (a stable family key);
-/// empty = free practice, where every accepted letter is just shown.
+/// [lettersKey] is the word's letters joined with `|`; empty = free spelling,
+/// where every letter held above the threshold is just shown as accepted.
 
 abstract class _$FingerspellSession extends $Notifier<FingerspellState> {
   late final _$args = ref.$arg as String;

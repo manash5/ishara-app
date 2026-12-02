@@ -47,7 +47,7 @@ final class CameraSetupChecksProvider
   }
 }
 
-String _$cameraSetupChecksHash() => r'd58b17dbe3ef31a563450b2024231a721b7e1c78';
+String _$cameraSetupChecksHash() => r'9dce015e8a8ea8b01f2e31536b680df64504a693';
 
 /// The setup checklist, updated from the hand landmark detector on every
 /// frame (recognition.md). Frames and landmarks stay in memory only.

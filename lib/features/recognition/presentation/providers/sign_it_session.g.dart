@@ -67,7 +67,7 @@ final class SignItSessionProvider
   }
 }
 
-String _$signItSessionHash() => r'caa7ec37e94c6d32ca7fface8d6f5a434fac0ec6';
+String _$signItSessionHash() => r'd2d7ffa68c0e73027b77dcd7d27852ee76fae9a5';
 
 /// Runs the greeting pipeline for one sign (recognition.md): detector →
 /// normaliser (dominant hand from the profile) → recorder → DTW against the

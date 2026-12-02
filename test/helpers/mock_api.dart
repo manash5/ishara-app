@@ -78,6 +78,8 @@ List<Override> mockApiOverrides({
     // Camera exercises are off in the app until detection ships; the existing
     // tests cover the camera flow, so they run with it on.
     cameraExercisesEnabledProvider.overrideWithValue(true),
+    // Never the real camera, MediaPipe or TFLite in tests: scripted fakes.
+    useRealRecognitionProvider.overrideWithValue(false),
     // Greeting templates read from disk (instant under fake time).
     signTemplateSourceProvider.overrideWithValue(
       SignTemplateSource(FixtureBundle()),

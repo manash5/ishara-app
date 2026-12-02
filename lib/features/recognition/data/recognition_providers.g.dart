@@ -8,18 +8,18 @@ part of 'recognition_providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// What the fake camera plays (debug `/gallery` → Fake camera). Ignored once
-/// the real camera lands.
+/// What the fake camera plays (debug `/gallery` → Fake camera, and
+/// `USE_FAKE_CAMERA` runs).
 
 @ProviderFor(FakeCameraSettings)
 final fakeCameraSettingsProvider = FakeCameraSettingsProvider._();
 
-/// What the fake camera plays (debug `/gallery` → Fake camera). Ignored once
-/// the real camera lands.
+/// What the fake camera plays (debug `/gallery` → Fake camera, and
+/// `USE_FAKE_CAMERA` runs).
 final class FakeCameraSettingsProvider
     extends $NotifierProvider<FakeCameraSettings, FakeCameraScenario> {
-  /// What the fake camera plays (debug `/gallery` → Fake camera). Ignored once
-  /// the real camera lands.
+  /// What the fake camera plays (debug `/gallery` → Fake camera, and
+  /// `USE_FAKE_CAMERA` runs).
   FakeCameraSettingsProvider._()
     : super(
         from: null,
@@ -50,8 +50,8 @@ final class FakeCameraSettingsProvider
 String _$fakeCameraSettingsHash() =>
     r'5c01609b8058350ae2dcafe5226b12b02fb4ec2a';
 
-/// What the fake camera plays (debug `/gallery` → Fake camera). Ignored once
-/// the real camera lands.
+/// What the fake camera plays (debug `/gallery` → Fake camera, and
+/// `USE_FAKE_CAMERA` runs).
 
 abstract class _$FakeCameraSettings extends $Notifier<FakeCameraScenario> {
   FakeCameraScenario build();
@@ -71,72 +71,189 @@ abstract class _$FakeCameraSettings extends $Notifier<FakeCameraScenario> {
   }
 }
 
-/// The hand landmark detector for a camera exercise. For now a scripted fake
-/// replaying the synthetic scenario chosen in `/gallery`; the MediaPipe
-/// wrapper over `CameraFrameSource` replaces it here.
+/// Real camera + MediaPipe + TFLite on an Android device, unless
+/// `--dart-define=USE_FAKE_CAMERA=true`. Elsewhere (tests, desktop) the
+/// scripted fakes run. Tests override this.
 
-@ProviderFor(handLandmarkDetector)
-final handLandmarkDetectorProvider = HandLandmarkDetectorFamily._();
+@ProviderFor(useRealRecognition)
+final useRealRecognitionProvider = UseRealRecognitionProvider._();
 
-/// The hand landmark detector for a camera exercise. For now a scripted fake
-/// replaying the synthetic scenario chosen in `/gallery`; the MediaPipe
-/// wrapper over `CameraFrameSource` replaces it here.
+/// Real camera + MediaPipe + TFLite on an Android device, unless
+/// `--dart-define=USE_FAKE_CAMERA=true`. Elsewhere (tests, desktop) the
+/// scripted fakes run. Tests override this.
 
-final class HandLandmarkDetectorProvider
+final class UseRealRecognitionProvider
+    extends $FunctionalProvider<bool, bool, bool>
+    with $Provider<bool> {
+  /// Real camera + MediaPipe + TFLite on an Android device, unless
+  /// `--dart-define=USE_FAKE_CAMERA=true`. Elsewhere (tests, desktop) the
+  /// scripted fakes run. Tests override this.
+  UseRealRecognitionProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'useRealRecognitionProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$useRealRecognitionHash();
+
+  @$internal
+  @override
+  $ProviderElement<bool> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  bool create(Ref ref) {
+    return useRealRecognition(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(bool value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<bool>(value),
+    );
+  }
+}
+
+String _$useRealRecognitionHash() =>
+    r'24c6b8ce8864beb37caa833b9dc7ea7b7004c87b';
+
+/// The MediaPipe landmarker, created once: the plugin's `dispose` never frees
+/// the native landmarker, so it is reused across camera screens.
+///
+/// GPU first (faster); phones without OpenGL ES 3.1 make MediaPipe's GPU
+/// delegate fail at start-up, so it falls back to the CPU delegate.
+
+@ProviderFor(handLandmarker)
+final handLandmarkerProvider = HandLandmarkerProvider._();
+
+/// The MediaPipe landmarker, created once: the plugin's `dispose` never frees
+/// the native landmarker, so it is reused across camera screens.
+///
+/// GPU first (faster); phones without OpenGL ES 3.1 make MediaPipe's GPU
+/// delegate fail at start-up, so it falls back to the CPU delegate.
+
+final class HandLandmarkerProvider
     extends
         $FunctionalProvider<
-          HandLandmarkDetector,
-          HandLandmarkDetector,
-          HandLandmarkDetector
+          mp.HandLandmarkerPlugin,
+          mp.HandLandmarkerPlugin,
+          mp.HandLandmarkerPlugin
         >
-    with $Provider<HandLandmarkDetector> {
-  /// The hand landmark detector for a camera exercise. For now a scripted fake
-  /// replaying the synthetic scenario chosen in `/gallery`; the MediaPipe
-  /// wrapper over `CameraFrameSource` replaces it here.
-  HandLandmarkDetectorProvider._({
-    required HandLandmarkDetectorFamily super.from,
+    with $Provider<mp.HandLandmarkerPlugin> {
+  /// The MediaPipe landmarker, created once: the plugin's `dispose` never frees
+  /// the native landmarker, so it is reused across camera screens.
+  ///
+  /// GPU first (faster); phones without OpenGL ES 3.1 make MediaPipe's GPU
+  /// delegate fail at start-up, so it falls back to the CPU delegate.
+  HandLandmarkerProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'handLandmarkerProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$handLandmarkerHash();
+
+  @$internal
+  @override
+  $ProviderElement<mp.HandLandmarkerPlugin> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  mp.HandLandmarkerPlugin create(Ref ref) {
+    return handLandmarker(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(mp.HandLandmarkerPlugin value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<mp.HandLandmarkerPlugin>(value),
+    );
+  }
+}
+
+String _$handLandmarkerHash() => r'adff2bb132f2ba7706934455481c8e8419269e2b';
+
+/// The hand landmark source for a camera screen: the front camera through
+/// MediaPipe, or a scripted fake replaying the synthetic scenario chosen in
+/// `/gallery`. The camera is released when the screen goes away.
+
+@ProviderFor(handLandmarkSource)
+final handLandmarkSourceProvider = HandLandmarkSourceFamily._();
+
+/// The hand landmark source for a camera screen: the front camera through
+/// MediaPipe, or a scripted fake replaying the synthetic scenario chosen in
+/// `/gallery`. The camera is released when the screen goes away.
+
+final class HandLandmarkSourceProvider
+    extends
+        $FunctionalProvider<
+          HandLandmarkSource,
+          HandLandmarkSource,
+          HandLandmarkSource
+        >
+    with $Provider<HandLandmarkSource> {
+  /// The hand landmark source for a camera screen: the front camera through
+  /// MediaPipe, or a scripted fake replaying the synthetic scenario chosen in
+  /// `/gallery`. The camera is released when the screen goes away.
+  HandLandmarkSourceProvider._({
+    required HandLandmarkSourceFamily super.from,
     required CameraTarget super.argument,
   }) : super(
          retry: null,
-         name: r'handLandmarkDetectorProvider',
+         name: r'handLandmarkSourceProvider',
          isAutoDispose: true,
          dependencies: null,
          $allTransitiveDependencies: null,
        );
 
   @override
-  String debugGetCreateSourceHash() => _$handLandmarkDetectorHash();
+  String debugGetCreateSourceHash() => _$handLandmarkSourceHash();
 
   @override
   String toString() {
-    return r'handLandmarkDetectorProvider'
+    return r'handLandmarkSourceProvider'
         ''
         '($argument)';
   }
 
   @$internal
   @override
-  $ProviderElement<HandLandmarkDetector> $createElement(
+  $ProviderElement<HandLandmarkSource> $createElement(
     $ProviderPointer pointer,
   ) => $ProviderElement(pointer);
 
   @override
-  HandLandmarkDetector create(Ref ref) {
+  HandLandmarkSource create(Ref ref) {
     final argument = this.argument as CameraTarget;
-    return handLandmarkDetector(ref, argument);
+    return handLandmarkSource(ref, argument);
   }
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(HandLandmarkDetector value) {
+  Override overrideWithValue(HandLandmarkSource value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<HandLandmarkDetector>(value),
+      providerOverride: $SyncValueProvider<HandLandmarkSource>(value),
     );
   }
 
   @override
   bool operator ==(Object other) {
-    return other is HandLandmarkDetectorProvider && other.argument == argument;
+    return other is HandLandmarkSourceProvider && other.argument == argument;
   }
 
   @override
@@ -145,90 +262,81 @@ final class HandLandmarkDetectorProvider
   }
 }
 
-String _$handLandmarkDetectorHash() =>
-    r'940eb665c8a897c8d49e3ee48f8dba98d45251ee';
+String _$handLandmarkSourceHash() =>
+    r'e1145f247b402095c9df53e9eb4b1887c9d6efad';
 
-/// The hand landmark detector for a camera exercise. For now a scripted fake
-/// replaying the synthetic scenario chosen in `/gallery`; the MediaPipe
-/// wrapper over `CameraFrameSource` replaces it here.
+/// The hand landmark source for a camera screen: the front camera through
+/// MediaPipe, or a scripted fake replaying the synthetic scenario chosen in
+/// `/gallery`. The camera is released when the screen goes away.
 
-final class HandLandmarkDetectorFamily extends $Family
-    with $FunctionalFamilyOverride<HandLandmarkDetector, CameraTarget> {
-  HandLandmarkDetectorFamily._()
+final class HandLandmarkSourceFamily extends $Family
+    with $FunctionalFamilyOverride<HandLandmarkSource, CameraTarget> {
+  HandLandmarkSourceFamily._()
     : super(
         retry: null,
-        name: r'handLandmarkDetectorProvider',
+        name: r'handLandmarkSourceProvider',
         dependencies: null,
         $allTransitiveDependencies: null,
         isAutoDispose: true,
       );
 
-  /// The hand landmark detector for a camera exercise. For now a scripted fake
-  /// replaying the synthetic scenario chosen in `/gallery`; the MediaPipe
-  /// wrapper over `CameraFrameSource` replaces it here.
+  /// The hand landmark source for a camera screen: the front camera through
+  /// MediaPipe, or a scripted fake replaying the synthetic scenario chosen in
+  /// `/gallery`. The camera is released when the screen goes away.
 
-  HandLandmarkDetectorProvider call(CameraTarget target) =>
-      HandLandmarkDetectorProvider._(argument: target, from: this);
+  HandLandmarkSourceProvider call(CameraTarget target) =>
+      HandLandmarkSourceProvider._(argument: target, from: this);
 
   @override
-  String toString() => r'handLandmarkDetectorProvider';
+  String toString() => r'handLandmarkSourceProvider';
 }
 
-/// The fingerspelling classifier, loaded once (recognition.md). A fake
-/// nearest-prototype classifier until the TFLite model lands.
+/// The fingerspelling classifier, loaded once and kept (recognition.md):
+/// the bundled TFLite model on device, the synthetic fake elsewhere.
 
-@ProviderFor(fingerspellingClassifier)
-final fingerspellingClassifierProvider = FingerspellingClassifierProvider._();
+@ProviderFor(letterClassifier)
+final letterClassifierProvider = LetterClassifierProvider._();
 
-/// The fingerspelling classifier, loaded once (recognition.md). A fake
-/// nearest-prototype classifier until the TFLite model lands.
+/// The fingerspelling classifier, loaded once and kept (recognition.md):
+/// the bundled TFLite model on device, the synthetic fake elsewhere.
 
-final class FingerspellingClassifierProvider
+final class LetterClassifierProvider
     extends
         $FunctionalProvider<
-          FingerspellingClassifier,
-          FingerspellingClassifier,
-          FingerspellingClassifier
+          AsyncValue<LetterClassifier>,
+          LetterClassifier,
+          FutureOr<LetterClassifier>
         >
-    with $Provider<FingerspellingClassifier> {
-  /// The fingerspelling classifier, loaded once (recognition.md). A fake
-  /// nearest-prototype classifier until the TFLite model lands.
-  FingerspellingClassifierProvider._()
+    with $FutureModifier<LetterClassifier>, $FutureProvider<LetterClassifier> {
+  /// The fingerspelling classifier, loaded once and kept (recognition.md):
+  /// the bundled TFLite model on device, the synthetic fake elsewhere.
+  LetterClassifierProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
-        name: r'fingerspellingClassifierProvider',
+        name: r'letterClassifierProvider',
         isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
 
   @override
-  String debugGetCreateSourceHash() => _$fingerspellingClassifierHash();
+  String debugGetCreateSourceHash() => _$letterClassifierHash();
 
   @$internal
   @override
-  $ProviderElement<FingerspellingClassifier> $createElement(
+  $FutureProviderElement<LetterClassifier> $createElement(
     $ProviderPointer pointer,
-  ) => $ProviderElement(pointer);
+  ) => $FutureProviderElement(pointer);
 
   @override
-  FingerspellingClassifier create(Ref ref) {
-    return fingerspellingClassifier(ref);
-  }
-
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(FingerspellingClassifier value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<FingerspellingClassifier>(value),
-    );
+  FutureOr<LetterClassifier> create(Ref ref) {
+    return letterClassifier(ref);
   }
 }
 
-String _$fingerspellingClassifierHash() =>
-    r'5b1a09e5f89b4eae66a60e5b2f6229c23f60c7a0';
+String _$letterClassifierHash() => r'cb5dfcee41c7b5b81f05680fed03bad605f24a7d';
 
 @ProviderFor(signTemplateSource)
 final signTemplateSourceProvider = SignTemplateSourceProvider._();

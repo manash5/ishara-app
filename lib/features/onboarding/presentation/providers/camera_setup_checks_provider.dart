@@ -91,13 +91,17 @@ class CameraSetupChecks extends _$CameraSetupChecks {
 
   @override
   CameraSetupState build() {
-    final detector = ref.watch(
-      handLandmarkDetectorProvider(const PracticeTarget()),
+    final source = ref.watch(
+      handLandmarkSourceProvider(const PracticeTarget()),
     );
-    _frames = detector.frames().listen(
+    _frames = source.frames().listen(
       (frame) => state = CameraSetupState.from(_assessor.assess(frame), frame),
     );
-    ref.onDispose(() => _frames?.cancel());
+    final camera = CameraLifecycle(source, onStatus: (_) {})..attach();
+    ref.onDispose(() {
+      _frames?.cancel();
+      unawaited(camera.dispose());
+    });
     return CameraSetupState.from(SetupAssessment.none, null);
   }
 }

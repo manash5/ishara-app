@@ -37,13 +37,11 @@ class SyncService {
 
   Future<Result<SyncReport>> _flush() async {
     final read = await guard(() async => _queue.pending());
-    final List<SyncEvent> events;
-    switch (read) {
-      case Ok(:final value):
-        events = value;
-      case Err(:final failure):
-        return Err(failure);
-    }
+    // Written without a late-assigned local set inside a switch: that shape
+    // crashes the Dart 3.14 AOT compiler (linearscan "unreachable code") in
+    // profile/release builds.
+    if (read case Err(:final failure)) return Err(failure);
+    final events = (read as Ok<List<SyncEvent>>).value;
     if (events.isEmpty) return const Ok(SyncReport());
 
     final sent = await guard(() => _remote.sync(events));

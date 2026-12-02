@@ -23,14 +23,16 @@ abstract final class GameRules {
 
   // ---- Recognition (recognition.md) ----
 
-  /// Fingerspelling: frames the classifier's majority vote looks at.
-  static const int fingerspellWindowFrames = 10;
+  // Fingerspelling threshold and smoothing window come with the model
+  // (assets/models/fingerspell/metadata.json), not from here.
 
-  /// Fingerspelling: the majority class needs at least this confidence…
-  static const double fingerspellMinConfidence = 0.7;
-
-  /// …held for this long before the letter is accepted.
+  /// Fingerspelling: the target must stay the top class above the model's
+  /// threshold this long to count as matched (ML brief §2: ~0.5 s).
   static const Duration fingerspellHold = Duration(milliseconds: 500);
+
+  /// Fingerspelling: from this smoothed target probability (0–1) the
+  /// feedback says "almost".
+  static const double fingerspellAlmostScore = 0.5;
 
   /// Greetings: hold the sign still this long to finish it ("Hold the sign
   /// for 1 second").

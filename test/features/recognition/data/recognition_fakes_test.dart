@@ -5,12 +5,13 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ishara_app/features/recognition/data/fake/fake_fingerspelling_classifier.dart';
+import 'package:ishara_app/features/recognition/data/fake/fake_letter_classifier.dart';
 import 'package:ishara_app/features/recognition/data/fake/recognition_fixtures.dart';
-import 'package:ishara_app/features/recognition/data/fake/scripted_hand_landmark_detector.dart';
+import 'package:ishara_app/features/recognition/data/fake/scripted_hand_landmark_source.dart';
 import 'package:ishara_app/features/recognition/data/fake/synthetic_hands.dart';
 import 'package:ishara_app/features/recognition/data/sign_template_source.dart';
 import 'package:ishara_app/features/recognition/domain/entities/hand_frame.dart';
+import 'package:ishara_app/features/recognition/domain/hand_landmark_source.dart';
 import 'package:ishara_app/features/recognition/domain/landmark_normalizer.dart';
 
 import '../../../helpers/mock_api.dart';
@@ -53,12 +54,12 @@ void main() {
           time: const Duration(milliseconds: 33),
         ),
       ];
-      final detector = ScriptedHandLandmarkDetector(script, fps: 100);
+      final source = ScriptedHandLandmarkSource(script, fps: 100);
       final seen = <HandFrame?>[];
-      final sub = detector.frames().listen(seen.add);
+      final sub = source.frames().listen(seen.add);
       await wait(120);
       await sub.cancel();
-      await detector.dispose();
+      await source.stop();
 
       expect(seen.length, greaterThanOrEqualTo(5));
       expect(seen[0], isNull);
@@ -68,37 +69,68 @@ void main() {
     });
 
     test('without looping it ends', () async {
-      final detector = ScriptedHandLandmarkDetector(
+      final source = ScriptedHandLandmarkSource(
         const [null, null],
         fps: 100,
         loop: false,
       );
-      final events = await detector.frames().toList();
+      final events = await source.frames().toList();
       expect(events, [null, null]);
+    });
+
+    test('a refused camera sends no frames', () async {
+      final source = ScriptedHandLandmarkSource(const [
+        null,
+        null,
+      ], startResult: CameraStart.permissionDenied);
+      expect(await source.start(), CameraStart.permissionDenied);
+      expect(await source.frames().toList(), isEmpty);
     });
   });
 
-  group('FakeFingerspellingClassifier', () {
-    final classifier = FakeFingerspellingClassifier();
+  group('FakeLetterClassifier', () {
+    final classifier = FakeLetterClassifier();
+
+    String topGlyph(List<double> p) {
+      var best = 0;
+      for (var i = 1; i < p.length; i++) {
+        if (p[i] > p[best]) best = i;
+      }
+      return classifier.labels[best].glyph ?? classifier.labels[best].key;
+    }
+
+    test(
+      'one probability per label, summing to 1, last label _other',
+      () async {
+        final p = await classifier.predict(SyntheticHands.letterFeatures('क'));
+        expect(p, hasLength(classifier.labels.length));
+        expect(p.fold<double>(0, (a, b) => a + b), closeTo(1, 1e-5));
+        expect(classifier.labels.last.key, '_other');
+        expect(classifier.labels.first.key, 'ka');
+      },
+    );
     const normalizer = LandmarkNormalizer();
 
-    test('labels each synthetic letter confidently, wherever the hand is', () {
-      final hands = SyntheticHands();
-      for (final letter in SyntheticHands.letterPoses.keys) {
-        final frame = hands.frame(
-          SyntheticHands.letterPoses[letter]!,
-          time: Duration.zero,
-          centerX: 0.35,
-          scale: 0.25,
-          noise: 0.004,
-        );
-        final p = classifier.classify(normalizer.normalizeFrame(frame)!);
-        expect(p.label, letter);
-        expect(p.confidence, greaterThan(0.7));
-      }
-    });
+    test(
+      'labels each synthetic letter confidently, wherever the hand is',
+      () async {
+        final hands = SyntheticHands();
+        for (final letter in SyntheticHands.letterPoses.keys) {
+          final frame = hands.frame(
+            SyntheticHands.letterPoses[letter]!,
+            time: Duration.zero,
+            centerX: 0.35,
+            scale: 0.25,
+            noise: 0.004,
+          );
+          final p = await classifier.predict(normalizer.normalizeFrame(frame)!);
+          expect(topGlyph(p), letter);
+          expect(p.reduce((a, b) => a > b ? a : b), greaterThan(0.7));
+        }
+      },
+    );
 
-    test('a left hand needs the left-hand flag', () {
+    test('a left hand needs the left-hand flag', () async {
       final frame = SyntheticHands().frame(
         SyntheticHands.letterPoses['म']!,
         time: Duration.zero,
@@ -106,7 +138,7 @@ void main() {
       final left = [
         for (final l in frame.landmarks) Landmark(1 - l.x, l.y, l.z),
       ];
-      final p = classifier.classify(
+      final p = await classifier.predict(
         normalizer.normalize(
           left,
           imageWidth: frame.imageWidth,
@@ -114,7 +146,7 @@ void main() {
           leftHanded: true,
         )!,
       );
-      expect(p.label, 'म');
+      expect(topGlyph(p), 'म');
     });
   });
 

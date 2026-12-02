@@ -62,6 +62,24 @@ class SyntheticHands {
     'उ': HandPose([1, 0, 0, 0, 1]),
   };
 
+  /// The synthetic letters' slugs (the real model's label keys).
+  static const letterSlugs = <String, String>{
+    'क': 'ka',
+    'म': 'ma',
+    'ल': 'la',
+    'अ': 'a',
+    'इ': 'i',
+    'उ': 'u',
+  };
+
+  /// The synthetic glyph for a slug, or null when it has no synthetic pose.
+  static String? glyphForSlug(String slug) {
+    for (final MapEntry(key: glyph, value: s) in letterSlugs.entries) {
+      if (s == slug) return glyph;
+    }
+    return null;
+  }
+
   /// A synthetic greeting motion: keyframes derived from [signId], so each
   /// sign gets its own movement.
   static List<HandPose> greetingKeyframes(String signId) {

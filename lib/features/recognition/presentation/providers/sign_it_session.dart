@@ -71,11 +71,15 @@ class SignItSession extends _$SignItSession {
         ref.read(userProfileProvider).value?.dominantHand == Hand.left;
     final template = ref.watch(signTemplateProvider(signId));
     _template = template.value;
-    final detector = ref.watch(
-      handLandmarkDetectorProvider(GreetingTarget(signId)),
+    final source = ref.watch(
+      handLandmarkSourceProvider(GreetingTarget(signId)),
     );
-    _frames = detector.frames().listen(_onFrame);
-    ref.onDispose(() => _frames?.cancel());
+    _frames = source.frames().listen(_onFrame);
+    final camera = CameraLifecycle(source, onStatus: (_) {})..attach();
+    ref.onDispose(() {
+      _frames?.cancel();
+      unawaited(camera.dispose());
+    });
     return SignItState(
       unavailable: template.hasValue && template.value == null,
     );
