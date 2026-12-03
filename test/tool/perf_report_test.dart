@@ -50,6 +50,23 @@ void main() {
     expect(sessions.first.frames.where((f) => f.complete), hasLength(94));
   });
 
+  test('first hand: median over sessions, missing sessions skipped', () {
+    String withFirst(int ms, int at) => session(startAt: at).replaceFirst(
+      'format=yuv420',
+      'format=yuv420\nI/flutter: IPERF v1 info first_hand_ms=$ms',
+    );
+    final s = Summary(
+      'all',
+      parseLog(
+        '${withFirst(400, 0)}${withFirst(1200, 9000000)}'
+        '${session(startAt: 18000000)}',
+      ),
+    );
+    expect(s.firstHand.n, 2);
+    expect(s.firstHand.median, 800);
+    expect(markdown([s], const {}), contains('First hand (ms)'));
+  });
+
   test('stage and total latency: median, p95, max', () {
     final s = Summary('s', parseLog(session()));
     expect(s.stages.values.first.median, 30);

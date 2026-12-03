@@ -11,7 +11,9 @@ part of 'recognition_controller.dart';
 /// The on-device fingerspelling pipeline for one target letter at a time
 /// (recognition.md): front camera → MediaPipe landmarks → normaliser spec v1
 /// (x mirrored only for a left-handed learner) → TFLite on a background
-/// isolate → [LetterMatcher] (probability smoothing + states).
+/// isolate → [LetterMatcher] (probability smoothing + states). Movement
+/// letters with a bundled motion template go to [MotionLetterMatcher]
+/// instead (recording → DTW + motion check), in the same states.
 ///
 /// While a frame is being classified the next ones are dropped, never
 /// queued. The camera is released when the app is paused and when the screen
@@ -23,7 +25,9 @@ final recognitionControllerProvider = RecognitionControllerProvider._();
 /// The on-device fingerspelling pipeline for one target letter at a time
 /// (recognition.md): front camera → MediaPipe landmarks → normaliser spec v1
 /// (x mirrored only for a left-handed learner) → TFLite on a background
-/// isolate → [LetterMatcher] (probability smoothing + states).
+/// isolate → [LetterMatcher] (probability smoothing + states). Movement
+/// letters with a bundled motion template go to [MotionLetterMatcher]
+/// instead (recording → DTW + motion check), in the same states.
 ///
 /// While a frame is being classified the next ones are dropped, never
 /// queued. The camera is released when the app is paused and when the screen
@@ -33,7 +37,9 @@ final class RecognitionControllerProvider
   /// The on-device fingerspelling pipeline for one target letter at a time
   /// (recognition.md): front camera → MediaPipe landmarks → normaliser spec v1
   /// (x mirrored only for a left-handed learner) → TFLite on a background
-  /// isolate → [LetterMatcher] (probability smoothing + states).
+  /// isolate → [LetterMatcher] (probability smoothing + states). Movement
+  /// letters with a bundled motion template go to [MotionLetterMatcher]
+  /// instead (recording → DTW + motion check), in the same states.
   ///
   /// While a frame is being classified the next ones are dropped, never
   /// queued. The camera is released when the app is paused and when the screen
@@ -66,12 +72,14 @@ final class RecognitionControllerProvider
 }
 
 String _$recognitionControllerHash() =>
-    r'f65ebd3662b1ad8ee0eb20de012a7d54e58deef1';
+    r'da0624e98fa71da944baf16a392db7bdd719a7b6';
 
 /// The on-device fingerspelling pipeline for one target letter at a time
 /// (recognition.md): front camera → MediaPipe landmarks → normaliser spec v1
 /// (x mirrored only for a left-handed learner) → TFLite on a background
-/// isolate → [LetterMatcher] (probability smoothing + states).
+/// isolate → [LetterMatcher] (probability smoothing + states). Movement
+/// letters with a bundled motion template go to [MotionLetterMatcher]
+/// instead (recording → DTW + motion check), in the same states.
 ///
 /// While a frame is being classified the next ones are dropped, never
 /// queued. The camera is released when the app is paused and when the screen

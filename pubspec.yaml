@@ -139,6 +139,7 @@ flutter:
     - assets/offline_media/uu/
     # Greeting reference templates for DTW (synthetic until ishara-systems/ml).
     - assets/ml/templates/greetings/
+    - assets/ml/templates/letters/
     # Fingerspelling classifier (ishara-systems ml export): fingerspell_v1.tflite, labels.json, metadata.json.
     - assets/models/fingerspell/
 

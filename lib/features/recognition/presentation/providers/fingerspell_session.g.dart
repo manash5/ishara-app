@@ -11,7 +11,8 @@ part of 'fingerspell_session.dart';
 /// Runs fingerspelling for a lesson word (recognition.md): camera →
 /// normaliser (dominant hand from the profile) → classifier → [LetterMatcher]
 /// for the current letter. The word's letters are glyphs; the model's labels
-/// map them to its keys.
+/// map them to its keys. A movement letter with a bundled motion template is
+/// checked by its motion ([MotionLetterMatcher]) instead.
 ///
 /// [lettersKey] is the word's letters joined with `|`; empty = free spelling,
 /// where every letter held above the threshold is just shown as accepted.
@@ -22,7 +23,8 @@ final fingerspellSessionProvider = FingerspellSessionFamily._();
 /// Runs fingerspelling for a lesson word (recognition.md): camera →
 /// normaliser (dominant hand from the profile) → classifier → [LetterMatcher]
 /// for the current letter. The word's letters are glyphs; the model's labels
-/// map them to its keys.
+/// map them to its keys. A movement letter with a bundled motion template is
+/// checked by its motion ([MotionLetterMatcher]) instead.
 ///
 /// [lettersKey] is the word's letters joined with `|`; empty = free spelling,
 /// where every letter held above the threshold is just shown as accepted.
@@ -31,7 +33,8 @@ final class FingerspellSessionProvider
   /// Runs fingerspelling for a lesson word (recognition.md): camera →
   /// normaliser (dominant hand from the profile) → classifier → [LetterMatcher]
   /// for the current letter. The word's letters are glyphs; the model's labels
-  /// map them to its keys.
+  /// map them to its keys. A movement letter with a bundled motion template is
+  /// checked by its motion ([MotionLetterMatcher]) instead.
   ///
   /// [lettersKey] is the word's letters joined with `|`; empty = free spelling,
   /// where every letter held above the threshold is just shown as accepted.
@@ -80,12 +83,13 @@ final class FingerspellSessionProvider
 }
 
 String _$fingerspellSessionHash() =>
-    r'3b527f4bd77fe8b8c313809f9c990480910eb78f';
+    r'cb5960558b344e5de765014174aff74fdebf26cf';
 
 /// Runs fingerspelling for a lesson word (recognition.md): camera →
 /// normaliser (dominant hand from the profile) → classifier → [LetterMatcher]
 /// for the current letter. The word's letters are glyphs; the model's labels
-/// map them to its keys.
+/// map them to its keys. A movement letter with a bundled motion template is
+/// checked by its motion ([MotionLetterMatcher]) instead.
 ///
 /// [lettersKey] is the word's letters joined with `|`; empty = free spelling,
 /// where every letter held above the threshold is just shown as accepted.
@@ -111,7 +115,8 @@ final class FingerspellSessionFamily extends $Family
   /// Runs fingerspelling for a lesson word (recognition.md): camera →
   /// normaliser (dominant hand from the profile) → classifier → [LetterMatcher]
   /// for the current letter. The word's letters are glyphs; the model's labels
-  /// map them to its keys.
+  /// map them to its keys. A movement letter with a bundled motion template is
+  /// checked by its motion ([MotionLetterMatcher]) instead.
   ///
   /// [lettersKey] is the word's letters joined with `|`; empty = free spelling,
   /// where every letter held above the threshold is just shown as accepted.
@@ -126,7 +131,8 @@ final class FingerspellSessionFamily extends $Family
 /// Runs fingerspelling for a lesson word (recognition.md): camera →
 /// normaliser (dominant hand from the profile) → classifier → [LetterMatcher]
 /// for the current letter. The word's letters are glyphs; the model's labels
-/// map them to its keys.
+/// map them to its keys. A movement letter with a bundled motion template is
+/// checked by its motion ([MotionLetterMatcher]) instead.
 ///
 /// [lettersKey] is the word's letters joined with `|`; empty = free spelling,
 /// where every letter held above the threshold is just shown as accepted.

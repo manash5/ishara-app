@@ -386,6 +386,19 @@ class _CameraArea extends ConsumerWidget {
                 tone: IsharaChipTone.neutral,
               ),
             ),
+          if ((kDebugMode || kPerfTrace) && session.debugLeaders.isNotEmpty)
+            Positioned(
+              right: IsharaSpacing.s4,
+              top: IsharaSpacing.s4 + IsharaSpacing.s10,
+              child: IsharaChip(
+                key: const Key('recognition-debug-leaders'),
+                label: [
+                  for (final (label, p) in session.debugLeaders)
+                    '$label ${(p * 100).round()}%',
+                ].join(' · '),
+                tone: IsharaChipTone.neutral,
+              ),
+            ),
         ],
       ),
     );
@@ -409,6 +422,11 @@ class _StateChip extends StatelessWidget {
         'Show your hand in the frame',
         IsharaChipTone.neutral,
         IsharaIcons.hand,
+      ),
+      TrackingState() when session.motion => (
+        'Do the movement, then hold',
+        IsharaChipTone.neutral,
+        IsharaIcons.scan,
       ),
       TrackingState() => (
         'Hand detected',

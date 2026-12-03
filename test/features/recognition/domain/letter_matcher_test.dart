@@ -52,6 +52,13 @@ void main() {
       expect(matcher().add(null, Duration.zero).state, isA<NoHandState>());
     });
 
+    test('leaders: the 3 most likely classes, most likely first', () {
+      final u = feed(matcher(), p(0.2, 0.5, 0.3), 2);
+      expect([for (final (l, _) in u.leaders) l.key], ['kha', '_other', 'ka']);
+      expect(u.leaders.first.$2, closeTo(0.5, 1e-6));
+      expect(matcher().add(null, Duration.zero).leaders, isEmpty);
+    });
+
     test('tracking: a hand that is not the target, score = target probability x 100', () {
       final u = feed(matcher(), p(0.1, 0.2, 0.7), 3);
       expect(u.state, isA<TrackingState>());

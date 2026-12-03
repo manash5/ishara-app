@@ -1,8 +1,7 @@
-import 'dart:math' as math;
 import 'dart:typed_data';
 
 import '../../../core/config/game_rules.dart';
-import 'landmark_spec.dart';
+import 'motion_features.dart';
 
 /// Records a greeting as normalised frames: from when the hand appears until
 /// the learner has moved and then held still for [hold] ("Hold the sign for 1
@@ -94,14 +93,8 @@ class SignSequenceRecorder {
     _moved = false;
   }
 
-  static double _meanChange(Float64List a, Float64List b) {
-    var sum = 0.0;
-    for (var i = 0; i < kFeatureLength; i += 3) {
-      final dx = a[i] - b[i];
-      final dy = a[i + 1] - b[i + 1];
-      final dz = a[i + 2] - b[i + 2];
-      sum += math.sqrt(dx * dx + dy * dy + dz * dz);
-    }
-    return sum / kLandmarkCount;
-  }
+  /// Mean per-landmark change, plus the wrist path's change for motion
+  /// features (65 floats).
+  static double _meanChange(Float64List a, Float64List b) =>
+      MotionFeatures.change(a, b);
 }

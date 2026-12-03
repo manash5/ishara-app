@@ -8,18 +8,20 @@ part of 'practice_letters_provider.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// The letters Practice can check with the camera: letters whose content says
-/// `recognitionMethod: classifier` and that the bundled model knows, in the
-/// dictionary's order (अ … ज्ञ). Works offline: signs come from the cache /
-/// offline starter pack, the model is bundled.
+/// The letters Practice can check with the camera, in the dictionary's order
+/// (अ … ज्ञ): letters whose content says `recognitionMethod: classifier` and
+/// that the bundled model knows, and movement letters (`dtw`) with a bundled
+/// motion template. Works offline: signs come from the cache / offline
+/// starter pack, the model and templates are bundled.
 
 @ProviderFor(practiceLetters)
 final practiceLettersProvider = PracticeLettersProvider._();
 
-/// The letters Practice can check with the camera: letters whose content says
-/// `recognitionMethod: classifier` and that the bundled model knows, in the
-/// dictionary's order (अ … ज्ञ). Works offline: signs come from the cache /
-/// offline starter pack, the model is bundled.
+/// The letters Practice can check with the camera, in the dictionary's order
+/// (अ … ज्ञ): letters whose content says `recognitionMethod: classifier` and
+/// that the bundled model knows, and movement letters (`dtw`) with a bundled
+/// motion template. Works offline: signs come from the cache / offline
+/// starter pack, the model and templates are bundled.
 
 final class PracticeLettersProvider
     extends
@@ -29,10 +31,11 @@ final class PracticeLettersProvider
           FutureOr<List<Sign>>
         >
     with $FutureModifier<List<Sign>>, $FutureProvider<List<Sign>> {
-  /// The letters Practice can check with the camera: letters whose content says
-  /// `recognitionMethod: classifier` and that the bundled model knows, in the
-  /// dictionary's order (अ … ज्ञ). Works offline: signs come from the cache /
-  /// offline starter pack, the model is bundled.
+  /// The letters Practice can check with the camera, in the dictionary's order
+  /// (अ … ज्ञ): letters whose content says `recognitionMethod: classifier` and
+  /// that the bundled model knows, and movement letters (`dtw`) with a bundled
+  /// motion template. Works offline: signs come from the cache / offline
+  /// starter pack, the model and templates are bundled.
   PracticeLettersProvider._()
     : super(
         from: null,
@@ -58,4 +61,4 @@ final class PracticeLettersProvider
   }
 }
 
-String _$practiceLettersHash() => r'7345e235b1b4a840fceebf07abe0561514e13539';
+String _$practiceLettersHash() => r'dc07043da19f6a5f4c31ed82dcc72c8db8b57bc2';

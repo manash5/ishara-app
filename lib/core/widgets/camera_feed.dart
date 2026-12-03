@@ -30,7 +30,9 @@ class CameraFeed extends StatelessWidget {
   final HandOverlayStyle overlay;
   final Set<int> highlighted;
 
-  /// Front camera previews are mirrored.
+  /// Mirror the landmark overlay to match a mirrored (selfie) [preview]. The
+  /// Android camera plugin already mirrors front-camera previews, so the
+  /// preview itself is never flipped here.
   final bool mirror;
   final String semanticLabel;
 
@@ -93,7 +95,7 @@ class CameraFeed extends StatelessWidget {
             fit: StackFit.expand,
             children: [
               if (preview != null)
-                Transform.flip(flipX: mirror, child: preview)
+                preview!
               else
                 AspectRatio(
                   aspectRatio: _artboardWidth / _artboardHeight,

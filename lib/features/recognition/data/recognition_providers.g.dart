@@ -386,6 +386,59 @@ final class SignTemplateSourceProvider
 String _$signTemplateSourceHash() =>
     r'e6501e5143c0a4b1f31603b29a14e9aa3ab012ac';
 
+/// The movement letters' motion templates, by slug (empty if none bundled).
+/// With the scripted fake camera (no movement scenarios) there are none, so
+/// every letter goes through the fake classifier.
+
+@ProviderFor(motionLetterTemplates)
+final motionLetterTemplatesProvider = MotionLetterTemplatesProvider._();
+
+/// The movement letters' motion templates, by slug (empty if none bundled).
+/// With the scripted fake camera (no movement scenarios) there are none, so
+/// every letter goes through the fake classifier.
+
+final class MotionLetterTemplatesProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<Map<String, SignTemplate>>,
+          Map<String, SignTemplate>,
+          FutureOr<Map<String, SignTemplate>>
+        >
+    with
+        $FutureModifier<Map<String, SignTemplate>>,
+        $FutureProvider<Map<String, SignTemplate>> {
+  /// The movement letters' motion templates, by slug (empty if none bundled).
+  /// With the scripted fake camera (no movement scenarios) there are none, so
+  /// every letter goes through the fake classifier.
+  MotionLetterTemplatesProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'motionLetterTemplatesProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$motionLetterTemplatesHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<Map<String, SignTemplate>> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<Map<String, SignTemplate>> create(Ref ref) {
+    return motionLetterTemplates(ref);
+  }
+}
+
+String _$motionLetterTemplatesHash() =>
+    r'ac3cca2e9684285fbc7b948301effd11f10a58c6';
+
 /// A greeting's reference templates (null when the sign has none yet).
 
 @ProviderFor(signTemplate)

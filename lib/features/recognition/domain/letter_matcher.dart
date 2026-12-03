@@ -43,6 +43,7 @@ class MatchUpdate {
     this.top,
     this.heldOther,
     this.holdProgress = 0,
+    this.leaders = const [],
   });
 
   final RecognitionState state;
@@ -57,6 +58,10 @@ class MatchUpdate {
   /// How far through the hold the letter that currently leads above the
   /// threshold is (0–1): the target, or else another letter.
   final double holdProgress;
+
+  /// The 3 most likely classes after smoothing, most likely first, for the
+  /// debug readout (empty without a hand).
+  final List<(ClassLabel, double)> leaders;
 }
 
 /// Smooths the classifier's probabilities and decides the feedback state for
@@ -123,6 +128,9 @@ class LetterMatcher {
     final score = p * 100;
 
     final heldOther = _trackOther(topIndex, mean[topIndex], time);
+    final order = List<int>.generate(mean.length, (i) => i)
+      ..sort((a, b) => mean[b].compareTo(mean[a]));
+    final leaders = [for (final i in order.take(3)) (labels[i], mean[i])];
     final matched = _matched;
     if (matched != null) {
       return MatchUpdate(
@@ -130,6 +138,7 @@ class LetterMatcher {
         top: top,
         heldOther: heldOther,
         holdProgress: 1,
+        leaders: leaders,
       );
     }
 
@@ -156,6 +165,7 @@ class LetterMatcher {
       top: top,
       heldOther: heldOther,
       holdProgress: progress,
+      leaders: leaders,
     );
   }
 

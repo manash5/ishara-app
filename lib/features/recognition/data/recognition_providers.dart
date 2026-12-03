@@ -103,8 +103,10 @@ mp.HandLandmarkerPlugin createHandLandmarker({
   final make =
       create ??
       (delegate) => mp.HandLandmarkerPlugin.create(
-        // Two, so a second hand in view is noticed (and reported as no hand).
-        numHands: 2,
+        // One: MediaPipe skips its slow palm detection only while it tracks
+        // numHands hands, so 2 re-ran it on every one-hand frame (slow to
+        // lock on, lost on movement). A second hand is no longer reported.
+        numHands: 1,
         minHandDetectionConfidence: 0.5,
         delegate: delegate,
       );
@@ -164,6 +166,15 @@ Future<LetterClassifier> letterClassifier(Ref ref) async {
 
 @Riverpod(keepAlive: true)
 SignTemplateSource signTemplateSource(Ref ref) => SignTemplateSource();
+
+/// The movement letters' motion templates, by slug (empty if none bundled).
+/// With the scripted fake camera (no movement scenarios) there are none, so
+/// every letter goes through the fake classifier.
+@Riverpod(keepAlive: true)
+Future<Map<String, SignTemplate>> motionLetterTemplates(Ref ref) async =>
+    ref.watch(useRealRecognitionProvider)
+    ? ref.watch(signTemplateSourceProvider).loadLetters()
+    : const {};
 
 /// A greeting's reference templates (null when the sign has none yet).
 @Riverpod(keepAlive: true)

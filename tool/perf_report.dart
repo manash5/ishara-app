@@ -126,6 +126,11 @@ class Summary {
     results = all.length;
     shown = full.length;
     handShare = all.isEmpty ? 0 : all.where((f) => f.hand).length / all.length;
+    firstHand = Stat([
+      for (final s in sessions)
+        if (int.tryParse(s.info['first_hand_ms'] ?? '') case final ms?)
+          ms * 1000,
+    ]);
 
     // FPS: MediaPipe results per whole second of each session (the first and
     // last partial seconds dropped), pooled over sessions.
@@ -167,6 +172,9 @@ class Summary {
   late final int results;
   late final int shown;
   late final double handShare;
+
+  /// Camera start → first detected hand (median over sessions).
+  late final Stat firstHand;
   late final double fpsAvg;
   late final double fpsMin;
   late final double duration;
@@ -234,15 +242,16 @@ String markdown(List<Summary> summaries, Map<String, String> device) {
     ..writeln()
     ..writeln(
       '| Session | Duration (s) | Results | With hand | Avg fps | Min fps | Camera fps | '
-      'Total median (ms) | Total p95 (ms) | Dropped (MediaPipe / classifier) |',
+      'Total median (ms) | Total p95 (ms) | Dropped (MediaPipe / classifier) | '
+      'First hand (ms) |',
     )
-    ..writeln('|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|');
+    ..writeln('|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|');
   for (final s in summaries) {
     b.writeln(
       '| ${s.label} | ${s.duration.toStringAsFixed(0)} | ${s.results} | '
       '${(s.handShare * 100).toStringAsFixed(0)} % | ${_f(s.fpsAvg)} | ${_f(s.fpsMin)} | '
       '${_f(s.cameraFps)} | ${_ms(s.total.median)} | ${_ms(s.total.p95)} | '
-      '${s.dropMp} / ${s.dropCls} |',
+      '${s.dropMp} / ${s.dropCls} | ${_ms(s.firstHand.median)} |',
     );
   }
   b
@@ -252,7 +261,9 @@ String markdown(List<Summary> summaries, Map<String, String> device) {
       'drawn frame that shows its result; the sensor-to-app delay of the camera '
       'stack itself is not included. FPS = MediaPipe results per whole second '
       '(first and last partial seconds left out). Camera images that arrive while '
-      'the previous one is still being processed are dropped (never queued).',
+      'the previous one is still being processed are dropped (never queued). '
+      'First hand = camera start → first frame with a detected hand '
+      '(median over sessions in the "All" row).',
     );
   return b.toString();
 }

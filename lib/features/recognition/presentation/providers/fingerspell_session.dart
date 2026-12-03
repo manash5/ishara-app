@@ -11,6 +11,7 @@ import '../../domain/entities/hand_frame.dart';
 import '../../domain/landmark_normalizer.dart';
 import '../../domain/letter_classifier.dart';
 import '../../domain/letter_matcher.dart';
+import '../../domain/motion_letter_matcher.dart';
 import 'camera_session_state.dart';
 
 part 'fingerspell_session.g.dart';
@@ -69,7 +70,8 @@ class FingerspellState {
 /// Runs fingerspelling for a lesson word (recognition.md): camera →
 /// normaliser (dominant hand from the profile) → classifier → [LetterMatcher]
 /// for the current letter. The word's letters are glyphs; the model's labels
-/// map them to its keys.
+/// map them to its keys. A movement letter with a bundled motion template is
+/// checked by its motion ([MotionLetterMatcher]) instead.
 ///
 /// [lettersKey] is the word's letters joined with `|`; empty = free spelling,
 /// where every letter held above the threshold is just shown as accepted.
@@ -82,6 +84,8 @@ class FingerspellSession extends _$FingerspellSession {
   CameraLifecycle? _camera;
   LetterClassifier? _classifier;
   LetterMatcher? _matcher;
+  MotionLetterMatcher? _motion;
+  Map<String, SignTemplate> _motionTemplates = const {};
   late List<String> _letters;
   bool _leftHanded = false;
   bool _classifying = false;
@@ -101,6 +105,21 @@ class FingerspellSession extends _$FingerspellSession {
     _leftHanded =
         ref.read(userProfileProvider).value?.dominantHand == Hand.left;
     final classifier = ref.watch(letterClassifierProvider).value;
+    // Listened, not watched: templates arriving mustn't restart the camera.
+    ref.listen(motionLetterTemplatesProvider, (_, next) {
+      _motionTemplates = next.value ?? const {};
+      final classifier = _classifier;
+      final matcher = _matcher;
+      // Only when the current letter turns out to be a movement letter.
+      if (classifier != null &&
+          matcher != null &&
+          _motion == null &&
+          state.outcome == null &&
+          _motionTemplates.containsKey(matcher.target)) {
+        _matcher = _matcherFor(classifier, state.letterIndex);
+      }
+    });
+    _motionTemplates = ref.read(motionLetterTemplatesProvider).value ?? {};
     _classifier = classifier;
     _matcher = classifier == null ? null : _matcherFor(classifier, 0);
     final source = ref.watch(
@@ -128,6 +147,10 @@ class FingerspellSession extends _$FingerspellSession {
     final key = _free
         ? ClassLabel.otherKey
         : _keyOf(classifier, _letters[index]);
+    final template = _free ? null : _motionTemplates[key];
+    _motion = template == null
+        ? null
+        : MotionLetterMatcher(template: template, leftHanded: _leftHanded);
     return LetterMatcher(
       labels: classifier.labels,
       config: classifier.config,
@@ -151,6 +174,10 @@ class FingerspellSession extends _$FingerspellSession {
     final classifier = _classifier;
     final matcher = _matcher;
     if (state.outcome != null || classifier == null || matcher == null) return;
+    if (_motion case final motion?) {
+      _onMotionFrame(motion, frame, classifier);
+      return;
+    }
     if (frame == null) {
       matcher.add(null, Duration.zero);
       _justDone = null;
@@ -223,9 +250,50 @@ class FingerspellSession extends _$FingerspellSession {
     );
   }
 
+  /// A movement letter: only a matched movement moves the word on; a try
+  /// that misses just shows its score (camera mistakes never cost hearts).
+  void _onMotionFrame(
+    MotionLetterMatcher motion,
+    HandFrame? frame,
+    LetterClassifier classifier,
+  ) {
+    final recognition = motion.add(frame);
+    var index = state.letterIndex;
+    RecognitionOutcome? outcome;
+    String? accepted;
+    if (recognition is MatchedState) {
+      accepted = _letters[index];
+      _justDone = _matcher?.target;
+      if (index + 1 == _letters.length) {
+        outcome = RecognitionOutcome.correct;
+      } else {
+        index++;
+        _matcher = _matcherFor(classifier, index);
+      }
+    }
+    state = FingerspellState(
+      hand: frame == null
+          ? HandStatus.noHand
+          : motion.holdProgress > 0
+          ? HandStatus.holding
+          : HandStatus.handDetected,
+      landmarks: frame == null ? null : overlayPoints(frame),
+      letterIndex: index,
+      candidate: accepted == null && motion.holdProgress > 0
+          ? _letters[state.letterIndex]
+          : null,
+      holdProgress: accepted == null ? motion.holdProgress : 0,
+      accepted: accepted ?? state.accepted,
+      outcome: outcome,
+      camera: state.camera,
+      stats: state.stats,
+    );
+  }
+
   /// Try again: keep the letters done so far and listen afresh.
   void restart() {
     _matcher?.reset();
+    _motion?.reset();
     state = FingerspellState(
       letterIndex: state.letterIndex,
       camera: state.camera,

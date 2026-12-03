@@ -72,11 +72,36 @@ class SignTemplate {
     required this.signId,
     required this.recordings,
     required this.thresholds,
+    this.motion,
   });
 
+  /// The sign's id; for a movement letter its slug.
   final String signId;
   final List<List<Float64List>> recordings;
   final DtwThresholds thresholds;
+
+  /// Set for movement letters (motion features v1); null for greetings.
+  final MotionTemplateInfo? motion;
+}
+
+/// How a movement letter's recordings were made (motion features v1) and its
+/// motion check.
+class MotionTemplateInfo {
+  const MotionTemplateInfo({
+    required this.pathWeight,
+    required this.zWeight,
+    required this.gate,
+    required this.amounts,
+  });
+
+  final double pathWeight;
+  final double zWeight;
+
+  /// A learner must move at least `gate` × the closest recording's amount.
+  final double gate;
+
+  /// Each recording's total movement (same order as the recordings).
+  final List<double> amounts;
 }
 
 /// The five fingers with their landmark indices (MediaPipe hand model).

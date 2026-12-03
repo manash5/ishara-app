@@ -66,8 +66,20 @@ abstract final class RecognitionFixtures {
   /// Parses a template file.
   static SignTemplate parseTemplate(Map<String, dynamic> json) {
     final t = json['thresholds'] as Map<String, dynamic>;
+    final motion = json['features'] == 'motion_v1'
+        ? MotionTemplateInfo(
+            pathWeight: (json['pathWeight'] as num).toDouble(),
+            zWeight: (json['zWeight'] as num).toDouble(),
+            gate: (json['motionGate'] as num).toDouble(),
+            amounts: [
+              for (final a in json['motionAmounts'] as List)
+                (a as num).toDouble(),
+            ],
+          )
+        : null;
     return SignTemplate(
-      signId: json['signId'] as String,
+      signId: (json['signId'] ?? json['slug']) as String,
+      motion: motion,
       thresholds: DtwThresholds(
         correct: (t['correct'] as num).toDouble(),
         almost: (t['almost'] as num).toDouble(),

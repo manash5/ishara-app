@@ -5,12 +5,15 @@ import 'package:flutter/services.dart';
 import '../domain/entities/hand_frame.dart';
 import 'fake/recognition_fixtures.dart';
 
-/// Loads a greeting's reference templates from
-/// `assets/ml/templates/greetings/<signId>.json` (recognition.md).
+/// Loads reference templates (recognition.md): a greeting's from
+/// `assets/ml/templates/greetings/<signId>.json`, and the movement letters'
+/// (motion features v1, from NSL23) from
+/// `assets/ml/templates/letters/<slug>.json`.
 class SignTemplateSource {
   SignTemplateSource([AssetBundle? bundle]) : _bundle = bundle ?? rootBundle;
 
   static const root = 'assets/ml/templates/greetings/';
+  static const lettersRoot = 'assets/ml/templates/letters/';
 
   final AssetBundle _bundle;
 
@@ -26,5 +29,19 @@ class SignTemplateSource {
     return RecognitionFixtures.parseTemplate(
       jsonDecode(raw) as Map<String, dynamic>,
     );
+  }
+
+  /// Every bundled movement-letter template, by slug.
+  Future<Map<String, SignTemplate>> loadLetters() async {
+    final manifest = await AssetManifest.loadFromAssetBundle(_bundle);
+    final out = <String, SignTemplate>{};
+    for (final path in manifest.listAssets()) {
+      if (!path.startsWith(lettersRoot) || !path.endsWith('.json')) continue;
+      final t = RecognitionFixtures.parseTemplate(
+        jsonDecode(await _bundle.loadString(path)) as Map<String, dynamic>,
+      );
+      if (t.motion != null) out[t.signId] = t;
+    }
+    return out;
   }
 }
