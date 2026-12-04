@@ -96,10 +96,13 @@ Future<LessonResult> lessonResult(Ref ref, String lessonId) async {
         Err() => throw failure,
       };
       final stats = ref.read(userProfileProvider).value?.stats;
+      final now = attempt.completedAt.toLocal();
       result = provisionalLessonResult(
         lesson: lesson,
         attempt: attempt,
-        streakDays: stats?.streakDays ?? 0,
+        streakDays: stats?.streakOn(now) ?? 0,
+        // Without a profile, don't claim a streak the server may not give.
+        practisedToday: stats?.practisedOn(now) ?? true,
         heartsBefore: stats?.hearts ?? GameRules.maxHearts,
       );
       await ref.read(pathRepositoryProvider).markCompletedLocally(lessonId);

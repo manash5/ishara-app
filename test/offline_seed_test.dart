@@ -223,6 +223,27 @@ void main() {
         expect(sloppy.xpEarned, GameRules.lessonXp);
         expect(sloppy.accuracy, closeTo((graded - 2) / graded, 1e-9));
         expect(sloppy.hearts, 0);
+
+        // The day's first lesson extends the streak (0 after a missed day
+        // restarts it at 1), as the server will.
+        LessonResult firstToday(int streakDays) => provisionalLessonResult(
+          lesson: lesson,
+          attempt: LessonAttempt(
+            clientEventId: 'e3',
+            lessonId: lesson.id,
+            mistakes: 0,
+            duration: Duration.zero,
+            completedAt: DateTime.utc(2026, 11, 30),
+          ),
+          streakDays: streakDays,
+          heartsBefore: 5,
+          practisedToday: false,
+        );
+        expect(
+          (firstToday(3).streakDays, firstToday(3).streakExtended),
+          (4, true),
+        );
+        expect(firstToday(0).streakDays, 1);
       },
     );
 

@@ -44,7 +44,8 @@ class ProfileSummary {
   factory ProfileSummary.fromProfile(UserProfile p) => ProfileSummary(
     name: p.displayName,
     joined: p.joinedAt.toLocal(),
-    streakDays: p.stats.streakDays,
+    // 0 once a day was missed, even from an old offline cache.
+    streakDays: p.stats.streakOn(DateTime.now()),
     totalXp: p.stats.totalXp,
     signsLearned: p.stats.signsLearned,
     cameraAccuracy: p.stats.cameraAccuracy,

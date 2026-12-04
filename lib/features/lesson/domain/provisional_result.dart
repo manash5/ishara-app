@@ -7,13 +7,16 @@ import 'entities/lesson_result.dart';
 /// in the offline queue: the same rules the server applies (game-rules.md),
 /// from what the app knows. The server's numbers replace it once it syncs.
 ///
-/// The streak isn't extended here (only the server knows the learner's days);
-/// [streakDays] and [heartsBefore] come from the cached profile.
+/// [streakDays] (the streak today: 0 after a missed day) and [heartsBefore]
+/// come from the cached profile. The first lesson of a day
+/// ([practisedToday] false) extends the streak, as the server will.
+///
 LessonResult provisionalLessonResult({
   required Lesson lesson,
   required LessonAttempt attempt,
   required int streakDays,
   required int heartsBefore,
+  bool practisedToday = true,
 }) {
   final graded = lesson.exercises.where((e) => e is! WatchExercise).length;
   final newSlugs = [
@@ -33,8 +36,8 @@ LessonResult provisionalLessonResult({
     duration: attempt.duration,
     newSignCount: signs.length,
     signs: signs,
-    streakExtended: false,
-    streakDays: streakDays,
+    streakExtended: !practisedToday,
+    streakDays: practisedToday ? streakDays : streakDays + 1,
     hearts: (heartsBefore - attempt.mistakes).clamp(0, GameRules.maxHearts),
     completedAt: attempt.completedAt,
   );
