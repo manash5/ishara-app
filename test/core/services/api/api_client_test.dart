@@ -104,12 +104,13 @@ void main() {
     expect(adapter.requests, hasLength(1));
   });
 
-  test('the provider attaches the mock adapter when USE_MOCK_API is on', () {
+  test('by default the provider talks to the real server (no mock adapter)',
+      () {
     final container = ProviderContainer();
     addTearDown(container.dispose);
     final dio = container.read(apiClientProvider).dio;
-    expect(ApiConfig.useMockApi, isTrue);
-    expect(dio.httpClientAdapter, isA<MockApiAdapter>());
-    expect(dio.options.baseUrl, ApiConfig.mockBaseUrl);
+    expect(ApiConfig.useMockApi, isFalse);
+    expect(dio.httpClientAdapter, isNot(isA<MockApiAdapter>()));
+    expect(dio.options.baseUrl, ApiConfig.realBaseUrl);
   });
 }

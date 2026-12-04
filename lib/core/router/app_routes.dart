@@ -6,6 +6,7 @@ import '../../features/auth/presentation/screens/forgot_password_screen.dart';
 import '../../features/auth/presentation/screens/log_in_screen.dart';
 import '../../features/auth/presentation/screens/sign_up_screen.dart';
 import '../../features/auth/presentation/screens/splash_screen.dart';
+import '../../features/auth/presentation/screens/verify_email_screen.dart';
 import '../../features/auth/presentation/screens/welcome_screen.dart';
 import '../../features/dictionary/presentation/screens/dictionary_screen.dart';
 import '../../features/dictionary/presentation/screens/sign_detail_screen.dart';
@@ -78,6 +79,19 @@ class ForgotPasswordRoute extends GoRouteData with $ForgotPasswordRoute {
   @override
   Widget build(BuildContext context, GoRouterState state) =>
       const ForgotPasswordScreen();
+}
+
+/// The emailed 6-digit code after sign-up (or a log-in with an unverified
+/// email). [email] is where the code went.
+@TypedGoRoute<VerifyEmailRoute>(path: '/verify-email')
+class VerifyEmailRoute extends GoRouteData with $VerifyEmailRoute {
+  const VerifyEmailRoute({required this.email});
+
+  final String email;
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      VerifyEmailScreen(email: email);
 }
 
 // ── Onboarding (06–09) ────────────────────────────────────────────────────

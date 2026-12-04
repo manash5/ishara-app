@@ -88,7 +88,7 @@ The signed-in learner, as returned by `GET /me` and inside a session (`user`).
 
 ### Session
 
-Returned by register, login, Google, refresh and reset-password.
+Returned by verify-email, login, Google, refresh and reset-password.
 
 | Field | Type | Notes |
 |---|---|---|
@@ -174,7 +174,9 @@ curriculum has no camera exercises.
 
 The API owns auth. Tokens live in the Android Keystore (`flutter_secure_storage`), never in Hive, prefs or logs.
 
-1. `POST /auth/register`, `/auth/login` or `/auth/google` returns a [Session](#session).
+1. `POST /auth/register` creates the account and emails a 6-digit code (no tokens); `POST /auth/verify-email` with
+   that code, `/auth/login` or `/auth/google` returns a [Session](#session). Sign-in calls send
+   `X-Device-Name: Ishara app (Android)`.
 2. Protected calls send the access token.
 3. On a 401 the app calls `POST /auth/refresh` **once**; concurrent 401s share that call. It then saves the new
    tokens and retries each request once. A failed refresh clears the tokens and signs the learner out.
@@ -185,9 +187,23 @@ Body: `{ email: string, password: string (min 8), displayName: string }`
 
 | Status | `data` / message | Fixture |
 |---|---|---|
-| 201 | Session (`user.onboardingDone: false`) · "Account created" | [`auth/register_201`](../assets/mock_api/auth/register_201.json) |
+| 201 | `{ verificationRequired: true, email }` · "Account created. Check your email for a 6-digit code." No tokens: the app opens Verify email. | [`auth/register_201`](../assets/mock_api/auth/register_201.json) |
 | 409 | "An account with this email already exists." | [`auth/register_409`](../assets/mock_api/auth/register_409.json) |
 | 400 | "Use at least 8 characters for your password." | [`auth/register_400`](../assets/mock_api/auth/register_400.json) |
+
+### `POST /auth/verify-email` · public
+
+Body: `{ email: string, code: string (6 digits) }`
+
+| Status | `data` / message | Fixture |
+|---|---|---|
+| 200 | Session (`user.onboardingDone: false`) · "Email verified" | [`auth/verify_email_200`](../assets/mock_api/auth/verify_email_200.json) |
+| 422 | "That code is invalid or has expired." | [`auth/verify_email_422`](../assets/mock_api/auth/verify_email_422.json) |
+
+### `POST /auth/resend-verification` · public
+
+Body: `{ email: string }` → `null`, always 200 (429 when rate-limited). The app allows one tap per 30 s.
+Fixture [`auth/resend_verification_200`](../assets/mock_api/auth/resend_verification_200.json).
 
 ### `POST /auth/login` · public
 
@@ -197,6 +213,10 @@ Body: `{ email: string, password: string }`
 |---|---|---|
 | 200 | Session · "Signed in" | [`auth/login_200`](../assets/mock_api/auth/login_200.json) |
 | 401 | "Wrong email or password." (never says which) | [`auth/login_401`](../assets/mock_api/auth/login_401.json) |
+| 403 | `code: "EMAIL_NOT_VERIFIED"`: a new code is emailed; the app opens Verify email | [`auth/login_403_unverified`](../assets/mock_api/auth/login_403_unverified.json) |
+| 403 | `code: "ACCOUNT_SUSPENDED"`: the app shows the suspended message | [`auth/login_403_suspended`](../assets/mock_api/auth/login_403_suspended.json) |
+
+Any auth call can return 429 "Too many attempts. Wait a minute and try again." (`RateLimitedFailure`).
 
 ### `POST /auth/google` · public
 
@@ -403,6 +423,8 @@ checks this and that each fixture is a valid envelope.
 | Endpoint | Value | Result |
 |---|---|---|
 | `POST /auth/login` | email `wrong@ishara.test` | 401 (any other email + password logs in) |
+| `POST /auth/login` | email `unverified@ishara.test` / `suspended@ishara.test` | 403 `EMAIL_NOT_VERIFIED` / `ACCOUNT_SUSPENDED` |
+| `POST /auth/verify-email` | code `000000` | 422 |
 | `POST /auth/register` | email `taken@ishara.test` | 409 |
 | `POST /auth/register` | password shorter than 8 characters | 400 |
 | `POST /auth/google` | idToken `invalid` | 401 |
@@ -415,9 +437,11 @@ checks this and that each fixture is a valid envelope.
 - `/complete` and `/progress/sync` remember each `clientEventId` (replay → duplicate).
 - `/signs/:slug` serves the full Namaste fixture. Other known slugs are built from their list entry, and unknown
   slugs get `get_404`.
-- `--dart-define=REAL_API=true` (set in `env/dev.json`) forwards every call except `/auth/*` to the real backend
-  (`API_BASE_URL`, default `http://10.0.2.2:4000/api/v1`), which serves one demo learner until auth exists; log-in
-  and tokens stay mocked. Simulations (offline, 404, 500) still apply.
+- The mock is **off by default** (`USE_MOCK_API=false`): the app uses the real backend (`API_BASE_URL`, default
+  `http://10.0.2.2:4000/api/v1`) for everything, auth included.
+- `USE_MOCK_API=true` + `REAL_API=true` forwards every call except `/auth/*` to the real backend; log-in and tokens
+  stay mocked, so the backend must run in `AUTH_MODE=dev` (one shared demo learner). Simulations (offline, 404,
+  500) still apply.
 - The leaderboard's `endsAt` is set to now + 3 d 14 h.
 - `PUT /me` echoes the changed fields.
 

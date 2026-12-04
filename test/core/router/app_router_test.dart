@@ -4,6 +4,7 @@ import 'package:ishara_app/core/router/app_routes.dart';
 import 'package:ishara_app/features/auth/presentation/providers/session_provider.dart';
 import 'package:ishara_app/features/auth/presentation/screens/forgot_password_screen.dart';
 import 'package:ishara_app/features/auth/presentation/screens/log_in_screen.dart';
+import 'package:ishara_app/features/auth/presentation/screens/verify_email_screen.dart';
 import 'package:ishara_app/features/auth/presentation/screens/sign_up_screen.dart';
 import 'package:ishara_app/features/auth/presentation/screens/splash_screen.dart';
 import 'package:ishara_app/features/auth/presentation/screens/welcome_screen.dart';
@@ -134,6 +135,9 @@ void main() {
       tester,
       find.widgetWithText(IsharaButton, 'Create account'),
     );
+    expect(find.byType(VerifyEmailScreen), findsOneWidget);
+    await tester.enterText(field('Verification code'), '123456');
+    await tapAndSettle(tester, find.widgetWithText(IsharaButton, 'Verify'));
     expect(find.byType(DailyGoalScreen), findsOneWidget);
     await tapAndSettle(tester, find.text('Continue'));
     expect(find.byType(DominantHandScreen), findsOneWidget);

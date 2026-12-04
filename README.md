@@ -9,9 +9,10 @@ and the app checks your handshape and movement on your phone.
 The app is made first for **Deaf and hard-of-hearing learners**, and it never uses sound. All feedback is visual,
 with optional haptics.
 
-> **Status:** in active development. The app runs against a built-in mock API. The real backend
-> (the sister repo `ishara-systems`) is still being built. Sign descriptions are
-> placeholders until they are checked against the NDFN NSL dictionary.
+> **Status:** in active development. The app runs against the real backend (the sister repo
+> `ishara-systems`): sign-up with an emailed code, sessions, lessons and progress. A built-in mock API is still
+> available for UI work. Sign descriptions are placeholders until they are checked against the NDFN NSL
+> dictionary.
 
 ---
 
@@ -101,11 +102,12 @@ All config is passed with `--dart-define` and read only in `lib/core/config/`. T
 
 | Key | Default | Meaning |
 | --- | --- | --- |
-| `USE_MOCK_API` | `true` | Serve `assets/mock_api/` fixtures instead of calling a server |
-| `API_BASE_URL` | `http://10.0.2.2:8088/api/v1` | Backend URL (`10.0.2.2` is the host machine from the Android emulator) |
+| `USE_MOCK_API` | `false` | Serve `assets/mock_api/` fixtures instead of calling a server |
+| `REAL_API` | `false` | With the mock on, forward everything but `/auth/*` to the backend (needs `AUTH_MODE=dev`) |
+| `API_BASE_URL` | `http://10.0.2.2:4000/api/v1` | Backend URL (`10.0.2.2` is the host machine from the Android emulator) |
 | `GOOGLE_WEB_CLIENT_ID` | empty | OAuth web client ID for Google sign-in |
 
-With the mock API, any email and password log in. The test cases are listed in
+With the mock API on, any email and password log in. The test cases are listed in
 [`docs/api-contract.md`](docs/api-contract.md); for example, `wrong@ishara.test` returns a 401.
 
 ### Useful commands

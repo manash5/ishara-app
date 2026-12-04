@@ -11,6 +11,12 @@ sealed class Failure implements Exception {
   factory Failure.fromException(AppException exception) => switch (exception) {
     NetworkException() => const NetworkFailure(),
     UnauthorizedException() => const UnauthorizedFailure(),
+    ForbiddenException(code: 'EMAIL_NOT_VERIFIED') =>
+      const EmailNotVerifiedFailure(),
+    ForbiddenException(code: 'ACCOUNT_SUSPENDED') =>
+      const AccountSuspendedFailure(),
+    ForbiddenException(:final message) => ForbiddenFailure(message),
+    RateLimitedException() => const RateLimitedFailure(),
     NotFoundException() => const NotFoundFailure(),
     ConflictException() => const ConflictFailure(),
     ValidationException(:final message) => ValidationFailure(message),
@@ -34,6 +40,40 @@ final class UnauthorizedFailure extends Failure {
   const UnauthorizedFailure();
   @override
   String get message => 'Your session has ended. Please log in again.';
+}
+
+/// 403 `EMAIL_NOT_VERIFIED`: the account exists but its email isn't
+/// verified yet (the API has emailed a new code).
+final class EmailNotVerifiedFailure extends Failure {
+  const EmailNotVerifiedFailure();
+  @override
+  String get message => 'Verify your email first. We’ve sent you a new code.';
+}
+
+/// 403 `ACCOUNT_SUSPENDED`.
+final class AccountSuspendedFailure extends Failure {
+  const AccountSuspendedFailure();
+  @override
+  String get message =>
+      'This account is suspended. Contact the Ishara team if you think '
+      'this is a mistake.';
+}
+
+/// Any other 403.
+final class ForbiddenFailure extends Failure {
+  const ForbiddenFailure([String? message]) : _message = message;
+  final String? _message;
+  @override
+  String get message => (_message == null || _message.isEmpty)
+      ? 'You can’t do that.'
+      : _message;
+}
+
+/// 429.
+final class RateLimitedFailure extends Failure {
+  const RateLimitedFailure();
+  @override
+  String get message => 'Too many attempts. Wait a minute and try again.';
 }
 
 final class NotFoundFailure extends Failure {

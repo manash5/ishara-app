@@ -5,6 +5,8 @@ class ApiEndpoints {
 
   // =========== Auth Endpoints ===========
   static const String userRegister = '/auth/register';
+  static const String verifyEmail = '/auth/verify-email';
+  static const String resendVerification = '/auth/resend-verification';
   static const String userLogin = '/auth/login';
   static const String googleLogin = '/auth/google';
   static const String refreshToken = '/auth/refresh';

@@ -157,7 +157,7 @@ final class LogInFormProvider
   }
 }
 
-String _$logInFormHash() => r'56bf0a8476b3ad5d9ffbf8a148ce505b6a83a7df';
+String _$logInFormHash() => r'3b2289a5a4a44c9df07193993d9213e9517b37c4';
 
 /// Figma "04 Log in": email + password or Google.
 
@@ -215,7 +215,7 @@ final class SignUpFormProvider
   }
 }
 
-String _$signUpFormHash() => r'1f27daaf0d7462933aa7bb0948f4c22c38a0bef8';
+String _$signUpFormHash() => r'10393f5b07de7559223e9b9088eb91285bf4f20f';
 
 /// Figma "03 Sign up": name, email, password or Google.
 
@@ -282,6 +282,61 @@ abstract class _$PasswordResetForm extends $Notifier<PasswordResetState> {
             as $ClassProviderElement<
               AnyNotifier<PasswordResetState, PasswordResetState>,
               PasswordResetState,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}
+
+@ProviderFor(EmailVerificationForm)
+final emailVerificationFormProvider = EmailVerificationFormProvider._();
+
+final class EmailVerificationFormProvider
+    extends $NotifierProvider<EmailVerificationForm, EmailVerificationState> {
+  EmailVerificationFormProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'emailVerificationFormProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$emailVerificationFormHash();
+
+  @$internal
+  @override
+  EmailVerificationForm create() => EmailVerificationForm();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(EmailVerificationState value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<EmailVerificationState>(value),
+    );
+  }
+}
+
+String _$emailVerificationFormHash() =>
+    r'e49ea238f98a962b3dcb0a94065a643010cce21e';
+
+abstract class _$EmailVerificationForm
+    extends $Notifier<EmailVerificationState> {
+  EmailVerificationState build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref =
+        this.ref as $Ref<EmailVerificationState, EmailVerificationState>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<EmailVerificationState, EmailVerificationState>,
+              EmailVerificationState,
               Object?,
               Object?
             >;

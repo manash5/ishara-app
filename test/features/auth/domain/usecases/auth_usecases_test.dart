@@ -4,15 +4,18 @@ import 'package:ishara_app/core/error/result.dart';
 import 'package:ishara_app/features/auth/data/models/auth_session_dto.dart';
 import 'package:ishara_app/features/auth/domain/entities/auth_session.dart';
 import 'package:ishara_app/features/auth/domain/entities/auth_status.dart';
+import 'package:ishara_app/features/auth/domain/entities/pending_verification.dart';
 import 'package:ishara_app/features/auth/domain/repositories/auth_repository.dart';
 import 'package:ishara_app/features/auth/domain/usecases/clear_session.dart';
 import 'package:ishara_app/features/auth/domain/usecases/log_in.dart';
 import 'package:ishara_app/features/auth/domain/usecases/log_out.dart';
 import 'package:ishara_app/features/auth/domain/usecases/register.dart';
 import 'package:ishara_app/features/auth/domain/usecases/request_password_reset.dart';
+import 'package:ishara_app/features/auth/domain/usecases/resend_verification.dart';
 import 'package:ishara_app/features/auth/domain/usecases/reset_password.dart';
 import 'package:ishara_app/features/auth/domain/usecases/restore_session.dart';
 import 'package:ishara_app/features/auth/domain/usecases/sign_in_with_google.dart';
+import 'package:ishara_app/features/auth/domain/usecases/verify_email.dart';
 import 'package:ishara_app/features/auth/domain/usecases/watch_auth_status.dart';
 import 'package:mocktail/mocktail.dart';
 
@@ -35,13 +38,15 @@ void main() {
         password: any(named: 'password'),
         displayName: any(named: 'displayName'),
       ),
-    ).thenAnswer((_) async => Ok(session));
+    ).thenAnswer(
+      (_) async => const Ok(PendingVerification(email: 'a@ishara.test')),
+    );
     final result = await Register(repo)(
       displayName: ' Asha ',
       email: ' a@ishara.test ',
       password: ' pw ',
     );
-    expect(result.valueOrNull, session);
+    expect(result.valueOrNull, const PendingVerification(email: 'a@ishara.test'));
     verify(
       () => repo.register(
         email: 'a@ishara.test',
@@ -49,6 +54,33 @@ void main() {
         displayName: 'Asha',
       ),
     ).called(1);
+  });
+
+  test('VerifyEmail checks the code format before calling the API', () async {
+    final bad = await VerifyEmail(repo)(email: 'a@b.c', code: '12');
+    expect((bad as Err).failure, isA<ValidationFailure>());
+    verifyNever(
+      () => repo.verifyEmail(
+        email: any(named: 'email'),
+        code: any(named: 'code'),
+      ),
+    );
+    when(
+      () => repo.verifyEmail(
+        email: any(named: 'email'),
+        code: any(named: 'code'),
+      ),
+    ).thenAnswer((_) async => Ok(session));
+    final ok = await VerifyEmail(repo)(email: ' a@b.c ', code: ' 123456 ');
+    expect(ok.valueOrNull, session);
+    verify(() => repo.verifyEmail(email: 'a@b.c', code: '123456')).called(1);
+  });
+
+  test('ResendVerification trims the email', () async {
+    when(() => repo.resendVerification(any()))
+        .thenAnswer((_) async => const Ok(null));
+    await ResendVerification(repo)(' a@b.c ');
+    verify(() => repo.resendVerification('a@b.c')).called(1);
   });
 
   test('LogIn trims the email and passes failures through', () async {

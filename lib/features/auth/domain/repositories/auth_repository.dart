@@ -2,17 +2,28 @@ import '../../../../core/error/result.dart';
 import '../../../profile/domain/entities/user_profile.dart';
 import '../entities/auth_session.dart';
 import '../entities/auth_status.dart';
+import '../entities/pending_verification.dart';
 
-/// Auth over the REST API (`/auth/*`). A successful sign-in (register, log
-/// in, Google, password reset) stores the tokens securely and caches the
+/// Auth over the REST API (`/auth/*`). A successful sign-in (verify email,
+/// log in, Google, password reset) stores the tokens securely and caches the
 /// session's user as the profile.
 abstract interface class AuthRepository {
-  /// `POST /auth/register`.
-  Future<Result<AuthSession>> register({
+  /// `POST /auth/register`: creates the account and emails a 6-digit code.
+  /// Nobody is signed in until [verifyEmail].
+  Future<Result<PendingVerification>> register({
     required String email,
     required String password,
     required String displayName,
   });
+
+  /// `POST /auth/verify-email`; signs the learner in on success.
+  Future<Result<AuthSession>> verifyEmail({
+    required String email,
+    required String code,
+  });
+
+  /// `POST /auth/resend-verification`: emails another code.
+  Future<Result<void>> resendVerification(String email);
 
   /// `POST /auth/login`.
   Future<Result<AuthSession>> logIn({

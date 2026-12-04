@@ -1,0 +1,6 @@
+{
+  "status": 200,
+  "success": true,
+  "message": "If that account needs verifying, we’ve sent a new code.",
+  "data": null
+}

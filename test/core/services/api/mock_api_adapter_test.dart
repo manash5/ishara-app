@@ -97,7 +97,7 @@ void main() {
       });
     });
 
-    test('register succeeds with 201 and a new learner', () async {
+    test('register succeeds with 201 and asks for the email code', () async {
       final response = await client.post(
         ApiEndpoints.userRegister,
         data: {
@@ -107,7 +107,8 @@ void main() {
         },
       );
       expect(response.statusCode, 201);
-      expect(data(response.data)['user']['onboardingDone'], isFalse);
+      expect(data(response.data)['verificationRequired'], isTrue);
+      expect(data(response.data), isNot(contains('accessToken')));
     });
 
     test('validation errors carry the server message', () async {

@@ -15,7 +15,8 @@ import '../../../../core/connectivity/is_online.dart';
 ///
 /// "Log in" and Google call the auth use cases through [logInFormProvider];
 /// on success the session signs in and the router redirect moves on. Errors
-/// (e.g. "Wrong email or password.") show under the password field.
+/// (e.g. "Wrong email or password.") show under the password field. An
+/// unverified email (403 `EMAIL_NOT_VERIFIED`) opens the verify screen.
 class LogInScreen extends ConsumerStatefulWidget {
   const LogInScreen({super.key});
 
@@ -48,6 +49,11 @@ class _LogInScreenState extends ConsumerState<LogInScreen> {
   @override
   Widget build(BuildContext context) {
     final form = ref.watch(logInFormProvider);
+    ref.listen(logInFormProvider.select((f) => f.verifyEmail), (_, email) {
+      if (email == null) return;
+      ref.read(logInFormProvider.notifier).verifyHandled();
+      VerifyEmailRoute(email: email).push<void>(context);
+    });
     // Auth needs a connection.
     final offline = ref.watch(isOnlineProvider).value == false;
     return AuthFormScaffold(

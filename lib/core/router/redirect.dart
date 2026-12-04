@@ -11,7 +11,13 @@ abstract final class RedirectPaths {
   static const gallery = '/gallery';
 
   /// Reachable without a session.
-  static const auth = {welcome, '/sign-up', '/log-in', '/forgot-password'};
+  static const auth = {
+    welcome,
+    '/sign-up',
+    '/log-in',
+    '/forgot-password',
+    '/verify-email',
+  };
 }
 
 /// router.md redirect order: no session → /welcome; onboarding incomplete →

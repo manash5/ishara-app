@@ -97,7 +97,7 @@ void main() {
     test('session', () {
       for (final name in [
         'auth/login_200',
-        'auth/register_201',
+        'auth/verify_email_200',
         'auth/google_200',
         'auth/refresh_200',
         'auth/reset_password_200',

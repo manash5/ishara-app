@@ -13,9 +13,10 @@ import '../../../../core/connectivity/is_online.dart';
 
 /// Figma "03 Sign up" (7:107).
 ///
-/// "Create account" registers through [signUpFormProvider]; the new session
-/// has onboarding to do, so the router redirect moves on to onboarding. A
-/// taken email shows under Email, other errors under Password.
+/// "Create account" registers through [signUpFormProvider]; the API emails a
+/// 6-digit code, so the verify screen opens next (no session until then). A
+/// taken email shows under Email, other errors under Password. Google signs
+/// straight in (Google has verified the email).
 class SignUpScreen extends ConsumerStatefulWidget {
   const SignUpScreen({super.key});
 
@@ -54,6 +55,11 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
   @override
   Widget build(BuildContext context) {
     final form = ref.watch(signUpFormProvider);
+    ref.listen(signUpFormProvider.select((f) => f.verifyEmail), (_, email) {
+      if (email == null) return;
+      ref.read(signUpFormProvider.notifier).verifyHandled();
+      VerifyEmailRoute(email: email).push<void>(context);
+    });
     // Auth needs a connection.
     final offline = ref.watch(isOnlineProvider).value == false;
     return AuthFormScaffold(

@@ -1,0 +1,6 @@
+{
+  "status": 403,
+  "success": false,
+  "message": "This account is suspended.",
+  "code": "ACCOUNT_SUSPENDED"
+}

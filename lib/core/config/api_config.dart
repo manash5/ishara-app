@@ -1,22 +1,23 @@
 /// REST API settings from `--dart-define-from-file=env/dev.json` (see
 /// `env/example.json`). Paths live in `ApiEndpoints`.
 abstract final class ApiConfig {
-  /// Serve `assets/mock_api/` fixtures instead of calling a server.
+  /// Serve `assets/mock_api/` fixtures instead of calling a server. **Off by
+  /// default**: a plain `flutter run` uses the real backend ([realBaseUrl])
+  /// with real sign-up, email codes and sessions. Turn it on for UI work
+  /// without a backend.
   static const bool useMockApi = bool.fromEnvironment(
     'USE_MOCK_API',
-    defaultValue: true,
+    defaultValue: false,
   );
 
   /// With the mock API on, send every call except `/auth/*` to the real
-  /// server ([realBaseUrl]): the backend serves the learner (a demo learner
-  /// until auth exists) and the sign media, while log-in and sign-up stay
-  /// mocked. **On by default**, so a plain `flutter run` (or Android
-  /// Studio's Run button) uses the local backend; pass `REAL_API=false` for
-  /// the old all-fixtures mode. Tests never use it: they inject their own
-  /// mock client.
+  /// server ([realBaseUrl]) while log-in and sign-up stay mocked. The mock
+  /// tokens only work against a backend in `AUTH_MODE=dev` (one shared demo
+  /// learner). Ignored when [useMockApi] is off. Tests never use it: they
+  /// inject their own mock client.
   static const bool realApi = bool.fromEnvironment(
     'REAL_API',
-    defaultValue: true,
+    defaultValue: false,
   );
 
   static const String _configuredBaseUrl = String.fromEnvironment(

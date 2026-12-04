@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ishara_app/core/error/app_exception.dart';
+import 'package:ishara_app/core/error/failure.dart';
 import 'package:ishara_app/core/services/api/api_exception_mapper.dart';
 
 void main() {
@@ -76,5 +77,36 @@ void main() {
       ),
       isA<CacheException>(),
     );
+  });
+
+  test('403 keeps the API code and message; 429 is rate-limited', () {
+    final e = mapDioException(
+      withStatus(403, {
+        'status': 403,
+        'success': false,
+        'message': 'Verify your email first.',
+        'code': 'EMAIL_NOT_VERIFIED',
+      }),
+    );
+    expect(
+      e,
+      isA<ForbiddenException>()
+          .having((e) => e.code, 'code', 'EMAIL_NOT_VERIFIED')
+          .having((e) => e.message, 'message', 'Verify your email first.'),
+    );
+    expect(Failure.fromException(e), isA<EmailNotVerifiedFailure>());
+    expect(
+      Failure.fromException(
+        const ForbiddenException(code: 'ACCOUNT_SUSPENDED'),
+      ),
+      isA<AccountSuspendedFailure>(),
+    );
+    expect(
+      Failure.fromException(const ForbiddenException(message: 'Nope.')).message,
+      'Nope.',
+    );
+    final limited = mapDioException(withStatus(429, null));
+    expect(limited, isA<RateLimitedException>());
+    expect(Failure.fromException(limited), isA<RateLimitedFailure>());
   });
 }

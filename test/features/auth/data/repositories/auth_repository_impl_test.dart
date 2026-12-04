@@ -13,6 +13,8 @@ import 'package:ishara_app/features/auth/domain/services/google_id_token_provide
 import 'package:ishara_app/features/profile/data/datasources/profile_local_data_source.dart';
 import 'package:ishara_app/features/profile/data/datasources/profile_remote_data_source.dart';
 import 'package:ishara_app/features/profile/data/models/user_profile_dto.dart';
+import 'package:ishara_app/features/auth/data/models/register_result_dto.dart';
+import 'package:ishara_app/features/auth/domain/entities/pending_verification.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../../../helpers/mock_api.dart';
@@ -122,12 +124,31 @@ void main() {
     });
   });
 
-  test('register, reset password store the session too', () async {
+  test('register stores no tokens: the email needs its code first', () async {
     when(
       () => remote.register(
         email: any(named: 'email'),
         password: any(named: 'password'),
         displayName: any(named: 'displayName'),
+      ),
+    ).thenAnswer(
+      (_) async =>
+          const RegisterResultDto(verificationRequired: true, email: 'a@b.c'),
+    );
+    final result = await repo.register(
+      email: 'a@b.c',
+      password: 'b',
+      displayName: 'c',
+    );
+    expect(result.valueOrNull, const PendingVerification(email: 'a@b.c'));
+    expect(await tokens.read(), isNull);
+  });
+
+  test('verify email, reset password store the session', () async {
+    when(
+      () => remote.verifyEmail(
+        email: any(named: 'email'),
+        code: any(named: 'code'),
       ),
     ).thenAnswer((_) async => session);
     when(
@@ -139,9 +160,10 @@ void main() {
     ).thenAnswer((_) async => session);
 
     expect(
-      (await repo.register(email: 'a', password: 'b', displayName: 'c')).isOk,
+      (await repo.verifyEmail(email: 'a', code: '123456')).isOk,
       isTrue,
     );
+    expect(await tokens.read(), isNotNull);
     await tokens.clear();
     expect(
       (await repo.resetPassword(

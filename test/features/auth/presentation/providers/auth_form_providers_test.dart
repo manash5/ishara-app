@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ishara_app/core/error/failure.dart';
+import 'package:ishara_app/core/services/api/mock_api_adapter.dart';
 import 'package:ishara_app/core/services/api/mock_api_settings.dart';
 import 'package:ishara_app/features/auth/data/datasources/google_id_token_source.dart';
 import 'package:ishara_app/features/auth/presentation/providers/auth_form_providers.dart';
@@ -96,7 +98,7 @@ void main() {
   });
 
   group('SignUpForm', () {
-    test('registers: signed in with onboarding to do', () async {
+    test('registers: not signed in yet, the email needs its code', () async {
       final env = AuthTestEnv();
       final c = keep(env, signUpFormProvider);
       await c
@@ -106,10 +108,10 @@ void main() {
             email: 'new@ishara.test',
             password: 'password1',
           );
-      expect(c.read(sessionProvider).flags, (
-        loggedIn: true,
-        onboardingDone: false,
-      ));
+      expect(c.read(signUpFormProvider).verifyEmail, 'new.learner@ishara.test');
+      expect(c.read(sessionProvider).loggedIn, isFalse);
+      c.read(signUpFormProvider.notifier).verifyHandled();
+      expect(c.read(signUpFormProvider).verifyEmail, isNull);
     });
 
     test('taken@ishara.test → email error', () async {
@@ -221,5 +223,67 @@ void main() {
     expect(c.read(provider), isFalse);
     c.read(provider.notifier).toggle();
     expect(c.read(provider), isTrue);
+  });
+
+  group('LogInForm 403s', () {
+    test('EMAIL_NOT_VERIFIED opens the verify screen for that email', () async {
+      final env = AuthTestEnv();
+      final c = keep(env, logInFormProvider);
+      await c
+          .read(logInFormProvider.notifier)
+          .logIn(email: ' ${MockApiAdapter.unverifiedEmail} ', password: 'pw');
+      final state = c.read(logInFormProvider);
+      expect(state.verifyEmail, MockApiAdapter.unverifiedEmail);
+      expect(state.error, isNull);
+      expect(c.read(sessionProvider).loggedIn, isFalse);
+    });
+
+    test('ACCOUNT_SUSPENDED shows the suspended message', () async {
+      final env = AuthTestEnv();
+      final c = keep(env, logInFormProvider);
+      await c
+          .read(logInFormProvider.notifier)
+          .logIn(email: MockApiAdapter.suspendedEmail, password: 'pw');
+      expect(
+        c.read(logInFormProvider).error,
+        const AccountSuspendedFailure().message,
+      );
+    });
+  });
+
+  group('EmailVerificationForm', () {
+    test('a wrong code shows under the code field', () async {
+      final env = AuthTestEnv();
+      final c = keep(env, emailVerificationFormProvider);
+      await c
+          .read(emailVerificationFormProvider.notifier)
+          .verify(email: 'a@ishara.test', code: MockApiAdapter.invalidResetCode);
+      expect(
+        c.read(emailVerificationFormProvider).form.errorFor(AuthField.code),
+        'That code is invalid or has expired.',
+      );
+      expect(c.read(sessionProvider).loggedIn, isFalse);
+    });
+
+    test('the right code signs in with onboarding to do', () async {
+      final env = AuthTestEnv();
+      final c = keep(env, emailVerificationFormProvider);
+      await c
+          .read(emailVerificationFormProvider.notifier)
+          .verify(email: 'a@ishara.test', code: '123456');
+      expect(c.read(sessionProvider).flags, (
+        loggedIn: true,
+        onboardingDone: false,
+      ));
+    });
+
+    test('resend confirms a new code was sent', () async {
+      final env = AuthTestEnv();
+      final c = keep(env, emailVerificationFormProvider);
+      await c
+          .read(emailVerificationFormProvider.notifier)
+          .resend('a@ishara.test');
+      expect(c.read(emailVerificationFormProvider).resent, isTrue);
+    });
   });
 }

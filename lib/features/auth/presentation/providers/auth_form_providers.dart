@@ -8,8 +8,10 @@ import '../../domain/entities/auth_session.dart';
 import '../../domain/usecases/log_in.dart';
 import '../../domain/usecases/register.dart';
 import '../../domain/usecases/request_password_reset.dart';
+import '../../domain/usecases/resend_verification.dart';
 import '../../domain/usecases/reset_password.dart';
 import '../../domain/usecases/sign_in_with_google.dart';
+import '../../domain/usecases/verify_email.dart';
 import 'session_provider.dart';
 
 part 'auth_form_providers.g.dart';
@@ -32,14 +34,24 @@ class PasswordVisible extends _$PasswordVisible {
 enum AuthField { email, password, code }
 
 /// What a form is waiting for.
-enum AuthSubmit { email, google, sendCode, reset }
+enum AuthSubmit { email, google, sendCode, reset, verify }
 
 /// A form's request state: what is running and the error to show.
 @immutable
 class AuthFormState {
-  const AuthFormState({this.pending, this.error, this.errorField});
+  const AuthFormState({
+    this.pending,
+    this.error,
+    this.errorField,
+    this.verifyEmail,
+  });
 
   final AuthSubmit? pending;
+
+  /// Set when the email needs its 6-digit code first (after sign-up, or a
+  /// log-in answered 403 `EMAIL_NOT_VERIFIED`): the screen opens the verify
+  /// screen for this address.
+  final String? verifyEmail;
 
   /// User-safe text (never raw exception text).
   final String? error;
@@ -96,7 +108,12 @@ class LogInForm extends _$LogInForm {
           password: password,
         ),
         (f) => f is UnauthorizedFailure ? wrongCredentialsMessage : f.message,
+        // 403 EMAIL_NOT_VERIFIED: the API has emailed a new code.
+        unverifiedEmail: email.trim(),
       );
+
+  /// The verify screen was opened for [AuthFormState.verifyEmail].
+  void verifyHandled() => state = const AuthFormState();
 
   Future<void> google() => _submit(
     AuthSubmit.google,
@@ -107,17 +124,25 @@ class LogInForm extends _$LogInForm {
   Future<void> _submit(
     AuthSubmit kind,
     Future<Result<AuthSession?>> Function() action,
-    String Function(Failure) message,
-  ) async {
+    String Function(Failure) message, {
+    String? unverifiedEmail,
+  }) async {
     if (state.busy) return;
     state = AuthFormState(pending: kind);
+    var unverified = false;
     final next = await _authenticate(
       ref,
       action,
-      message: message,
+      message: (f) {
+        unverified = f is EmailNotVerifiedFailure;
+        return message(f);
+      },
       field: (_) => AuthField.password,
     );
-    if (ref.mounted) state = next;
+    if (!ref.mounted) return;
+    state = unverified && unverifiedEmail != null
+        ? AuthFormState(verifyEmail: unverifiedEmail)
+        : next;
   }
 }
 
@@ -127,19 +152,34 @@ class SignUpForm extends _$SignUpForm {
   @override
   AuthFormState build() => const AuthFormState();
 
+  /// Creates the account; on success [AuthFormState.verifyEmail] is set and
+  /// the screen opens the verify screen (no session yet).
   Future<void> register({
     required String displayName,
     required String email,
     required String password,
-  }) => _submit(
-    AuthSubmit.email,
-    () => Register(ref.read(authRepositoryProvider))(
+  }) async {
+    if (state.busy) return;
+    state = const AuthFormState(pending: AuthSubmit.email);
+    final result = await Register(ref.read(authRepositoryProvider))(
       displayName: displayName,
       email: email,
       password: password,
-    ),
-    (f) => f is ConflictFailure ? emailTakenMessage : f.message,
-  );
+    );
+    if (!ref.mounted) return;
+    state = switch (result) {
+      Ok(:final value) => AuthFormState(verifyEmail: value.email),
+      Err(:final failure) => AuthFormState(
+        error: failure is ConflictFailure ? emailTakenMessage : failure.message,
+        errorField: failure is ConflictFailure
+            ? AuthField.email
+            : AuthField.password,
+      ),
+    };
+  }
+
+  /// The verify screen was opened for [AuthFormState.verifyEmail].
+  void verifyHandled() => state = const AuthFormState();
 
   Future<void> google() => _submit(
     AuthSubmit.google,
@@ -239,4 +279,60 @@ class PasswordResetForm extends _$PasswordResetForm {
 
   static bool _isAboutCode(String message) =>
       message.toLowerCase().contains('code');
+}
+
+/// The verify-email screen: the emailed 6-digit code signs the learner in;
+/// "Resend code" emails another ([resent] confirms it).
+@immutable
+class EmailVerificationState {
+  const EmailVerificationState({
+    this.form = const AuthFormState(),
+    this.resent = false,
+  });
+
+  final AuthFormState form;
+
+  /// A new code was sent (shows a notice).
+  final bool resent;
+}
+
+@riverpod
+class EmailVerificationForm extends _$EmailVerificationForm {
+  @override
+  EmailVerificationState build() => const EmailVerificationState();
+
+  /// On success the session signs in and the router moves on to onboarding.
+  Future<void> verify({required String email, required String code}) async {
+    if (state.form.busy) return;
+    state = const EmailVerificationState(
+      form: AuthFormState(pending: AuthSubmit.verify),
+    );
+    final next = await _authenticate(
+      ref,
+      () => VerifyEmail(ref.read(authRepositoryProvider))(
+        email: email,
+        code: code,
+      ),
+      message: (f) => f.message,
+      field: (_) => AuthField.code,
+    );
+    if (ref.mounted) state = EmailVerificationState(form: next);
+  }
+
+  Future<void> resend(String email) async {
+    if (state.form.busy) return;
+    state = const EmailVerificationState(
+      form: AuthFormState(pending: AuthSubmit.sendCode),
+    );
+    final result = await ResendVerification(
+      ref.read(authRepositoryProvider),
+    )(email);
+    if (!ref.mounted) return;
+    state = switch (result) {
+      Ok() => const EmailVerificationState(resent: true),
+      Err(:final failure) => EmailVerificationState(
+        form: AuthFormState(error: failure.message, errorField: AuthField.code),
+      ),
+    };
+  }
 }

@@ -1,0 +1,6 @@
+{
+  "status": 403,
+  "success": false,
+  "message": "Verify your email first. We’ve sent you a new code.",
+  "code": "EMAIL_NOT_VERIFIED"
+}

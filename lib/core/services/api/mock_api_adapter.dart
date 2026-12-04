@@ -100,6 +100,8 @@ class MockApiAdapter implements HttpClientAdapter {
   static const invalidGoogleToken = 'invalid';
   static const expiredRefreshToken = 'expired';
   static const invalidResetCode = '000000';
+  static const unverifiedEmail = 'unverified@ishara.test';
+  static const suspendedEmail = 'suspended@ishara.test';
   static const minPasswordLength = 8;
 
   /// How long a mock access token lives.
@@ -149,11 +151,32 @@ class MockApiAdapter implements HttpClientAdapter {
     ),
     MockRoute(
       'POST',
-      ApiEndpoints.userLogin,
-      ['auth/login_200', 'auth/login_401'],
+      ApiEndpoints.verifyEmail,
+      ['auth/verify_email_200', 'auth/verify_email_422'],
       (r) => MockReply(
-        r.body['email'] == wrongEmail ? 'auth/login_401' : 'auth/login_200',
+        r.body['code'] == invalidResetCode
+            ? 'auth/verify_email_422'
+            : 'auth/verify_email_200',
       ),
+    ),
+    const MockRoute('POST', ApiEndpoints.resendVerification, [
+      'auth/resend_verification_200',
+    ]),
+    MockRoute(
+      'POST',
+      ApiEndpoints.userLogin,
+      [
+        'auth/login_200',
+        'auth/login_401',
+        'auth/login_403_unverified',
+        'auth/login_403_suspended',
+      ],
+      (r) => MockReply(switch (r.body['email']) {
+        wrongEmail => 'auth/login_401',
+        unverifiedEmail => 'auth/login_403_unverified',
+        suspendedEmail => 'auth/login_403_suspended',
+        _ => 'auth/login_200',
+      }),
     ),
     MockRoute(
       'POST',

@@ -14,6 +14,19 @@ final class UnauthorizedException extends AppException {
   const UnauthorizedException();
 }
 
+/// 403. [code] is the API's machine-readable reason (`EMAIL_NOT_VERIFIED`,
+/// `ACCOUNT_SUSPENDED`…); [message] comes from the envelope.
+final class ForbiddenException extends AppException {
+  const ForbiddenException({this.code, this.message});
+  final String? code;
+  final String? message;
+}
+
+/// 429: too many attempts.
+final class RateLimitedException extends AppException {
+  const RateLimitedException();
+}
+
 /// 404.
 final class NotFoundException extends AppException {
   const NotFoundException();

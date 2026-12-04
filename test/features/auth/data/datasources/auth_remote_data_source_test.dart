@@ -47,13 +47,51 @@ void main() {
     );
   });
 
-  test('register creates an account with onboarding to do', () async {
-    final s = await remote.register(
+  test('register returns the email to verify, no tokens', () async {
+    final r = await remote.register(
       email: 'x@ishara.test',
       password: 'password1',
       displayName: 'X',
     );
+    expect(r.verificationRequired, isTrue);
+    expect(r.email, 'new.learner@ishara.test');
+  });
+
+  test('verify email: 000000 → 422, else a session with onboarding to do',
+      () async {
+    await expectLater(
+      remote.verifyEmail(
+        email: 'x@ishara.test',
+        code: MockApiAdapter.invalidResetCode,
+      ),
+      throwsA(isA<ValidationException>()),
+    );
+    final s = await remote.verifyEmail(email: 'x@ishara.test', code: '123456');
     expect(s.user.onboardingDone, isFalse);
+    await remote.resendVerification('x@ishara.test');
+  });
+
+  test('log in 403 carries the API code', () async {
+    await expectLater(
+      remote.logIn(email: MockApiAdapter.unverifiedEmail, password: 'pw'),
+      throwsA(
+        isA<ForbiddenException>().having(
+          (e) => e.code,
+          'code',
+          'EMAIL_NOT_VERIFIED',
+        ),
+      ),
+    );
+    await expectLater(
+      remote.logIn(email: MockApiAdapter.suspendedEmail, password: 'pw'),
+      throwsA(
+        isA<ForbiddenException>().having(
+          (e) => e.code,
+          'code',
+          'ACCOUNT_SUSPENDED',
+        ),
+      ),
+    );
   });
 
   test('Google: token "invalid" → 401, else a session', () async {

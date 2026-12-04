@@ -101,11 +101,12 @@ void main() {
       expect(ApiConfig.realBaseUrl, ApiConfig.defaultRealBaseUrl);
     });
 
-    test('a plain run uses the local backend for everything but auth', () {
-      // Mock adapter on (auth stays mocked) + forwarding on: a plain
-      // `flutter run` / Run button reaches the backend without any flags.
-      expect(ApiConfig.useMockApi, isTrue);
-      expect(ApiConfig.realApi, isTrue);
+    test('a plain run uses the real backend for everything, auth included',
+        () {
+      // No mock adapter: a plain `flutter run` / Run button signs up, gets
+      // the email code and keeps a real session on the local backend.
+      expect(ApiConfig.useMockApi, isFalse);
+      expect(ApiConfig.realApi, isFalse);
     });
   });
 }

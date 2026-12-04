@@ -3,6 +3,7 @@ import 'package:ishara_app/core/router/app_routes.dart';
 import 'package:ishara_app/core/widgets/widgets.dart';
 import 'package:ishara_app/features/auth/presentation/providers/auth_form_providers.dart';
 import 'package:ishara_app/features/auth/presentation/providers/session_provider.dart';
+import 'package:ishara_app/features/auth/presentation/screens/verify_email_screen.dart';
 import 'package:ishara_app/features/auth/presentation/screens/sign_up_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -78,19 +79,32 @@ void main() {
       await settleFlow(tester);
     }
 
-    testWidgets('Create account signs up and moves on to onboarding', (
-      tester,
-    ) async {
-      final env = AuthTestEnv(session: SessionState.signedOut);
-      final container = await pumpAuthFlow(tester, env, location: '/sign-up');
-      await fillAndSubmit(tester);
+    testWidgets(
+      'Create account opens Verify email; the code moves on to onboarding',
+      (tester) async {
+        final env = AuthTestEnv(session: SessionState.signedOut);
+        final container = await pumpAuthFlow(
+          tester,
+          env,
+          location: '/sign-up',
+        );
+        await fillAndSubmit(tester);
 
-      expect(container.read(sessionProvider).flags, (
-        loggedIn: true,
-        onboardingDone: false,
-      ));
-      expect(find.text(onboardingStub), findsOneWidget);
-    });
+        expect(find.byType(VerifyEmailScreen), findsOneWidget);
+        expect(container.read(sessionProvider).loggedIn, isFalse);
+        expect(find.textContaining('new.learner@ishara.test'), findsOneWidget);
+
+        await tester.enterText(field('Verification code'), '123456');
+        await tester.tap(find.widgetWithText(FilledButton, 'Verify'));
+        await settleFlow(tester);
+
+        expect(container.read(sessionProvider).flags, (
+          loggedIn: true,
+          onboardingDone: false,
+        ));
+        expect(find.text(onboardingStub), findsOneWidget);
+      },
+    );
 
     testWidgets('a taken email shows under Email', (tester) async {
       final env = AuthTestEnv(session: SessionState.signedOut);

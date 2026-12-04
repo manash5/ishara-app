@@ -11,6 +11,7 @@ import '../../../profile/data/datasources/profile_remote_data_source.dart';
 import '../../../profile/domain/entities/user_profile.dart';
 import '../../domain/entities/auth_session.dart';
 import '../../domain/entities/auth_status.dart';
+import '../../domain/entities/pending_verification.dart';
 import '../../domain/repositories/auth_repository.dart';
 import '../../domain/services/google_id_token_provider.dart';
 import '../datasources/auth_remote_data_source.dart';
@@ -37,17 +38,27 @@ class AuthRepositoryImpl implements AuthRepository {
   final GoogleIdTokenProvider _google;
 
   @override
-  Future<Result<AuthSession>> register({
+  Future<Result<PendingVerification>> register({
     required String email,
     required String password,
     required String displayName,
-  }) => _signIn(
-    () => _remote.register(
+  }) => guard(
+    () async => (await _remote.register(
       email: email,
       password: password,
       displayName: displayName,
-    ),
+    )).toEntity(),
   );
+
+  @override
+  Future<Result<AuthSession>> verifyEmail({
+    required String email,
+    required String code,
+  }) => _signIn(() => _remote.verifyEmail(email: email, code: code));
+
+  @override
+  Future<Result<void>> resendVerification(String email) =>
+      guard(() => _remote.resendVerification(email));
 
   @override
   Future<Result<AuthSession>> logIn({

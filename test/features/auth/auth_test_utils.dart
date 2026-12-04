@@ -14,6 +14,7 @@ import 'package:ishara_app/features/auth/domain/services/google_id_token_provide
 import 'package:ishara_app/features/auth/presentation/providers/session_provider.dart';
 import 'package:ishara_app/features/auth/presentation/screens/forgot_password_screen.dart';
 import 'package:ishara_app/features/auth/presentation/screens/log_in_screen.dart';
+import 'package:ishara_app/features/auth/presentation/screens/verify_email_screen.dart';
 import 'package:ishara_app/features/auth/presentation/screens/sign_up_screen.dart';
 import 'package:ishara_app/features/onboarding/presentation/screens/camera_permission_screen.dart';
 import 'package:ishara_app/features/onboarding/presentation/screens/camera_setup_check_screen.dart';
@@ -118,6 +119,11 @@ Future<ProviderContainer> pumpAuthFlow(
       GoRoute(
         path: '/forgot-password',
         builder: (_, _) => const ForgotPasswordScreen(),
+      ),
+      GoRoute(
+        path: '/verify-email',
+        builder: (_, state) =>
+            VerifyEmailScreen(email: state.uri.queryParameters['email']!),
       ),
       GoRoute(
         path: '/onboarding/daily-goal',
