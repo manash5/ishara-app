@@ -137,7 +137,7 @@ void main() {
         (s) => s.state == LessonState.current,
       );
       expect(current.lesson!.id, FixtureIds.currentLesson);
-      expect(current.title, 'Thank you');
+      expect(current.title, 'ग घ');
       final chest = units.first.stops.firstWhere(
         (s) => s.type == StopType.chest,
       );

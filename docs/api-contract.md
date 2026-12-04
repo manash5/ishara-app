@@ -104,7 +104,7 @@ Returned by verify-email, login, Google, refresh and reset-password.
 | `id` | uuid | |
 | `unitId` | uuid | |
 | `title` | string | |
-| `kind` | `"lesson"` \| `"review"` | |
+| `kind` | `"lesson"` \| `"review"` \| `"checkpoint"` | |
 | `state` | `"locked"` \| `"available"` \| `"current"` \| `"completed"` | |
 | `signCount` | int | |
 | `minutes` | int | estimated length |
@@ -148,10 +148,17 @@ verification" placeholder.
 | `pickSign` | `meaning`, `optionSlugs` string[2–4], `answerIndex`, `optionCount` (letter → animation) |
 | `matchPairs` | `words` string[], `optionSlugs` string[] (sign of each word), `videoOrder` int[] (`videoOrder[row]` = index into `words`) |
 | `fingerspell` | `letters` string[], `meaning`, `fallback` (a `recognise` exercise) |
+| `balloonPop` | `letters` `{ slug, glyph, method }`[] (`method`: `classifier` \| `dtw`), `durationSeconds`, `maxEscapes`, `passPops`, `fallback` (a `recognise` exercise) |
 
-`fallback` replaces a camera exercise when the learner picks "Can't use the camera now". While camera detection
-isn't shipped (`CAMERA_EXERCISES` off, the default) the player uses every fallback from the start. The letter
-curriculum has no camera exercises.
+`fallback` replaces a camera exercise when the learner picks "Can't use the camera now". `CAMERA_EXERCISES=false`
+makes the player use every fallback from the start (default: on).
+
+**Camera checkpoint.** After every 3 lessons the path has a stop and lesson of `kind: "checkpoint"` ("Balloon Pop";
+`signCount` = its letters) with one `balloonPop` exercise over the letters those lessons taught. Balloons with the
+letters rise over the camera; signing a visible letter pops it (10 points × combo up to ×5; an escape resets the
+combo). The round lasts `durationSeconds` and ends early after `maxEscapes` escapes; at least `passPops` pops is
+correct, fewer is "almost" (Try again). Camera mistakes never cost hearts. Mock: `lessons/get_checkpoint_200` for the
+unit-1 checkpoint in `path/get_200`.
 
 ### LessonResult
 

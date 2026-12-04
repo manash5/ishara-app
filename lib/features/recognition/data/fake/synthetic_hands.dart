@@ -267,6 +267,23 @@ class SyntheticHands {
     return [...List<HandFrame?>.filled(4, null), ..._spell(shown)];
   }
 
+  /// Balloon Pop over [slugs]: correct signs the balloon letters that have a
+  /// synthetic pose, in turn (the source loops); almost / wrong only sign
+  /// letters that aren't on any balloon.
+  List<HandFrame?> balloonPopScenario(
+    List<String> slugs,
+    FakeCameraScenario scenario,
+  ) {
+    final own = [for (final s in slugs) ?glyphForSlug(s)];
+    final shown = switch (scenario) {
+      FakeCameraScenario.noHand => const <String>[],
+      FakeCameraScenario.correct => own,
+      _ => letterPoses.keys.where((g) => !own.contains(g)).toList(),
+    };
+    if (shown.isEmpty) return List<HandFrame?>.filled(60, null);
+    return [...List<HandFrame?>.filled(4, null), ..._spell(shown)];
+  }
+
   /// Free practice: cycles through every known letter.
   List<HandFrame?> practiceScenario() => [
     ...List<HandFrame?>.filled(4, null),

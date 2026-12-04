@@ -542,9 +542,7 @@ Widget _signListTiles(BuildContext context) => GallerySection(
   title: 'SignListTile',
   subtitle: 'status',
   children: _spaced([
-    _phone(
-      const SignListTile(title: 'अ  a', subtitle: 'Vowels', onTap: _noop),
-    ),
+    _phone(const SignListTile(title: 'अ  a', subtitle: 'Vowels', onTap: _noop)),
     for (final tone in IsharaChipTone.values)
       _phone(
         SignListTile(

@@ -110,6 +110,8 @@ void main() {
           stops: [
             stop(domain.StopType.chest, LessonState.locked),
             stop(domain.StopType.checkpoint, LessonState.locked),
+            stop(domain.StopType.checkpoint, LessonState.current),
+            stop(domain.StopType.checkpoint, LessonState.completed),
             stop(domain.StopType.lesson, LessonState.locked),
             stop(domain.StopType.review, LessonState.available),
             stop(domain.StopType.lesson, LessonState.current),
@@ -120,7 +122,9 @@ void main() {
       );
       expect(view.stops.map((s) => s.state), [
         PathNodeState.chest,
-        PathNodeState.checkpoint,
+        PathNodeState.locked, // a locked camera game
+        PathNodeState.checkpoint, // playable: the camera game node
+        PathNodeState.completed,
         PathNodeState.locked,
         PathNodeState.review,
         PathNodeState.current,

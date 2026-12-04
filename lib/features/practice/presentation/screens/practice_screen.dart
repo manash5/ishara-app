@@ -2,7 +2,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:permission_handler/permission_handler.dart';
 
 import '../../../../core/offline/offline_media.dart';
 import '../../../../core/perf/perf_trace.dart';
@@ -18,6 +17,7 @@ import '../../../recognition/domain/letter_matcher.dart';
 import '../../../recognition/presentation/providers/camera_session_state.dart';
 import '../../../recognition/presentation/providers/recognition_controller.dart';
 import '../../../recognition/presentation/widgets/camera_preview_view.dart';
+import '../../../recognition/presentation/widgets/camera_state_message.dart';
 import '../providers/practice_letters_provider.dart';
 
 /// Free fingerspelling practice (the bottom bar's centre camera action), laid
@@ -291,33 +291,12 @@ class _CameraArea extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final controller = ref.read(recognitionControllerProvider.notifier);
     final Widget? blocked = switch (session.camera) {
-      CameraStatus.permissionDenied => StateMessage(
-        title: 'Camera needed',
-        body:
+      final status when CameraStateMessage.blocks(status) => CameraStateMessage(
+        status: status,
+        onRetry: controller.retryCamera,
+        purpose:
             'Practice compares your hand with the letter using the front '
-            'camera. Everything stays on your phone — nothing is recorded '
-            'or sent.',
-        actionLabel: 'Allow camera',
-        onAction: controller.retryCamera,
-      ),
-      CameraStatus.permanentlyDenied => StateMessage(
-        title: 'Camera is turned off for Ishara',
-        body:
-            'Turn on the camera for Ishara in your phone’s settings, then '
-            'come back. Nothing from the camera is recorded or sent.',
-        actionLabel: 'Open settings',
-        onAction: () async {
-          await openAppSettings();
-          await controller.retryCamera();
-        },
-      ),
-      CameraStatus.unavailable => StateMessage(
-        title: 'Camera not available',
-        body:
-            'The front camera couldn’t be opened. Close other camera apps '
-            'and try again.',
-        actionLabel: 'Try again',
-        onAction: controller.retryCamera,
+            'camera.',
       ),
       _ when session.model == ModelStatus.failed => const StateMessage(
         title: 'Letter checking isn’t available',

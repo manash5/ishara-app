@@ -128,6 +128,34 @@ Map<String, dynamic> _$MatchPairsExerciseDtoToJson(
   'type': instance.$type,
 };
 
+BalloonPopExerciseDto _$BalloonPopExerciseDtoFromJson(
+  Map<String, dynamic> json,
+) => BalloonPopExerciseDto(
+  signId: json['signId'] as String,
+  signSlug: json['signSlug'] as String?,
+  letters: (json['letters'] as List<dynamic>)
+      .map((e) => BalloonLetterDto.fromJson(e as Map<String, dynamic>))
+      .toList(),
+  durationSeconds: (json['durationSeconds'] as num?)?.toInt() ?? 60,
+  maxEscapes: (json['maxEscapes'] as num?)?.toInt() ?? 3,
+  passPops: (json['passPops'] as num?)?.toInt() ?? 8,
+  fallback: ExerciseDto.fromJson(json['fallback'] as Map<String, dynamic>),
+  $type: json['type'] as String?,
+);
+
+Map<String, dynamic> _$BalloonPopExerciseDtoToJson(
+  BalloonPopExerciseDto instance,
+) => <String, dynamic>{
+  'signId': instance.signId,
+  'signSlug': instance.signSlug,
+  'letters': instance.letters,
+  'durationSeconds': instance.durationSeconds,
+  'maxEscapes': instance.maxEscapes,
+  'passPops': instance.passPops,
+  'fallback': instance.fallback,
+  'type': instance.$type,
+};
+
 FingerspellExerciseDto _$FingerspellExerciseDtoFromJson(
   Map<String, dynamic> json,
 ) => FingerspellExerciseDto(
@@ -149,3 +177,17 @@ Map<String, dynamic> _$FingerspellExerciseDtoToJson(
   'fallback': instance.fallback,
   'type': instance.$type,
 };
+
+_BalloonLetterDto _$BalloonLetterDtoFromJson(Map<String, dynamic> json) =>
+    _BalloonLetterDto(
+      slug: json['slug'] as String,
+      glyph: json['glyph'] as String,
+      method: json['method'] as String? ?? 'classifier',
+    );
+
+Map<String, dynamic> _$BalloonLetterDtoToJson(_BalloonLetterDto instance) =>
+    <String, dynamic>{
+      'slug': instance.slug,
+      'glyph': instance.glyph,
+      'method': instance.method,
+    };

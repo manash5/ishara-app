@@ -32,9 +32,9 @@ void main() {
         IsharaIcons.rotateCcw,
       ),
       PathNodeState.checkpoint: (
-        c.borderDefault,
-        c.borderStrong,
-        IsharaIcons.trophy,
+        c.funMint,
+        c.funMintLip,
+        IsharaIcons.camera,
       ),
     };
 

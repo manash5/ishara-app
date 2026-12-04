@@ -68,11 +68,11 @@
             "id": "e293b4cd-3493-54a1-8583-48df0f53e044",
             "type": "lesson",
             "state": "current",
-            "title": "Thank you",
+            "title": "ग घ",
             "lesson": {
               "id": "bd40c5dd-7e41-5609-bc81-7a678fe0967c",
               "unitId": "430d1101-6f2d-5de5-b201-d1d632b83de7",
-              "title": "Thank you",
+              "title": "ग घ",
               "kind": "lesson",
               "state": "current",
               "signCount": 3,
@@ -83,11 +83,11 @@
             "id": "27cd5489-256e-5de1-bef7-2ccbb1dff7c0",
             "type": "lesson",
             "state": "locked",
-            "title": "Sorry",
+            "title": "ङ च",
             "lesson": {
               "id": "a912cbb9-d762-5794-ac36-e4d32e6389bf",
               "unitId": "430d1101-6f2d-5de5-b201-d1d632b83de7",
-              "title": "Sorry",
+              "title": "ङ च",
               "kind": "lesson",
               "state": "locked",
               "signCount": 3,
@@ -98,11 +98,11 @@
             "id": "da2bcf30-3ca5-561d-a2e9-b6145846c6d2",
             "type": "lesson",
             "state": "locked",
-            "title": "Please",
+            "title": "छ ज",
             "lesson": {
               "id": "add5d8ed-6e1d-552d-8436-a4219a2fbcb1",
               "unitId": "430d1101-6f2d-5de5-b201-d1d632b83de7",
-              "title": "Please",
+              "title": "छ ज",
               "kind": "lesson",
               "state": "locked",
               "signCount": 3,
@@ -110,11 +110,19 @@
             }
           },
           {
-            "id": "cfd25c6b-538c-5dc3-bfe5-a46b794026db",
+            "id": "fbd374f5-20d2-51ad-8757-9c2d213660ba",
             "type": "checkpoint",
             "state": "locked",
-            "title": "Summit",
-            "lesson": null
+            "title": "Balloon Pop",
+            "lesson": {
+              "id": "fbd374f5-20d2-51ad-8757-9c2d213660ba",
+              "unitId": "430d1101-6f2d-5de5-b201-d1d632b83de7",
+              "title": "Balloon Pop",
+              "kind": "checkpoint",
+              "state": "locked",
+              "signCount": 6,
+              "minutes": 2
+            }
           }
         ]
       },
@@ -212,7 +220,7 @@
             "id": "0e630fd8-b2e1-5180-9814-e5b31a254eef",
             "type": "checkpoint",
             "state": "locked",
-            "title": "Summit",
+            "title": "Balloon Pop",
             "lesson": null
           }
         ]
@@ -296,7 +304,7 @@
             "id": "248ae1d6-537f-5491-a877-536539088eed",
             "type": "checkpoint",
             "state": "locked",
-            "title": "Summit",
+            "title": "Balloon Pop",
             "lesson": null
           }
         ]
@@ -358,7 +366,7 @@
             "id": "bd3c4526-569f-5bb4-ad79-f36fbd085746",
             "type": "checkpoint",
             "state": "locked",
-            "title": "Summit",
+            "title": "Balloon Pop",
             "lesson": null
           }
         ]

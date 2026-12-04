@@ -2,7 +2,8 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'lesson_summary.freezed.dart';
 
-enum LessonKind { lesson, review }
+/// [checkpoint]: the Balloon Pop camera game after every 3 lessons.
+enum LessonKind { lesson, review, checkpoint }
 
 enum LessonState { locked, available, current, completed }
 

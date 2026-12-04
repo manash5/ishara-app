@@ -66,6 +66,19 @@ final class LetterTarget extends CameraTarget {
   int get hashCode => Object.hash('letter', slug);
 }
 
+/// Balloon Pop: any of the balloon letters, by slug.
+final class BalloonPopTarget extends CameraTarget {
+  const BalloonPopTarget(this.slugs);
+  final List<String> slugs;
+
+  @override
+  bool operator ==(Object other) =>
+      other is BalloonPopTarget && other.slugs.join('|') == slugs.join('|');
+
+  @override
+  int get hashCode => Object.hash('balloons', slugs.join('|'));
+}
+
 final class PracticeTarget extends CameraTarget {
   const PracticeTarget();
 
@@ -129,6 +142,7 @@ HandLandmarkSource handLandmarkSource(Ref ref, CameraTarget target) {
       SyntheticHands.glyphForSlug(slug) ??
           SyntheticHands.letterSlugs.keys.first,
     ], scenario),
+    BalloonPopTarget(:final slugs) => hands.balloonPopScenario(slugs, scenario),
     PracticeTarget() =>
       scenario == FakeCameraScenario.noHand
           ? hands.fingerspellScenario(const [], scenario)

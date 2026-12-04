@@ -121,7 +121,7 @@ void main() {
     test('path', () {
       final units = PathDto.fromJson(data('path/get_200')).toEntity();
       expect(units, hasLength(4));
-      expect(units.first.stops.where((s) => s.lesson != null), hasLength(6));
+      expect(units.first.stops.where((s) => s.lesson != null), hasLength(7));
     });
 
     test('lesson', () {

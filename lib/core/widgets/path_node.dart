@@ -73,7 +73,7 @@ class _PathNodeState extends State<PathNode>
     PathNodeState.current => 'start here',
     PathNodeState.locked => 'locked',
     PathNodeState.review => 'review',
-    PathNodeState.checkpoint => 'checkpoint, locked',
+    PathNodeState.checkpoint => 'camera game, start here',
     PathNodeState.chest => 'reward chest',
   };
 
@@ -125,10 +125,10 @@ class _PathNodeState extends State<PathNode>
           IsharaSizes.pathNodeIcon,
         ),
         PathNodeState.checkpoint => (
-          c.borderDefault,
-          c.borderStrong,
-          IsharaIcons.trophy,
-          c.textTertiary,
+          c.funMint,
+          c.funMintLip,
+          IsharaIcons.camera,
+          c.staticWhite,
           IsharaSizes.pathNodeIcon,
         ),
         PathNodeState.chest => throw StateError('handled above'),

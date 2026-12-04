@@ -41,7 +41,8 @@ class LearnScreen extends ConsumerWidget {
         );
       case PathNodeState.current ||
           PathNodeState.completed ||
-          PathNodeState.review:
+          PathNodeState.review ||
+          PathNodeState.checkpoint:
         // Lesson stops always carry their lesson id (`GET /path`).
         if (stop.lessonId case final lessonId?) {
           showLearnLessonSheet(context, lessonId: lessonId, title: stop.title);
@@ -51,12 +52,6 @@ class LearnScreen extends ConsumerWidget {
           context,
           message: 'Reward chest: finish the lesson below it to open it.',
           icon: IsharaIcons.lock,
-        );
-      case PathNodeState.checkpoint:
-        IsharaSnackbar.show(
-          context,
-          message: 'Checkpoint: complete Unit ${unit.number} to unlock it.',
-          icon: IsharaIcons.trophy,
         );
       case PathNodeState.locked:
         IsharaSnackbar.show(

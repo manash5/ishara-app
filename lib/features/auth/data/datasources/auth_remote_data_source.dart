@@ -77,11 +77,7 @@ class AuthRemoteDataSource {
       _api.post(ApiEndpoints.logout, data: {'refreshToken': refreshToken});
 
   Future<AuthSessionDto> _session(String path, Map<String, Object> body) async {
-    final response = await _api.post(
-      path,
-      data: body,
-      options: _signInOptions,
-    );
+    final response = await _api.post(path, data: body, options: _signInOptions);
     return ApiEnvelope.fromJson(
       response.data,
       (d) => AuthSessionDto.fromJson(d! as Map<String, dynamic>),

@@ -3,7 +3,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/theme.dart';
 import '../../../../core/widgets/widgets.dart';
+import '../../../recognition/domain/hand_landmark_source.dart';
 import '../../../recognition/presentation/providers/camera_session_state.dart';
+import '../../../recognition/presentation/widgets/camera_preview_view.dart';
+import '../../../recognition/presentation/widgets/camera_state_message.dart';
 import 'exercise_prompt.dart';
 
 /// Shared layout of the camera exercises (Figma 23–25), always in the dark
@@ -29,6 +32,10 @@ class CameraExerciseLayout extends StatelessWidget {
     this.below,
     this.hint,
     this.overlay = HandOverlayStyle.live,
+    this.source,
+    this.camera = CameraStatus.ready,
+    this.onRetryCamera,
+    this.layer,
   });
 
   /// Wraps [status], so tests can tell it from the debug stats chip.
@@ -61,6 +68,39 @@ class CameraExerciseLayout extends StatelessWidget {
   /// Figma 23 footer line ("Hold the sign for 1 second").
   final String? hint;
   final HandOverlayStyle overlay;
+
+  /// The camera behind the feed: its live preview is shown (mirrored, like
+  /// the overlay) when it is the real camera.
+  final HandLandmarkSource? source;
+
+  /// Where the camera is: a refused or missing camera shows
+  /// [CameraStateMessage] (with [onRetryCamera]) instead of the feed.
+  final CameraStatus camera;
+  final Future<void> Function()? onRetryCamera;
+
+  /// Drawn over the feed (the Balloon Pop balloons).
+  final Widget? layer;
+
+  Widget _feed() {
+    Widget feed(Widget? preview) => CameraFeed(
+      preview: preview,
+      landmarks: landmarks,
+      highlighted: highlighted,
+      overlay: landmarks == null && overlay == HandOverlayStyle.live
+          ? HandOverlayStyle.ghost
+          : overlay,
+    );
+    final source = this.source;
+    if (source == null) return feed(null);
+    return CameraPreviewView(
+      source: source,
+      builder: (context, preview, aspect) => aspect == null
+          ? feed(preview)
+          : Center(
+              child: AspectRatio(aspectRatio: aspect, child: feed(preview)),
+            ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -110,15 +150,25 @@ class CameraExerciseLayout extends StatelessWidget {
                     left: 0,
                     right: 0,
                     bottom: 0,
-                    child: CameraFeed(
-                      landmarks: landmarks,
-                      highlighted: highlighted,
-                      overlay:
-                          landmarks == null && overlay == HandOverlayStyle.live
-                          ? HandOverlayStyle.ghost
-                          : overlay,
-                    ),
+                    child: CameraStateMessage.blocks(camera)
+                        ? Padding(
+                            padding: const EdgeInsets.all(
+                              IsharaSpacing.screenMargin,
+                            ),
+                            child: Center(
+                              child: CameraStateMessage(
+                                status: camera,
+                                onRetry: onRetryCamera ?? () async {},
+                                purpose:
+                                    'This exercise checks your hand using the '
+                                    'front camera.',
+                              ),
+                            ),
+                          )
+                        : _feed(),
                   ),
+                  if (layer != null && !CameraStateMessage.blocks(camera))
+                    Positioned.fill(child: layer!),
                   Positioned(
                     left: IsharaSpacing.s4,
                     top: IsharaSpacing.s4,

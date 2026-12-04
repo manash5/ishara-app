@@ -64,9 +64,8 @@ final class ForbiddenFailure extends Failure {
   const ForbiddenFailure([String? message]) : _message = message;
   final String? _message;
   @override
-  String get message => (_message == null || _message.isEmpty)
-      ? 'You can’t do that.'
-      : _message;
+  String get message =>
+      (_message == null || _message.isEmpty) ? 'You can’t do that.' : _message;
 }
 
 /// 429.

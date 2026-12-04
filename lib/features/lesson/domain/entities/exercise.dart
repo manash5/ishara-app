@@ -2,6 +2,10 @@
 /// returns them. Owned by **lesson**. Pure Dart.
 library;
 
+import '../balloon_pop_game.dart';
+
+export '../balloon_pop_game.dart' show BalloonLetter;
+
 /// One exercise of a lesson (lessons-gamification.md). The player shows one
 /// at a time — exercises are states, not routes.
 sealed class Exercise {
@@ -121,6 +125,30 @@ sealed class CameraExercise extends Exercise {
 
   @override
   bool get isCamera => true;
+}
+
+/// The camera checkpoint game (docs/game-rules.md → Camera checkpoint):
+/// balloons carrying [letters] rise over the camera; signing a visible
+/// letter pops it. Passing needs [passPops] pops before [duration] ends or
+/// [maxEscapes] balloons escape.
+final class BalloonPopExercise extends CameraExercise {
+  const BalloonPopExercise({
+    required super.signId,
+    super.signSlug,
+    required super.fallback,
+    required this.letters,
+    this.duration = const Duration(seconds: 60),
+    this.maxEscapes = 3,
+    this.passPops = 8,
+  });
+
+  final List<BalloonLetter> letters;
+  final Duration duration;
+  final int maxEscapes;
+  final int passPops;
+
+  @override
+  String get eyebrow => 'Camera checkpoint';
 }
 
 /// Figma 25: fingerspell a word letter by letter (classifier).

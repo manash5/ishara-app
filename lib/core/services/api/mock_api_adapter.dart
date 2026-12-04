@@ -100,6 +100,11 @@ class MockApiAdapter implements HttpClientAdapter {
   static const invalidGoogleToken = 'invalid';
   static const expiredRefreshToken = 'expired';
   static const invalidResetCode = '000000';
+
+  /// The Balloon Pop checkpoint in `path/get_200` (unit 1): served
+  /// `lessons/get_checkpoint_200`.
+  static const checkpointLessonId = 'fbd374f5-20d2-51ad-8757-9c2d213660ba';
+
   static const unverifiedEmail = 'unverified@ishara.test';
   static const suspendedEmail = 'suspended@ishara.test';
   static const minPasswordLength = 8;
@@ -246,11 +251,13 @@ class MockApiAdapter implements HttpClientAdapter {
     MockRoute(
       'GET',
       ApiEndpoints.getLessonById(':id'),
-      ['lessons/get_200'],
-      (r) => MockReply('lessons/get_200', (body) {
-        final data = body['data'] as Map<String, dynamic>;
-        (data['lesson'] as Map<String, dynamic>)['id'] = r.params['id'];
-      }),
+      ['lessons/get_200', 'lessons/get_checkpoint_200'],
+      (r) => r.params['id'] == checkpointLessonId
+          ? const MockReply('lessons/get_checkpoint_200')
+          : MockReply('lessons/get_200', (body) {
+              final data = body['data'] as Map<String, dynamic>;
+              (data['lesson'] as Map<String, dynamic>)['id'] = r.params['id'];
+            }),
     ),
     MockRoute(
       'POST',

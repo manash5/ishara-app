@@ -1,0 +1,186 @@
+{
+  "status": 200,
+  "success": true,
+  "message": "OK",
+  "data": {
+    "lesson": {
+      "id": "fbd374f5-20d2-51ad-8757-9c2d213660ba",
+      "unitId": "430d1101-6f2d-5de5-b201-d1d632b83de7",
+      "title": "Balloon Pop",
+      "kind": "checkpoint",
+      "state": "current",
+      "signCount": 6,
+      "minutes": 2
+    },
+    "exercises": [
+      {
+        "type": "balloonPop",
+        "signId": "33896254-7657-4a9e-866c-6aae1a77e6b6",
+        "signSlug": "ka",
+        "letters": [
+          {
+            "slug": "a",
+            "glyph": "अ",
+            "method": "classifier"
+          },
+          {
+            "slug": "ka",
+            "glyph": "क",
+            "method": "classifier"
+          },
+          {
+            "slug": "i",
+            "glyph": "इ",
+            "method": "classifier"
+          },
+          {
+            "slug": "ma",
+            "glyph": "म",
+            "method": "classifier"
+          },
+          {
+            "slug": "u",
+            "glyph": "उ",
+            "method": "dtw"
+          },
+          {
+            "slug": "la",
+            "glyph": "ल",
+            "method": "classifier"
+          }
+        ],
+        "durationSeconds": 60,
+        "maxEscapes": 3,
+        "passPops": 8,
+        "fallback": {
+          "type": "recognise",
+          "signId": "33896254-7657-4a9e-866c-6aae1a77e6b6",
+          "signSlug": "ka",
+          "options": [
+            "क  ka",
+            "अ  a",
+            "म  ma",
+            "ल  la"
+          ],
+          "optionSlugs": [
+            "ka",
+            "a",
+            "ma",
+            "la"
+          ],
+          "answerIndex": 0
+        }
+      }
+    ],
+    "signs": [
+      {
+        "id": "da9280ff-1d17-41ef-8b41-b6d88b7b9ac0",
+        "slug": "a",
+        "kind": "letter",
+        "category": "vowel",
+        "letterGroup": "vowel",
+        "glyph": "अ",
+        "meaningEn": "a",
+        "meaningNe": null,
+        "howTo": null,
+        "recognitionMethod": "classifier",
+        "recognitionKey": "a",
+        "verification": "placeholder",
+        "attribution": "NSL23 dataset – Sunuwar, Borah & Kharga (2024), Data in Brief 53:110080, doi:10.1016/j.dib.2024.110080, CC BY 4.0",
+        "animationUrl": null,
+        "posterUrl": null,
+        "videoUrl": null
+      },
+      {
+        "id": "33896254-7657-4a9e-866c-6aae1a77e6b6",
+        "slug": "ka",
+        "kind": "letter",
+        "category": "consonant",
+        "letterGroup": "ka_varga",
+        "glyph": "क",
+        "meaningEn": "ka",
+        "meaningNe": null,
+        "howTo": null,
+        "recognitionMethod": "classifier",
+        "recognitionKey": "ka",
+        "verification": "placeholder",
+        "attribution": "NSL23 dataset – Sunuwar, Borah & Kharga (2024), Data in Brief 53:110080, doi:10.1016/j.dib.2024.110080, CC BY 4.0",
+        "animationUrl": null,
+        "posterUrl": null,
+        "videoUrl": null
+      },
+      {
+        "id": "159aab38-e5ae-4634-b887-af887354f07e",
+        "slug": "i",
+        "kind": "letter",
+        "category": "vowel",
+        "letterGroup": "vowel",
+        "glyph": "इ",
+        "meaningEn": "i",
+        "meaningNe": null,
+        "howTo": null,
+        "recognitionMethod": "classifier",
+        "recognitionKey": "i",
+        "verification": "placeholder",
+        "attribution": "NSL23 dataset – Sunuwar, Borah & Kharga (2024), Data in Brief 53:110080, doi:10.1016/j.dib.2024.110080, CC BY 4.0",
+        "animationUrl": null,
+        "posterUrl": null,
+        "videoUrl": null
+      },
+      {
+        "id": "b20463df-5c78-43f3-aedf-05177c77ac91",
+        "slug": "ma",
+        "kind": "letter",
+        "category": "consonant",
+        "letterGroup": "pa_varga",
+        "glyph": "म",
+        "meaningEn": "ma",
+        "meaningNe": null,
+        "howTo": null,
+        "recognitionMethod": "classifier",
+        "recognitionKey": "ma",
+        "verification": "placeholder",
+        "attribution": "NSL23 dataset – Sunuwar, Borah & Kharga (2024), Data in Brief 53:110080, doi:10.1016/j.dib.2024.110080, CC BY 4.0",
+        "animationUrl": null,
+        "posterUrl": null,
+        "videoUrl": null
+      },
+      {
+        "id": "4109cdb1-f0e9-44c2-84b9-728f103b80b6",
+        "slug": "u",
+        "kind": "letter",
+        "category": "vowel",
+        "letterGroup": "vowel",
+        "glyph": "उ",
+        "meaningEn": "u",
+        "meaningNe": null,
+        "howTo": null,
+        "recognitionMethod": "dtw",
+        "recognitionKey": "u",
+        "verification": "placeholder",
+        "attribution": "NSL23 dataset – Sunuwar, Borah & Kharga (2024), Data in Brief 53:110080, doi:10.1016/j.dib.2024.110080, CC BY 4.0",
+        "animationUrl": null,
+        "posterUrl": null,
+        "videoUrl": null
+      },
+      {
+        "id": "6236caec-32b0-4634-87f7-90ea9815ccbd",
+        "slug": "la",
+        "kind": "letter",
+        "category": "consonant",
+        "letterGroup": "ya_va",
+        "glyph": "ल",
+        "meaningEn": "la",
+        "meaningNe": null,
+        "howTo": null,
+        "recognitionMethod": "classifier",
+        "recognitionKey": "la",
+        "verification": "placeholder",
+        "attribution": "NSL23 dataset – Sunuwar, Borah & Kharga (2024), Data in Brief 53:110080, doi:10.1016/j.dib.2024.110080, CC BY 4.0",
+        "animationUrl": null,
+        "posterUrl": null,
+        "videoUrl": null
+      }
+    ]
+  }
+}

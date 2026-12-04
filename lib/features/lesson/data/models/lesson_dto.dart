@@ -78,6 +78,17 @@ sealed class ExerciseDto with _$ExerciseDto {
     @Default([]) List<String> optionSlugs,
   }) = MatchPairsExerciseDto;
 
+  @FreezedUnionValue('balloonPop')
+  const factory ExerciseDto.balloonPop({
+    required String signId,
+    String? signSlug,
+    required List<BalloonLetterDto> letters,
+    @Default(60) int durationSeconds,
+    @Default(3) int maxEscapes,
+    @Default(8) int passPops,
+    required ExerciseDto fallback,
+  }) = BalloonPopExerciseDto;
+
   @FreezedUnionValue('fingerspell')
   const factory ExerciseDto.fingerspell({
     required String signId,
@@ -149,6 +160,24 @@ sealed class ExerciseDto with _$ExerciseDto {
         videoOrder: videoOrder,
         optionSlugs: optionSlugs,
       ),
+    BalloonPopExerciseDto(
+      :final signId,
+      :final signSlug,
+      :final letters,
+      :final durationSeconds,
+      :final maxEscapes,
+      :final passPops,
+      :final fallback,
+    ) =>
+      BalloonPopExercise(
+        signId: signId,
+        signSlug: signSlug,
+        letters: [for (final l in letters) l.toEntity()],
+        duration: Duration(seconds: durationSeconds),
+        maxEscapes: maxEscapes,
+        passPops: passPops,
+        fallback: _recognise(fallback),
+      ),
     FingerspellExerciseDto(
       :final signId,
       :final signSlug,
@@ -171,4 +200,23 @@ sealed class ExerciseDto with _$ExerciseDto {
     final RecogniseExercise e => e,
     _ => throw const FormatException('A camera fallback must be recognise.'),
   };
+}
+
+/// A Balloon Pop letter: `method` is the sign's recognition method
+/// (`classifier` handshape, or `dtw` for a movement letter).
+@freezed
+abstract class BalloonLetterDto with _$BalloonLetterDto {
+  const BalloonLetterDto._();
+
+  const factory BalloonLetterDto({
+    required String slug,
+    required String glyph,
+    @Default('classifier') String method,
+  }) = _BalloonLetterDto;
+
+  factory BalloonLetterDto.fromJson(Map<String, dynamic> json) =>
+      _$BalloonLetterDtoFromJson(json);
+
+  BalloonLetter toEntity() =>
+      BalloonLetter(slug: slug, glyph: glyph, isMotion: method == 'dtw');
 }

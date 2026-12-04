@@ -148,9 +148,9 @@ class WaypointMarker extends StatelessWidget {
         null,
       ),
       PathNodeState.checkpoint => (
+        c.funMint,
         c.funTealHero,
-        c.funLime,
-        IsharaIcons.flag,
+        IsharaIcons.camera,
         null,
       ),
       PathNodeState.current => (
@@ -202,7 +202,7 @@ class WaypointLabel extends StatelessWidget {
     PathNodeState.current => 'Next',
     PathNodeState.locked => 'Locked',
     PathNodeState.chest => 'Reward',
-    PathNodeState.checkpoint => 'Unit $unit checkpoint',
+    PathNodeState.checkpoint => 'Camera game',
   };
 
   @override

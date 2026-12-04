@@ -263,7 +263,7 @@ final class HandLandmarkSourceProvider
 }
 
 String _$handLandmarkSourceHash() =>
-    r'dd7e4cf9f129e64c2158173d5261b0f824c69363';
+    r'a69abe0b42e46406116d36be4cab70187c8435f4';
 
 /// The hand landmark source for a camera screen: the front camera through
 /// MediaPipe, or a scripted fake replaying the synthetic scenario chosen in

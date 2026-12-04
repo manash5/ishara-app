@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/theme.dart';
 import '../../../../core/widgets/widgets.dart';
+import '../../../recognition/data/recognition_providers.dart';
 import '../../../recognition/domain/entities/hand_frame.dart';
 import '../../../recognition/presentation/providers/camera_session_state.dart';
 import '../../../recognition/presentation/providers/fingerspell_session.dart';
@@ -67,6 +68,11 @@ class FingerspellExerciseView extends ConsumerWidget {
       landmarks: session.landmarks,
       stats: session.stats,
       overlay: almost ? HandOverlayStyle.hint : HandOverlayStyle.live,
+      source: ref.watch(
+        handLandmarkSourceProvider(WordTarget(exercise.letters)),
+      ),
+      camera: session.camera,
+      onRetryCamera: ref.read(provider.notifier).retryCamera,
       below: Padding(
         padding: const EdgeInsets.fromLTRB(
           IsharaSpacing.screenMargin,

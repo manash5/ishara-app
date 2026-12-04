@@ -65,7 +65,7 @@ void main() {
       expect(markerIn(PathNodeState.review), findsOneWidget);
       expect(find.byType(PrayerFlags), findsWidgets);
       expect(find.byType(CurrentLessonCard), findsOneWidget);
-      expect(find.text('Thank you'), findsOneWidget);
+      expect(find.text('ग घ'), findsOneWidget);
       expect(find.text('3 signs · 5 min'), findsOneWidget);
 
       // Danu guides from beside the current card.
@@ -113,7 +113,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('Fingerspelling vowels'), findsOneWidget);
-    expect(find.text('Summit'), findsWidgets);
+    expect(find.text('Balloon Pop'), findsWidgets);
     expect(tester.takeException(), isNull);
   });
 
@@ -244,7 +244,7 @@ void main() {
     expect(
       find.descendant(
         of: find.byType(LearnLessonSheet),
-        matching: find.text('Thank you'),
+        matching: find.text('ग घ'),
       ),
       findsOneWidget,
     );
@@ -267,10 +267,10 @@ void main() {
   testWidgets('locked waypoints explain themselves visually', (tester) async {
     await pumpLearn(tester);
     // Bring "Sorry" (just above the current card) to mid-screen.
-    final dy = 450 - tester.getCenter(find.text('Sorry')).dy;
+    final dy = 450 - tester.getCenter(find.text('ङ च')).dy;
     await tester.drag(find.byKey(const Key('learn-path')), Offset(0, dy));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Sorry'));
+    await tester.tap(find.text('ङ च'));
     await tester.pump();
     expect(
       find.text('Finish the lessons above to unlock this one.'),
@@ -284,7 +284,7 @@ void main() {
     final handle = tester.ensureSemantics();
     await pumpLearn(tester);
     expect(find.bySemanticsLabel('क ख, Learned'), findsOneWidget);
-    expect(find.bySemanticsLabel('Sorry, Locked'), findsOneWidget);
+    expect(find.bySemanticsLabel('ङ च, Locked'), findsOneWidget);
     handle.dispose();
   });
 
@@ -407,7 +407,7 @@ void main() {
             child: const Scaffold(
               body: LearnLessonSheet(
                 lessonId: FixtureIds.currentLesson,
-                title: 'Thank you',
+                title: 'ग घ',
               ),
             ),
           ),

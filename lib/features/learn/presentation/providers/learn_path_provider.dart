@@ -67,8 +67,10 @@ PathUnit pathUnitFromDomain(domain.PathUnit u) => PathUnit(
       PathStop(
         state: switch ((s.type, s.state)) {
           (domain.StopType.chest, _) => PathNodeState.chest,
-          (domain.StopType.checkpoint, _) => PathNodeState.checkpoint,
           (_, LessonState.locked) => PathNodeState.locked,
+          (domain.StopType.checkpoint, LessonState.completed) =>
+            PathNodeState.completed,
+          (domain.StopType.checkpoint, _) => PathNodeState.checkpoint,
           (domain.StopType.review, _) => PathNodeState.review,
           (_, LessonState.current) => PathNodeState.current,
           (_, LessonState.completed) => PathNodeState.completed,

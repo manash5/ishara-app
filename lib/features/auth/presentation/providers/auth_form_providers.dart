@@ -324,9 +324,9 @@ class EmailVerificationForm extends _$EmailVerificationForm {
     state = const EmailVerificationState(
       form: AuthFormState(pending: AuthSubmit.sendCode),
     );
-    final result = await ResendVerification(
-      ref.read(authRepositoryProvider),
-    )(email);
+    final result = await ResendVerification(ref.read(authRepositoryProvider))(
+      email,
+    );
     if (!ref.mounted) return;
     state = switch (result) {
       Ok() => const EmailVerificationState(resent: true),

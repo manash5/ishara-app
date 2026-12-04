@@ -58,9 +58,7 @@ class _VerifyEmailScreenState extends ConsumerState<VerifyEmailScreen> {
 
   void _startCooldown() {
     _ticker?.cancel();
-    setState(
-      () => _cooldownLeft = VerifyEmailScreen.resendCooldown.inSeconds,
-    );
+    setState(() => _cooldownLeft = VerifyEmailScreen.resendCooldown.inSeconds);
     _ticker = Timer.periodic(const Duration(seconds: 1), (t) {
       if (!mounted) return t.cancel();
       setState(() => _cooldownLeft--);

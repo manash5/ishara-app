@@ -11,6 +11,7 @@ import '../providers/lesson_player_provider.dart';
 import '../providers/lesson_providers.dart';
 import '../widgets/lesson_signs.dart';
 import '../../../profile/presentation/providers/profile_provider.dart';
+import '../widgets/balloon_pop_exercise_view.dart';
 import '../widgets/fingerspell_exercise_view.dart';
 import '../widgets/match_pairs_exercise_view.dart';
 import '../widgets/pick_sign_exercise_view.dart';
@@ -172,11 +173,16 @@ class _PlayerController {
   }
 
   String _message(Exercise e, FeedbackResult result) {
+    if (e is BalloonPopExercise) {
+      return result == FeedbackResult.correct
+          ? 'Checkpoint passed — $_xpCopy'
+          : 'Pop at least ${e.passPops} balloons to pass. You’ve got this!';
+    }
     final answer = switch (e) {
       final RecogniseExercise e => e.answer,
       final PickSignExercise e => e.meaning,
       final FingerspellExercise e => e.word,
-      WatchExercise() || MatchPairsExercise() => null,
+      WatchExercise() || MatchPairsExercise() || BalloonPopExercise() => null,
     };
     return switch (result) {
       FeedbackResult.correct =>
@@ -258,6 +264,12 @@ class _PlayerPage extends StatelessWidget {
       state: state,
       onTapWord: (i) => controller.tapMatch(word: i),
       onTapVideo: (i) => controller.tapMatch(video: i),
+    ),
+    final BalloonPopExercise e => BalloonPopExerciseView(
+      exercise: e,
+      state: state,
+      onSkip: controller.skipCamera,
+      onResult: controller.cameraResult,
     ),
     final FingerspellExercise e => FingerspellExerciseView(
       exercise: e,
