@@ -1,9 +1,8 @@
-import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ishara_app/features/recognition/data/fake/fake_letter_classifier.dart';
 import 'package:ishara_app/features/recognition/data/fake/recognition_fixtures.dart';
@@ -30,7 +29,7 @@ void main() {
 
   test('scripted sequences parse back into frames', () {
     final json = jsonDecode(
-      File('test/fixtures/landmark_sequences/greeting_correct.json')
+      File('test/fixtures/landmark_sequences/motion_correct.json')
           .readAsStringSync(),
     );
     final frames = RecognitionFixtures.parseSequence(json as List);
@@ -151,30 +150,29 @@ void main() {
   });
 
   group('SignTemplateSource', () {
-    test('loads a greeting template from the assets', () async {
-      final template = await SignTemplateSource(FixtureBundle())
-          .load(RecognitionFixtures.greetingSignIds.first);
-      expect(template, isNotNull);
-      expect(template!.recordings, hasLength(3));
-      expect(template.recordings.first.first, hasLength(63));
-      expect(
-        template.thresholds.correct,
-        RecognitionFixtures.thresholds.correct,
-      );
-    });
-
-    test('a sign without a template is null', () async {
-      expect(await SignTemplateSource(_MissingBundle()).load('nope'), isNull);
+    test('loads every movement-letter template from the assets', () async {
+      final templates = await SignTemplateSource(_DiskBundle()).loadLetters();
+      expect(templates.keys, containsAll(['aa', 'u', 'o']));
+      expect(templates.values.every((t) => t.motion != null), isTrue);
     });
   });
 }
 
-class _MissingBundle extends CachingAssetBundle {
+/// [FixtureBundle] with an asset manifest listing the letter templates on
+/// disk (AssetManifest.bin only exists in a built app).
+class _DiskBundle extends FixtureBundle {
   @override
-  Future<ByteData> load(String key) =>
-      Future.error(FlutterError('Unable to load asset: $key'));
-
-  @override
-  Future<String> loadString(String key, {bool cache = true}) =>
-      Future.error(FlutterError('Unable to load asset: $key'));
+  Future<ByteData> load(String key) async {
+    if (key != 'AssetManifest.bin') return super.load(key);
+    final files = [
+      for (final f in Directory(SignTemplateSource.lettersRoot).listSync())
+        '${SignTemplateSource.lettersRoot}${f.uri.pathSegments.last}',
+    ];
+    return const StandardMessageCodec().encodeMessage({
+      for (final f in files)
+        f: [
+          {'asset': f},
+        ],
+    })!;
+  }
 }

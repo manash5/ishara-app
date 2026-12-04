@@ -119,7 +119,7 @@ progress on a sign.
 | `id` | uuid | |
 | `slug` | string | `^[a-z0-9_]+$`; the key used in `GET /signs/:slug` and in app routes |
 | `kind` | `"letter"` \| `"word"` | |
-| `category` | `"vowel"` \| `"consonant"` \| `"greeting"` \| `"etiquette"` | |
+| `category` | `"vowel"` \| `"consonant"` | v1 teaches letters only. The server may still hold `"greeting"`/`"etiquette"` rows (deferred); the app skips any sign whose category it doesn't teach |
 | `letterGroup` | `"vowel"` \| `"ka_varga"` \| `"cha_varga"` \| `"tta_varga"` \| `"ta_varga"` \| `"pa_varga"` \| `"ya_va"` \| `"sha_ha"` \| `"conjunct"` \| null | letters only |
 | `glyph` | string \| null | Devanagari character, letters only |
 | `meaningEn` | string | English gloss / romanisation |
@@ -147,7 +147,6 @@ verification" placeholder.
 | `recognise` | `options` string[4], `optionSlugs` string[4], `answerIndex` (animation → letter) |
 | `pickSign` | `meaning`, `optionSlugs` string[2–4], `answerIndex`, `optionCount` (letter → animation) |
 | `matchPairs` | `words` string[], `optionSlugs` string[] (sign of each word), `videoOrder` int[] (`videoOrder[row]` = index into `words`) |
-| `signIt` | `title`, `almostChip`, `almostHint`, `verified`, `fallback` (a `recognise` exercise) |
 | `fingerspell` | `letters` string[], `meaning`, `fallback` (a `recognise` exercise) |
 
 `fallback` replaces a camera exercise when the learner picks "Can't use the camera now". While camera detection
@@ -374,10 +373,10 @@ fetches every page (`limit=100`), caches the text list (never the URLs) and filt
 | Case | Fixture |
 |---|---|
 | page 1 (letters) | [`signs/list_page1`](../assets/mock_api/signs/list_page1.json) |
-| page 2 (last; words) | [`signs/list_page2`](../assets/mock_api/signs/list_page2.json) |
+| page 2 (last; more vowels) | [`signs/list_page2`](../assets/mock_api/signs/list_page2.json) |
 | `kind=letter` | [`signs/list_letters`](../assets/mock_api/signs/list_letters.json) |
-| `kind=word` | [`signs/list_words`](../assets/mock_api/signs/list_words.json) |
-| `category=greeting` | [`signs/list_category`](../assets/mock_api/signs/list_category.json) |
+| `kind=word` | [`signs/list_words`](../assets/mock_api/signs/list_words.json) (empty in v1) |
+| `category=consonant` | [`signs/list_category`](../assets/mock_api/signs/list_category.json) |
 
 ### `GET /signs/:slug` · public for now
 
@@ -435,7 +434,7 @@ checks this and that each fixture is a valid envelope.
 - Sessions get fresh tokens (`mock-access-<n>`), valid for 1 h.
 - `GET /lessons/:id` echoes the id.
 - `/complete` and `/progress/sync` remember each `clientEventId` (replay → duplicate).
-- `/signs/:slug` serves the full Namaste fixture. Other known slugs are built from their list entry, and unknown
+- `/signs/:slug` serves the full क (`ka`) fixture. Other known slugs are built from their list entry, and unknown
   slugs get `get_404`.
 - The mock is **off by default** (`USE_MOCK_API=false`): the app uses the real backend (`API_BASE_URL`, default
   `http://10.0.2.2:4000/api/v1`) for everything, auth included.

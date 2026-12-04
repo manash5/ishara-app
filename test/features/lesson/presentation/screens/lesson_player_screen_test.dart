@@ -11,7 +11,7 @@ import 'package:ishara_app/features/lesson/presentation/providers/lesson_player_
 import 'package:ishara_app/features/lesson/presentation/widgets/recognise_exercise_view.dart';
 import 'package:ishara_app/features/lesson/presentation/screens/lesson_player_screen.dart';
 import 'package:ishara_app/features/gamification/presentation/screens/out_of_hearts_screen.dart';
-import 'package:ishara_app/features/lesson/presentation/widgets/sign_it_exercise_view.dart';
+import 'package:ishara_app/features/lesson/presentation/widgets/fingerspell_exercise_view.dart';
 import 'package:ishara_app/features/lesson/presentation/widgets/watch_exercise_view.dart';
 import 'package:ishara_app/features/recognition/data/recognition_providers.dart';
 import 'package:material_ui/material_ui.dart';
@@ -148,8 +148,8 @@ void main() {
     testWidgets('use the dark theme', (tester) async {
       final c = await pumpPlayer(tester);
       await jumpTo(tester, c, 4);
-      expect(find.byType(SignItExerciseView), findsOneWidget);
-      final context = tester.element(find.byType(SignItExerciseView));
+      expect(find.byType(FingerspellExerciseView), findsOneWidget);
+      final context = tester.element(find.byType(FingerspellExerciseView));
       expect(Theme.of(context).brightness, Brightness.dark);
       expect(context.colors, IsharaColors.dark);
     });
@@ -171,24 +171,7 @@ void main() {
       expect(sheet.colors, IsharaColors.dark);
       await tapAndSettle(tester, find.text('Try again'));
       expect(find.byType(FeedbackSheet), findsNothing);
-      expect(find.byType(SignItExerciseView), findsOneWidget);
-      expect(heartsShown(tester), GameRules.maxHearts);
-    });
-
-    testWidgets('a different sign (wrong) never costs a heart either', (
-      tester,
-    ) async {
-      final c = await pumpPlayer(tester, camera: FakeCameraScenario.wrong);
-      await jumpTo(tester, c, 4);
-      await signOnCamera(tester);
-      expect(
-        find.text(
-          'That looked like a different sign. Watch the reference and '
-          'try again.',
-        ),
-        findsOneWidget,
-      );
-      expect(find.text('Try again'), findsOneWidget);
+      expect(find.byType(FingerspellExerciseView), findsOneWidget);
       expect(heartsShown(tester), GameRules.maxHearts);
     });
 
@@ -198,19 +181,13 @@ void main() {
       final c = await pumpPlayer(tester);
       await jumpTo(tester, c, 4);
       await tapAndSettle(tester, find.text('Can’t use the camera now'));
-      expect(find.byType(SignItExerciseView), findsNothing);
+      expect(find.byType(FingerspellExerciseView), findsNothing);
       expect(find.byType(RecogniseExerciseView), findsOneWidget);
-      expect(find.text('Namaste'), findsOneWidget);
+      expect(find.text('कमल · lotus'), findsOneWidget);
       // Back in the light theme, no penalty.
       final context = tester.element(find.byType(RecogniseExerciseView));
       expect(Theme.of(context).brightness, Brightness.light);
       expect(heartsShown(tester), GameRules.maxHearts);
-      // The fingerspelling exercise after it is swapped too.
-      await tapAndSettle(tester, find.text('Namaste'));
-      await tapAndSettle(tester, find.text('Check'));
-      await tapAndSettle(tester, find.text('Continue').last);
-      expect(find.byType(RecogniseExerciseView), findsOneWidget);
-      expect(find.text('कमल · lotus'), findsOneWidget);
     });
 
     testWidgets('skip from the almost sheet', (tester) async {

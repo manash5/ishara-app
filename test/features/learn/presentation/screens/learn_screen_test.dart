@@ -57,7 +57,7 @@ void main() {
       expect((stats.streak, stats.xp, stats.hearts), (12, 1240, 5));
 
       // Base camp banner for Unit 1 with its progress.
-      expect(find.text('Greetings & etiquette'), findsOneWidget);
+      expect(find.text('Vowels & first consonants'), findsOneWidget);
       expect(find.text('4/12'), findsOneWidget);
 
       // Waypoints: two learned, a review, prayer flags, the current card.
@@ -90,13 +90,13 @@ void main() {
     });
   }
 
-  testWidgets('the trail climbs: base camp, then Hello, then the current', (
+  testWidgets('the trail climbs: base camp, then अ आ, then the current', (
     tester,
   ) async {
     await pumpLearn(tester);
-    final hello = tester.getCenter(find.text('Hello'));
+    final hello = tester.getCenter(find.text('अ आ'));
     final current = tester.getCenter(find.byType(CurrentLessonCard));
-    final banner = tester.getCenter(find.text('Greetings & etiquette'));
+    final banner = tester.getCenter(find.text('Vowels & first consonants'));
     expect(hello.dy, greaterThan(current.dy));
     expect(banner.dy, greaterThan(hello.dy));
   });
@@ -252,13 +252,13 @@ void main() {
 
   testWidgets('learned waypoints reopen their lesson', (tester) async {
     await pumpLearn(tester);
-    await tester.tap(find.text('Namaste'));
+    await tester.tap(find.text('क ख'));
     await tester.pumpAndSettle();
     // The sheet names the tapped node's lesson.
     expect(
       find.descendant(
         of: find.byType(LearnLessonSheet),
-        matching: find.text('Namaste'),
+        matching: find.text('क ख'),
       ),
       findsOneWidget,
     );
@@ -283,7 +283,7 @@ void main() {
   ) async {
     final handle = tester.ensureSemantics();
     await pumpLearn(tester);
-    expect(find.bySemanticsLabel('Namaste, Learned'), findsOneWidget);
+    expect(find.bySemanticsLabel('क ख, Learned'), findsOneWidget);
     expect(find.bySemanticsLabel('Sorry, Locked'), findsOneWidget);
     handle.dispose();
   });
@@ -309,7 +309,7 @@ void main() {
     double helloOpacity() => tester
         .widget<Opacity>(
           find
-              .ancestor(of: find.text('Hello'), matching: find.byType(Opacity))
+              .ancestor(of: find.text('अ आ'), matching: find.byType(Opacity))
               .first,
         )
         .opacity;
@@ -468,7 +468,7 @@ void main() {
       );
       await pumpApi(tester);
       expect(find.byType(LearnPathView), findsOneWidget);
-      expect(find.text('Greetings & etiquette'), findsOneWidget);
+      expect(find.text('Vowels & first consonants'), findsOneWidget);
       expect(find.byType(CurrentLessonCard), findsOneWidget);
       expect(find.text('Couldn’t load your path'), findsNothing);
       expect(find.text(const NetworkFailure().message), findsNothing);

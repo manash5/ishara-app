@@ -1,4 +1,4 @@
-// Writes the synthetic recognition fixtures and greeting templates.
+// Writes the synthetic recognition fixtures (fake-camera landmark sequences).
 //
 //   dart run tool/generate_recognition_fixtures.dart
 //

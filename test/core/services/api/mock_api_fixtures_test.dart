@@ -126,7 +126,7 @@ void main() {
 
     test('lesson', () {
       final lesson = LessonDto.fromJson(data('lessons/get_200')).toEntity();
-      expect(lesson.exercises, hasLength(6));
+      expect(lesson.exercises, hasLength(5));
       expect(lesson.summary!.title, 'अ आ क ख');
     });
 
@@ -159,12 +159,12 @@ void main() {
           SignDto.fromJson(s as Map<String, dynamic>).toEntity();
         }
       }
-      final namaste = SignDto.fromJson(data('signs/get_200')).toEntity();
-      expect(namaste.slug, 'namaste');
+      final ka = SignDto.fromJson(data('signs/get_200')).toEntity();
+      expect(ka.slug, 'ka');
       // No invented NSL text (CLAUDE.md content rule).
-      expect(namaste.howTo, isNull);
-      expect(namaste.howToSteps, isEmpty);
-      expect(namaste.verification, SignVerification.placeholder);
+      expect(ka.howTo, isNull);
+      expect(ka.howToSteps, isEmpty);
+      expect(ka.verification, SignVerification.placeholder);
     });
 
     test('leaderboard', () {

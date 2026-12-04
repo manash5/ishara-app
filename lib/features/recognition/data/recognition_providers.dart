@@ -36,22 +36,10 @@ class FakeCameraSettings extends _$FakeCameraSettings {
 bool useRealRecognition(Ref ref) =>
     !FeatureFlags.fakeCamera && !kIsWeb && Platform.isAndroid;
 
-/// What a camera screen is looking for: a greeting, a word, one letter, or
-/// nothing in particular (setup check).
+/// What a camera screen is looking for: a word, one letter, or nothing in
+/// particular (setup check).
 sealed class CameraTarget {
   const CameraTarget();
-}
-
-final class GreetingTarget extends CameraTarget {
-  const GreetingTarget(this.signId);
-  final String signId;
-
-  @override
-  bool operator ==(Object other) =>
-      other is GreetingTarget && other.signId == signId;
-
-  @override
-  int get hashCode => signId.hashCode;
 }
 
 final class WordTarget extends CameraTarget {
@@ -136,7 +124,6 @@ HandLandmarkSource handLandmarkSource(Ref ref, CameraTarget target) {
   final scenario = ref.watch(fakeCameraSettingsProvider);
   final hands = SyntheticHands();
   final List<HandFrame?> script = switch (target) {
-    GreetingTarget(:final signId) => hands.greetingScenario(signId, scenario),
     WordTarget(:final letters) => hands.fingerspellScenario(letters, scenario),
     LetterTarget(:final slug) => hands.fingerspellScenario([
       SyntheticHands.glyphForSlug(slug) ??
@@ -175,8 +162,3 @@ Future<Map<String, SignTemplate>> motionLetterTemplates(Ref ref) async =>
     ref.watch(useRealRecognitionProvider)
     ? ref.watch(signTemplateSourceProvider).loadLetters()
     : const {};
-
-/// A greeting's reference templates (null when the sign has none yet).
-@Riverpod(keepAlive: true)
-Future<SignTemplate?> signTemplate(Ref ref, String signId) =>
-    ref.watch(signTemplateSourceProvider).load(signId);

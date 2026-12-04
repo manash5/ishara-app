@@ -66,7 +66,6 @@ void main() {
         RecogniseExercise,
         PickSignExercise,
         MatchPairsExercise,
-        RecogniseExercise, // Sign it → its fallback
         RecogniseExercise, // Fingerspell → its fallback
       ]);
       expect(c.read(lessonPlayerProvider(id)).cameraSkipped, isFalse);
@@ -82,7 +81,6 @@ void main() {
       RecogniseExercise,
       PickSignExercise,
       MatchPairsExercise,
-      SignItExercise,
       FingerspellExercise,
     ]);
   });
@@ -107,7 +105,7 @@ void main() {
       expect(player().check(), FeedbackResult.correct);
       expect(state().phase, LessonPhase.feedback);
       expect(state().hearts, GameRules.maxHearts);
-      expect(state().progress, 2 / 6);
+      expect(state().progress, 2 / 5);
     });
 
     test('wrong answer costs one heart and counts a mistake', () {
@@ -176,8 +174,10 @@ void main() {
   });
 
   group('camera exercises never cost hearts', () {
-    test('sign it: almost shows the hint, retry returns to answering', () {
+    test('fingerspell: one result per letter, then the correct sheet', () {
       toIndex(4);
+      expect(player().cameraResult(CameraOutcome.correct), isNull);
+      expect(state().letterIndex, 1);
       expect(
         player().cameraResult(CameraOutcome.almost),
         FeedbackResult.almost,
@@ -188,22 +188,6 @@ void main() {
       player().retry();
       expect(state().phase, LessonPhase.answering);
       expect(state().cameraOutcome, isNull);
-      expect(
-        player().cameraResult(CameraOutcome.correct),
-        FeedbackResult.correct,
-      );
-    });
-
-    test('fingerspell: one result per letter, then the correct sheet', () {
-      toIndex(5);
-      expect(player().cameraResult(CameraOutcome.correct), isNull);
-      expect(state().letterIndex, 1);
-      expect(
-        player().cameraResult(CameraOutcome.almost),
-        FeedbackResult.almost,
-      );
-      expect(state().hearts, GameRules.maxHearts);
-      player().retry();
       expect(player().cameraResult(CameraOutcome.correct), isNull);
       expect(
         player().cameraResult(CameraOutcome.correct),
@@ -265,7 +249,7 @@ void main() {
   });
 
   test('continuing past the last exercise finishes the lesson', () {
-    toIndex(5);
+    toIndex(4);
     player().continueNext();
     expect(state().phase, LessonPhase.finished);
     expect(state().progress, 1);
@@ -278,7 +262,7 @@ void main() {
       ..select(1)
       ..check()
       ..continueNext();
-    toIndex(5);
+    toIndex(4);
     player().continueNext();
 
     final attempt = container.read(lessonAttemptsProvider)[id]!;

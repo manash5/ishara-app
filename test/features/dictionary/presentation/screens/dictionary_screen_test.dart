@@ -21,8 +21,8 @@ import '../../../../helpers/pump_themed.dart';
 import '../../../../helpers/sign_builder.dart';
 import '../../../../helpers/test_hive.dart';
 
-/// The mock API serves 6 letters (अ आ / क ख ग घ) and 5 words (3 greetings,
-/// 2 etiquette); none has media yet, so every poster is a placeholder.
+/// The mock API serves 11 letters (vowels अ आ इ ई उ ऊ ऋ, then क ख ग घ); none
+/// has media yet, so every poster is a placeholder.
 Future<void> _pump(
   WidgetTester tester, {
   ThemeMode mode = ThemeMode.light,
@@ -69,12 +69,11 @@ void main() {
         expect(find.text('Search signs'), findsOneWidget);
         expect(find.text('All signs'), findsOneWidget);
         expect(find.text('A–Z'), findsOneWidget);
+        expect(find.widgetWithText(IsharaChip, 'Greetings'), findsNothing);
         for (final chip in [
           'All',
           'Vowels',
           'Consonants',
-          'Greetings',
-          'Etiquette',
         ]) {
           expect(find.widgetWithText(IsharaChip, chip), findsOneWidget);
         }
@@ -92,11 +91,11 @@ void main() {
     }
 
     testWidgets(
-      'letters sit under chart headings, in chart order, then words',
+      'letters sit under chart headings, in chart order',
       (tester) async {
         await _pump(tester);
 
-        final headings = ['Vowels', 'क-वर्ग', 'Greetings', 'Etiquette'];
+        final headings = ['Vowels', 'क-वर्ग'];
         for (final h in headings) {
           expect(
             find.widgetWithText(SectionHeader, h, skipOffstage: false),
@@ -123,9 +122,8 @@ void main() {
         expect(_y(tester, _tile('अ')), greaterThan(heading('Vowels')));
         expect(_y(tester, _tile('आ')), lessThan(heading('क-वर्ग')));
         expect(_y(tester, _tile('क')), greaterThan(heading('क-वर्ग')));
-        expect(_y(tester, _tile('घ')), lessThan(heading('Greetings')));
-        expect(_y(tester, _tile('Namaste')), greaterThan(heading('Greetings')));
-        expect(_y(tester, _tile('Sorry')), greaterThan(heading('Etiquette')));
+        expect(_y(tester, _tile('ऋ')), lessThan(heading('क-वर्ग')));
+        expect(_y(tester, _tile('घ')), greaterThan(heading('क-वर्ग')));
       },
     );
 
@@ -136,10 +134,6 @@ void main() {
 
       expect(
         find.descendant(of: _tile('क'), matching: find.text('ka')),
-        findsOneWidget,
-      );
-      expect(
-        find.descendant(of: _tile('Namaste'), matching: find.text('Greetings')),
         findsOneWidget,
       );
       final poster = tester.widget<SignAnimation>(
@@ -172,12 +166,12 @@ void main() {
   group('search and filters', () {
     testWidgets('search narrows the list and its headings', (tester) async {
       await _pump(tester);
-      await tester.enterText(find.byType(TextField), 'thank');
+      await tester.enterText(find.byType(TextField), 'gha');
       await tester.pump();
 
-      expect(_tile('Thank you'), findsOneWidget);
+      expect(_tile('घ'), findsOneWidget);
       expect(find.byType(SignListTile), findsOneWidget);
-      expect(find.widgetWithText(SectionHeader, 'Greetings'), findsOneWidget);
+      expect(find.widgetWithText(SectionHeader, 'क-वर्ग'), findsOneWidget);
       expect(find.widgetWithText(SectionHeader, 'Vowels'), findsNothing);
     });
 
@@ -215,7 +209,6 @@ void main() {
 
       expect(_tile('क'), findsOneWidget);
       expect(_tile('अ'), findsNothing);
-      expect(_tile('Namaste'), findsNothing);
       final chip = tester.widget<IsharaChip>(
         find.widgetWithText(IsharaChip, 'Consonants'),
       );
@@ -223,7 +216,7 @@ void main() {
 
       await tester.tap(find.widgetWithText(IsharaChip, 'All'));
       await tester.pump();
-      expect(_tile('Namaste'), findsOneWidget);
+      expect(_tile('अ'), findsOneWidget);
     });
 
     testWidgets('A–Z is one alphabetical list without headings', (
@@ -236,10 +229,6 @@ void main() {
       expect(
         find.widgetWithText(SectionHeader, 'Vowels', skipOffstage: false),
         findsNothing,
-      );
-      expect(
-        _y(tester, _tile('Good morning')),
-        lessThan(_y(tester, _tile('Namaste'))),
       );
       // "a" < "gha" < "ka": by English meaning.
       expect(_y(tester, _tile('अ')), lessThan(_y(tester, _tile('घ'))));
@@ -337,10 +326,10 @@ void main() {
       expect(find.byType(SignListTile, skipOffstage: false), findsNWidgets(11));
       expect(find.text('Couldn’t load signs'), findsNothing);
 
-      await tester.enterText(find.byType(TextField), 'thank');
+      await tester.enterText(find.byType(TextField), 'gha');
       await tester.pump();
       expect(find.byType(SignListTile), findsOneWidget);
-      expect(_tile('Thank you'), findsOneWidget);
+      expect(_tile('घ'), findsOneWidget);
     });
   });
 

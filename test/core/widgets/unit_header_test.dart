@@ -10,7 +10,7 @@ void main() {
     width: 364,
     child: UnitHeader(
       unit: 1,
-      title: 'Greetings & etiquette',
+      title: 'Vowels & first consonants',
       learned: 4,
       total: 12,
       color: color,
@@ -47,7 +47,7 @@ void main() {
                 as ShapeDecoration;
         expect(outer.color, lip);
         expect(textColor(tester, 'UNIT 1'), fg);
-        expect(textColor(tester, 'Greetings & etiquette'), fg);
+        expect(textColor(tester, 'Vowels & first consonants'), fg);
         expect(
           textColor(tester, '4 of 12 signs learned'),
           fg.withValues(alpha: IsharaSizes.subtitleOpacity),
@@ -77,7 +77,7 @@ void main() {
     await pumpThemed(tester, header(UnitColor.teal, onGuide: () => taps++));
     expect(
       find.bySemanticsLabel(
-        'Unit 1: Greetings & etiquette, 4 of 12 signs learned',
+        'Unit 1: Vowels & first consonants, 4 of 12 signs learned',
       ),
       findsOneWidget,
     );

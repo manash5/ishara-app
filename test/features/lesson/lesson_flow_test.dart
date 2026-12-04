@@ -12,7 +12,6 @@ import 'package:ishara_app/features/lesson/presentation/widgets/fingerspell_exer
 import 'package:ishara_app/features/lesson/presentation/widgets/match_pairs_exercise_view.dart';
 import 'package:ishara_app/features/lesson/presentation/widgets/pick_sign_exercise_view.dart';
 import 'package:ishara_app/features/lesson/presentation/widgets/recognise_exercise_view.dart';
-import 'package:ishara_app/features/lesson/presentation/widgets/sign_it_exercise_view.dart';
 import 'package:ishara_app/features/lesson/presentation/widgets/watch_exercise_view.dart';
 
 import '../../helpers/pump_app.dart';
@@ -81,12 +80,6 @@ void main() {
       await tapAndSettle(tester, find.byType(VideoOption).at(row));
     }
     await checkAndContinue(tester);
-
-    // 23 Sign it: the fake camera (correct by default) signs Namaste.
-    expect(find.byType(SignItExerciseView), findsOneWidget);
-    await tester.pump(const Duration(seconds: 4));
-    await tester.pumpAndSettle();
-    await tapAndSettle(tester, sheetButton('Continue'));
 
     // 25 Fingerspell: the fake camera spells every letter.
     expect(find.byType(FingerspellExerciseView), findsOneWidget);

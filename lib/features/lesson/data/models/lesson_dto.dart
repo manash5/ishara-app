@@ -26,7 +26,10 @@ abstract class LessonDto with _$LessonDto {
     id: lesson.id,
     summary: lesson.toEntity(),
     exercises: [for (final e in exercises) e.toEntity()],
-    signs: [for (final s in signs) s.toEntity()],
+    signs: [
+      for (final s in signs)
+        if (s.isSupported) s.toEntity(),
+    ],
   );
 }
 
@@ -74,17 +77,6 @@ sealed class ExerciseDto with _$ExerciseDto {
     required List<int> videoOrder,
     @Default([]) List<String> optionSlugs,
   }) = MatchPairsExerciseDto;
-
-  @FreezedUnionValue('signIt')
-  const factory ExerciseDto.signIt({
-    required String signId,
-    String? signSlug,
-    required String title,
-    required String almostChip,
-    required String almostHint,
-    required ExerciseDto fallback,
-    @Default(false) bool verified,
-  }) = SignItExerciseDto;
 
   @FreezedUnionValue('fingerspell')
   const factory ExerciseDto.fingerspell({
@@ -156,22 +148,6 @@ sealed class ExerciseDto with _$ExerciseDto {
         words: words,
         videoOrder: videoOrder,
         optionSlugs: optionSlugs,
-      ),
-    SignItExerciseDto(
-      :final signId,
-      :final signSlug,
-      :final title,
-      :final almostChip,
-      :final almostHint,
-      :final fallback,
-    ) =>
-      SignItExercise(
-        signId: signId,
-        signSlug: signSlug,
-        title: title,
-        almostChip: almostChip,
-        almostHint: almostHint,
-        fallback: _recognise(fallback),
       ),
     FingerspellExerciseDto(
       :final signId,

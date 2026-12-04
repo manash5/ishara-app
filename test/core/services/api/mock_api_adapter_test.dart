@@ -187,21 +187,21 @@ void main() {
       expect(await count({}), 6);
       expect(await count({'page': 2}), 5);
       expect(await count({'kind': 'letter'}), 6);
-      expect(await count({'kind': 'word'}), 5);
-      expect(await count({'category': 'greeting'}), 3);
+      expect(await count({'kind': 'word'}), 0);
+      expect(await count({'category': 'consonant'}), 4);
     });
 
-    test('sign detail by slug: Namaste, built for others, else 404', () async {
-      final namaste = data(
-        (await client.get(ApiEndpoints.getSignBySlug(FixtureIds.namasteSlug)))
-            .data,
-      );
-      expect(namaste['id'], FixtureIds.namaste);
+    test('sign detail by slug: क, built for others, else 404', () async {
       final ka = data(
-        (await client.get(ApiEndpoints.getSignBySlug('ka'))).data,
+        (await client.get(ApiEndpoints.getSignBySlug(FixtureIds.kaSlug))).data,
       );
+      expect(ka['id'], FixtureIds.ka);
       expect(ka['glyph'], 'क');
       expect(ka['kind'], 'letter');
+      final ri = data(
+        (await client.get(ApiEndpoints.getSignBySlug('ri'))).data,
+      );
+      expect(ri['glyph'], 'ऋ');
       await expectLater(
         client.get(ApiEndpoints.getSignBySlug('unknown')),
         throwsA(isA<NotFoundException>()),

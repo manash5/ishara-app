@@ -3,7 +3,7 @@ import 'dart:typed_data';
 import '../../../core/config/game_rules.dart';
 import 'motion_features.dart';
 
-/// Records a greeting as normalised frames: from when the hand appears until
+/// Records a movement sign (e.g. a movement letter) as normalised frames: from when the hand appears until
 /// the learner has moved and then held still for [hold] ("Hold the sign for 1
 /// second"), or [maxDuration] at most. Losing the hand starts over.
 class SignSequenceRecorder {

@@ -87,7 +87,7 @@ Widget _lessonKit() => ListView(
     LessonProgressHeader(progress: 0.4, hearts: 5, onClose: () {}),
     UnitHeader(
       unit: 1,
-      title: 'Greetings & etiquette',
+      title: 'Vowels & first consonants',
       learned: 4,
       total: 12,
       onGuide: () {},

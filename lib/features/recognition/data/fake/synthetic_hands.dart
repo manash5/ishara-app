@@ -80,10 +80,10 @@ class SyntheticHands {
     return null;
   }
 
-  /// A synthetic greeting motion: keyframes derived from [signId], so each
-  /// sign gets its own movement.
-  static List<HandPose> greetingKeyframes(String signId) {
-    final r = math.Random(signId.codeUnits.fold<int>(17, (h, c) => h * 31 + c));
+  /// A synthetic movement sign: keyframes derived from [seed], so each seed
+  /// gets its own movement (generic DTW test data, not NSL).
+  static List<HandPose> motionKeyframes(String seed) {
+    final r = math.Random(seed.codeUnits.fold<int>(17, (h, c) => h * 31 + c));
     HandPose pose() => HandPose([
       for (var i = 0; i < 5; i++) r.nextDouble(),
     ], tilt: (r.nextDouble() - 0.5) * 0.8);
@@ -211,13 +211,10 @@ class SyntheticHands {
 
   // ---- Scenarios ----
 
-  /// The frames a fake camera shows for a greeting: a moment with no hand,
-  /// then the signing ([scenario] decides how well).
-  List<HandFrame?> greetingScenario(
-    String signId,
-    FakeCameraScenario scenario,
-  ) {
-    final keys = greetingKeyframes(signId);
+  /// The frames a fake camera shows for a movement sign: a moment with no
+  /// hand, then the signing ([scenario] decides how well).
+  List<HandFrame?> motionScenario(String seed, FakeCameraScenario scenario) {
+    final keys = motionKeyframes(seed);
     final empty = List<HandFrame?>.filled(6, null);
     final start = frameTime * empty.length;
     return switch (scenario) {
@@ -243,16 +240,16 @@ class SyntheticHands {
       // Another sign altogether.
       FakeCameraScenario.wrong => [
         ...empty,
-        ...motion(greetingKeyframes('$signId-other'), start: start),
+        ...motion(motionKeyframes('$seed-other'), start: start),
       ],
     };
   }
 
-  /// The reference recordings for a greeting template: the same motion at
+  /// The reference recordings for a motion template: the same movement at
   /// three speeds.
-  List<List<HandFrame>> greetingRecordings(String signId) => [
+  List<List<HandFrame>> motionRecordings(String seed) => [
     for (final ms in const [1000, 1200, 1400])
-      motion(greetingKeyframes(signId), move: Duration(milliseconds: ms)),
+      motion(motionKeyframes(seed), move: Duration(milliseconds: ms)),
   ];
 
   /// Fingerspelling [letters]: each held ~0.9 s with a short change between.

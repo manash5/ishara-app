@@ -338,10 +338,6 @@ ExerciseDto _$ExerciseDtoFromJson(
           return MatchPairsExerciseDto.fromJson(
             json
           );
-                case 'signIt':
-          return SignItExerciseDto.fromJson(
-            json
-          );
                 case 'fingerspell':
           return FingerspellExerciseDto.fromJson(
             json
@@ -441,15 +437,14 @@ extension ExerciseDtoPatterns on ExerciseDto {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( WatchExerciseDto value)?  watch,TResult Function( RecogniseExerciseDto value)?  recognise,TResult Function( PickSignExerciseDto value)?  pickSign,TResult Function( MatchPairsExerciseDto value)?  matchPairs,TResult Function( SignItExerciseDto value)?  signIt,TResult Function( FingerspellExerciseDto value)?  fingerspell,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( WatchExerciseDto value)?  watch,TResult Function( RecogniseExerciseDto value)?  recognise,TResult Function( PickSignExerciseDto value)?  pickSign,TResult Function( MatchPairsExerciseDto value)?  matchPairs,TResult Function( FingerspellExerciseDto value)?  fingerspell,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case WatchExerciseDto() when watch != null:
 return watch(_that);case RecogniseExerciseDto() when recognise != null:
 return recognise(_that);case PickSignExerciseDto() when pickSign != null:
 return pickSign(_that);case MatchPairsExerciseDto() when matchPairs != null:
-return matchPairs(_that);case SignItExerciseDto() when signIt != null:
-return signIt(_that);case FingerspellExerciseDto() when fingerspell != null:
+return matchPairs(_that);case FingerspellExerciseDto() when fingerspell != null:
 return fingerspell(_that);case _:
   return orElse();
 
@@ -468,15 +463,14 @@ return fingerspell(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( WatchExerciseDto value)  watch,required TResult Function( RecogniseExerciseDto value)  recognise,required TResult Function( PickSignExerciseDto value)  pickSign,required TResult Function( MatchPairsExerciseDto value)  matchPairs,required TResult Function( SignItExerciseDto value)  signIt,required TResult Function( FingerspellExerciseDto value)  fingerspell,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( WatchExerciseDto value)  watch,required TResult Function( RecogniseExerciseDto value)  recognise,required TResult Function( PickSignExerciseDto value)  pickSign,required TResult Function( MatchPairsExerciseDto value)  matchPairs,required TResult Function( FingerspellExerciseDto value)  fingerspell,}){
 final _that = this;
 switch (_that) {
 case WatchExerciseDto():
 return watch(_that);case RecogniseExerciseDto():
 return recognise(_that);case PickSignExerciseDto():
 return pickSign(_that);case MatchPairsExerciseDto():
-return matchPairs(_that);case SignItExerciseDto():
-return signIt(_that);case FingerspellExerciseDto():
+return matchPairs(_that);case FingerspellExerciseDto():
 return fingerspell(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
@@ -491,15 +485,14 @@ return fingerspell(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( WatchExerciseDto value)?  watch,TResult? Function( RecogniseExerciseDto value)?  recognise,TResult? Function( PickSignExerciseDto value)?  pickSign,TResult? Function( MatchPairsExerciseDto value)?  matchPairs,TResult? Function( SignItExerciseDto value)?  signIt,TResult? Function( FingerspellExerciseDto value)?  fingerspell,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( WatchExerciseDto value)?  watch,TResult? Function( RecogniseExerciseDto value)?  recognise,TResult? Function( PickSignExerciseDto value)?  pickSign,TResult? Function( MatchPairsExerciseDto value)?  matchPairs,TResult? Function( FingerspellExerciseDto value)?  fingerspell,}){
 final _that = this;
 switch (_that) {
 case WatchExerciseDto() when watch != null:
 return watch(_that);case RecogniseExerciseDto() when recognise != null:
 return recognise(_that);case PickSignExerciseDto() when pickSign != null:
 return pickSign(_that);case MatchPairsExerciseDto() when matchPairs != null:
-return matchPairs(_that);case SignItExerciseDto() when signIt != null:
-return signIt(_that);case FingerspellExerciseDto() when fingerspell != null:
+return matchPairs(_that);case FingerspellExerciseDto() when fingerspell != null:
 return fingerspell(_that);case _:
   return null;
 
@@ -517,14 +510,13 @@ return fingerspell(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String signId,  String? signSlug,  String title,  String? description,  String tip,  bool verified)?  watch,TResult Function( String signId,  String? signSlug,  List<String> options,  int answerIndex,  List<String> optionSlugs)?  recognise,TResult Function( String signId,  String? signSlug,  String meaning,  int answerIndex,  int optionCount,  List<String> optionSlugs)?  pickSign,TResult Function( String signId,  String? signSlug,  List<String> words,  List<int> videoOrder,  List<String> optionSlugs)?  matchPairs,TResult Function( String signId,  String? signSlug,  String title,  String almostChip,  String almostHint,  ExerciseDto fallback,  bool verified)?  signIt,TResult Function( String signId,  String? signSlug,  List<String> letters,  String meaning,  ExerciseDto fallback)?  fingerspell,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String signId,  String? signSlug,  String title,  String? description,  String tip,  bool verified)?  watch,TResult Function( String signId,  String? signSlug,  List<String> options,  int answerIndex,  List<String> optionSlugs)?  recognise,TResult Function( String signId,  String? signSlug,  String meaning,  int answerIndex,  int optionCount,  List<String> optionSlugs)?  pickSign,TResult Function( String signId,  String? signSlug,  List<String> words,  List<int> videoOrder,  List<String> optionSlugs)?  matchPairs,TResult Function( String signId,  String? signSlug,  List<String> letters,  String meaning,  ExerciseDto fallback)?  fingerspell,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case WatchExerciseDto() when watch != null:
 return watch(_that.signId,_that.signSlug,_that.title,_that.description,_that.tip,_that.verified);case RecogniseExerciseDto() when recognise != null:
 return recognise(_that.signId,_that.signSlug,_that.options,_that.answerIndex,_that.optionSlugs);case PickSignExerciseDto() when pickSign != null:
 return pickSign(_that.signId,_that.signSlug,_that.meaning,_that.answerIndex,_that.optionCount,_that.optionSlugs);case MatchPairsExerciseDto() when matchPairs != null:
-return matchPairs(_that.signId,_that.signSlug,_that.words,_that.videoOrder,_that.optionSlugs);case SignItExerciseDto() when signIt != null:
-return signIt(_that.signId,_that.signSlug,_that.title,_that.almostChip,_that.almostHint,_that.fallback,_that.verified);case FingerspellExerciseDto() when fingerspell != null:
+return matchPairs(_that.signId,_that.signSlug,_that.words,_that.videoOrder,_that.optionSlugs);case FingerspellExerciseDto() when fingerspell != null:
 return fingerspell(_that.signId,_that.signSlug,_that.letters,_that.meaning,_that.fallback);case _:
   return orElse();
 
@@ -543,14 +535,13 @@ return fingerspell(_that.signId,_that.signSlug,_that.letters,_that.meaning,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String signId,  String? signSlug,  String title,  String? description,  String tip,  bool verified)  watch,required TResult Function( String signId,  String? signSlug,  List<String> options,  int answerIndex,  List<String> optionSlugs)  recognise,required TResult Function( String signId,  String? signSlug,  String meaning,  int answerIndex,  int optionCount,  List<String> optionSlugs)  pickSign,required TResult Function( String signId,  String? signSlug,  List<String> words,  List<int> videoOrder,  List<String> optionSlugs)  matchPairs,required TResult Function( String signId,  String? signSlug,  String title,  String almostChip,  String almostHint,  ExerciseDto fallback,  bool verified)  signIt,required TResult Function( String signId,  String? signSlug,  List<String> letters,  String meaning,  ExerciseDto fallback)  fingerspell,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String signId,  String? signSlug,  String title,  String? description,  String tip,  bool verified)  watch,required TResult Function( String signId,  String? signSlug,  List<String> options,  int answerIndex,  List<String> optionSlugs)  recognise,required TResult Function( String signId,  String? signSlug,  String meaning,  int answerIndex,  int optionCount,  List<String> optionSlugs)  pickSign,required TResult Function( String signId,  String? signSlug,  List<String> words,  List<int> videoOrder,  List<String> optionSlugs)  matchPairs,required TResult Function( String signId,  String? signSlug,  List<String> letters,  String meaning,  ExerciseDto fallback)  fingerspell,}) {final _that = this;
 switch (_that) {
 case WatchExerciseDto():
 return watch(_that.signId,_that.signSlug,_that.title,_that.description,_that.tip,_that.verified);case RecogniseExerciseDto():
 return recognise(_that.signId,_that.signSlug,_that.options,_that.answerIndex,_that.optionSlugs);case PickSignExerciseDto():
 return pickSign(_that.signId,_that.signSlug,_that.meaning,_that.answerIndex,_that.optionCount,_that.optionSlugs);case MatchPairsExerciseDto():
-return matchPairs(_that.signId,_that.signSlug,_that.words,_that.videoOrder,_that.optionSlugs);case SignItExerciseDto():
-return signIt(_that.signId,_that.signSlug,_that.title,_that.almostChip,_that.almostHint,_that.fallback,_that.verified);case FingerspellExerciseDto():
+return matchPairs(_that.signId,_that.signSlug,_that.words,_that.videoOrder,_that.optionSlugs);case FingerspellExerciseDto():
 return fingerspell(_that.signId,_that.signSlug,_that.letters,_that.meaning,_that.fallback);}
 }
 /// A variant of `when` that fallback to returning `null`
@@ -565,14 +556,13 @@ return fingerspell(_that.signId,_that.signSlug,_that.letters,_that.meaning,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String signId,  String? signSlug,  String title,  String? description,  String tip,  bool verified)?  watch,TResult? Function( String signId,  String? signSlug,  List<String> options,  int answerIndex,  List<String> optionSlugs)?  recognise,TResult? Function( String signId,  String? signSlug,  String meaning,  int answerIndex,  int optionCount,  List<String> optionSlugs)?  pickSign,TResult? Function( String signId,  String? signSlug,  List<String> words,  List<int> videoOrder,  List<String> optionSlugs)?  matchPairs,TResult? Function( String signId,  String? signSlug,  String title,  String almostChip,  String almostHint,  ExerciseDto fallback,  bool verified)?  signIt,TResult? Function( String signId,  String? signSlug,  List<String> letters,  String meaning,  ExerciseDto fallback)?  fingerspell,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String signId,  String? signSlug,  String title,  String? description,  String tip,  bool verified)?  watch,TResult? Function( String signId,  String? signSlug,  List<String> options,  int answerIndex,  List<String> optionSlugs)?  recognise,TResult? Function( String signId,  String? signSlug,  String meaning,  int answerIndex,  int optionCount,  List<String> optionSlugs)?  pickSign,TResult? Function( String signId,  String? signSlug,  List<String> words,  List<int> videoOrder,  List<String> optionSlugs)?  matchPairs,TResult? Function( String signId,  String? signSlug,  List<String> letters,  String meaning,  ExerciseDto fallback)?  fingerspell,}) {final _that = this;
 switch (_that) {
 case WatchExerciseDto() when watch != null:
 return watch(_that.signId,_that.signSlug,_that.title,_that.description,_that.tip,_that.verified);case RecogniseExerciseDto() when recognise != null:
 return recognise(_that.signId,_that.signSlug,_that.options,_that.answerIndex,_that.optionSlugs);case PickSignExerciseDto() when pickSign != null:
 return pickSign(_that.signId,_that.signSlug,_that.meaning,_that.answerIndex,_that.optionCount,_that.optionSlugs);case MatchPairsExerciseDto() when matchPairs != null:
-return matchPairs(_that.signId,_that.signSlug,_that.words,_that.videoOrder,_that.optionSlugs);case SignItExerciseDto() when signIt != null:
-return signIt(_that.signId,_that.signSlug,_that.title,_that.almostChip,_that.almostHint,_that.fallback,_that.verified);case FingerspellExerciseDto() when fingerspell != null:
+return matchPairs(_that.signId,_that.signSlug,_that.words,_that.videoOrder,_that.optionSlugs);case FingerspellExerciseDto() when fingerspell != null:
 return fingerspell(_that.signId,_that.signSlug,_that.letters,_that.meaning,_that.fallback);case _:
   return null;
 
@@ -951,102 +941,6 @@ as List<String>,
 }
 
 
-}
-
-/// @nodoc
-@JsonSerializable()
-
-class SignItExerciseDto extends ExerciseDto {
-  const SignItExerciseDto({required this.signId, this.signSlug, required this.title, required this.almostChip, required this.almostHint, required this.fallback, this.verified = false,  String? $type}): $type = $type ?? 'signIt',super._();
-  factory SignItExerciseDto.fromJson(Map<String, dynamic> json) => _$SignItExerciseDtoFromJson(json);
-
-@override final  String signId;
-@override final  String? signSlug;
- final  String title;
- final  String almostChip;
- final  String almostHint;
- final  ExerciseDto fallback;
-@JsonKey() final  bool verified;
-
-@JsonKey(name: 'type')
-final String $type;
-
-
-/// Create a copy of ExerciseDto
-/// with the given fields replaced by the non-null parameter values.
-@override @JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-$SignItExerciseDtoCopyWith<SignItExerciseDto> get copyWith => _$SignItExerciseDtoCopyWithImpl<SignItExerciseDto>(this, _$identity);
-
-@override
-Map<String, dynamic> toJson() {
-  return _$SignItExerciseDtoToJson(this, );
-}
-
-@override
-bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is SignItExerciseDto&&(identical(other.signId, signId) || other.signId == signId)&&(identical(other.signSlug, signSlug) || other.signSlug == signSlug)&&(identical(other.title, title) || other.title == title)&&(identical(other.almostChip, almostChip) || other.almostChip == almostChip)&&(identical(other.almostHint, almostHint) || other.almostHint == almostHint)&&(identical(other.fallback, fallback) || other.fallback == fallback)&&(identical(other.verified, verified) || other.verified == verified));
-}
-
-@JsonKey(includeFromJson: false, includeToJson: false)
-@override
-int get hashCode {
-    return Object.hash(runtimeType,signId,signSlug,title,almostChip,almostHint,fallback,verified);
-}
-
-@override
-String toString() {
-    return 'ExerciseDto.signIt(signId: $signId, signSlug: $signSlug, title: $title, almostChip: $almostChip, almostHint: $almostHint, fallback: $fallback, verified: $verified)';
-}
-
-
-}
-
-/// @nodoc
-abstract mixin class $SignItExerciseDtoCopyWith<$Res> implements $ExerciseDtoCopyWith<$Res> {
-  factory $SignItExerciseDtoCopyWith(SignItExerciseDto value, $Res Function(SignItExerciseDto) _then) = _$SignItExerciseDtoCopyWithImpl;
-@override @useResult
-$Res call({
- String signId, String? signSlug, String title, String almostChip, String almostHint, ExerciseDto fallback, bool verified
-});
-
-
-$ExerciseDtoCopyWith<$Res> get fallback;
-
-}
-/// @nodoc
-class _$SignItExerciseDtoCopyWithImpl<$Res>
-    implements $SignItExerciseDtoCopyWith<$Res> {
-  _$SignItExerciseDtoCopyWithImpl(this._self, this._then);
-
-  final SignItExerciseDto _self;
-  final $Res Function(SignItExerciseDto) _then;
-
-/// Create a copy of ExerciseDto
-/// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? signId = null,Object? signSlug = freezed,Object? title = null,Object? almostChip = null,Object? almostHint = null,Object? fallback = null,Object? verified = null,}) {
-  return _then(SignItExerciseDto(
-signId: null == signId ? _self.signId : signId // ignore: cast_nullable_to_non_nullable
-as String,signSlug: freezed == signSlug ? _self.signSlug : signSlug // ignore: cast_nullable_to_non_nullable
-as String?,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
-as String,almostChip: null == almostChip ? _self.almostChip : almostChip // ignore: cast_nullable_to_non_nullable
-as String,almostHint: null == almostHint ? _self.almostHint : almostHint // ignore: cast_nullable_to_non_nullable
-as String,fallback: null == fallback ? _self.fallback : fallback // ignore: cast_nullable_to_non_nullable
-as ExerciseDto,verified: null == verified ? _self.verified : verified // ignore: cast_nullable_to_non_nullable
-as bool,
-  ));
-}
-
-/// Create a copy of ExerciseDto
-/// with the given fields replaced by the non-null parameter values.
-@override
-@pragma('vm:prefer-inline')
-$ExerciseDtoCopyWith<$Res> get fallback {
-  
-  return $ExerciseDtoCopyWith<$Res>(_self.fallback, (value) {
-    return _then(_self.copyWith(fallback: value));
-  });
-}
 }
 
 /// @nodoc

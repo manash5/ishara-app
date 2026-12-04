@@ -21,14 +21,14 @@ with optional haptics.
 | | |
 | --- | --- |
 | **Learn path** | A roadmap of units and lessons with Danu the Danphe (Himalayan monal), Ishara's mascot. |
-| **Lessons** | Six exercise types: *watch*, *recognise* (video → meaning), *pick the sign* (meaning → video), *match pairs*, *sign it* (camera) and *fingerspell* (camera). |
+| **Lessons** | Five exercise types: *watch*, *recognise* (video → meaning), *pick the sign* (meaning → video), *match pairs* and *fingerspell* (camera). |
 | **On-device sign checking** | The front camera finds your hand with MediaPipe. Signs are compared with reference recordings using dynamic time warping, and fingerspelled letters are classified on the phone. |
 | **Practice** | Free camera practice, including fingerspelling offline. |
 | **Dictionary** | Browse the signs you've learned, with slow-motion and mirrored video. |
 | **Game layer** | XP, daily streak, daily goal, hearts (5; a camera mistake never costs one), and a weekly leaderboard. |
 | **Offline-friendly** | Progress is cached and queued, and syncs when you're back online. |
 
-Scope of the first version: the fingerspelling alphabet and 10–15 greeting and etiquette signs.
+Scope of the first version: the NSL fingerspelling alphabet. Greeting and etiquette signs are deferred until after v1.
 
 ## Privacy
 

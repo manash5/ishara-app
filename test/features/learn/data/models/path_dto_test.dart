@@ -13,7 +13,7 @@ void main() {
     expect(units, hasLength(4));
     final first = units.first;
     expect(first.number, 1);
-    expect(first.title, 'Greetings & etiquette');
+    expect(first.title, 'Vowels & first consonants');
     expect(first.tint, UnitTint.teal);
     expect((first.learnedCount, first.totalCount), (4, 12));
     final current = first.stops.singleWhere(

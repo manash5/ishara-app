@@ -14,12 +14,8 @@ import 'synthetic_hands.dart';
 /// (`test/fixtures/landmark_parity.json`) is the real one, copied from
 /// `ishara-systems/ml/fixtures/normaliser_v1.json`, and is not generated here.
 abstract final class RecognitionFixtures {
-  /// Greetings with a Sign it exercise in the lesson fixtures (Namaste) and
-  /// one more, so the template loader is exercised for several signs.
-  static const greetingSignIds = [
-    '91a1aaec-304d-5c72-8be7-3404cc351df2', // Namaste
-    '9010db34-4029-511e-bbed-d00a6b244f75', // Thank you
-  ];
+  /// Seed of the synthetic movement sign the DTW fixtures use.
+  static const motionSeed = 'motion-sign';
 
   /// The fingerspelled word in the lesson fixture (कमल).
   static const word = ['क', 'म', 'ल'];
@@ -31,18 +27,17 @@ abstract final class RecognitionFixtures {
   /// Relative path → file content.
   static Map<String, String> all() => {
     for (final s in FakeCameraScenario.values) ...{
-      'test/fixtures/landmark_sequences/greeting_${s.name}.json': jsonEncode(
-        _sequence(SyntheticHands().greetingScenario(greetingSignIds.first, s)),
+      'test/fixtures/landmark_sequences/motion_${s.name}.json': jsonEncode(
+        _sequence(SyntheticHands().motionScenario(motionSeed, s)),
       ),
       'test/fixtures/landmark_sequences/fingerspell_${s.name}.json': jsonEncode(
         _sequence(SyntheticHands().fingerspellScenario(word, s)),
       ),
     },
-    for (final id in greetingSignIds)
-      'assets/ml/templates/greetings/$id.json': jsonEncode(template(id)),
   };
 
-  /// A greeting's reference recordings as normalised spec v1 frames.
+  /// A synthetic movement sign's reference recordings as normalised spec v1
+  /// frames (the template format the movement letters use).
   static Map<String, Object> template(String signId) {
     const normalizer = LandmarkNormalizer();
     return {
@@ -54,7 +49,7 @@ abstract final class RecognitionFixtures {
         'almost': thresholds.almost,
       },
       'recordings': [
-        for (final recording in SyntheticHands().greetingRecordings(signId))
+        for (final recording in SyntheticHands().motionRecordings(signId))
           [
             for (final f in recording)
               [for (final v in normalizer.normalizeFrame(f)!) _r(v)],

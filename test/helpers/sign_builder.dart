@@ -31,18 +31,3 @@ Sign testSign({
   posterUrl: posterUrl,
   videoUrl: videoUrl,
 );
-
-/// A greeting word ("Namaste") built with [testSign].
-Sign testWord({
-  String slug = 'namaste',
-  String meaningEn = 'Namaste',
-  SignCategory category = SignCategory.greeting,
-}) => testSign(
-  id: 'id-$slug',
-  slug: slug,
-  kind: SignKind.word,
-  category: category,
-  letterGroup: null,
-  meaningEn: meaningEn,
-  glyph: null,
-);

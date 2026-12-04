@@ -38,7 +38,7 @@ Widget _fakeVideo(
 
 Future<void> _pump(
   WidgetTester tester, {
-  String slug = FixtureIds.namasteSlug,
+  String slug = FixtureIds.kaSlug,
   ThemeMode mode = ThemeMode.light,
   List<Override> overrides = const [],
   MockApiSimulation? simulation,
@@ -90,12 +90,12 @@ void main() {
         final c = tokensFor(mode);
 
         // App bar title + headline.
-        expect(find.text('Namaste'), findsNWidgets(2));
+        expect(find.text('क  ka'), findsWidgets);
         final animation = tester.widget<SignAnimation>(
           find.byType(SignAnimation),
         );
-        expect(animation.label, 'Animation of the sign for Namaste');
-        expect(find.widgetWithText(IsharaChip, 'Greetings'), findsOneWidget);
+        expect(animation.label, contains('ka'));
+        expect(find.widgetWithText(IsharaChip, 'Consonants'), findsOneWidget);
         expect(
           find.widgetWithText(IsharaChip, unverifiedChipLabel),
           findsOneWidget,
@@ -171,7 +171,7 @@ void main() {
     testWidgets('numbered steps render when provided', (tester) async {
       await _pump(
         tester,
-        sign: testWord().copyWith(howTo: 'Test step one\nTest step two'),
+        sign: testSign().copyWith(howTo: 'Test step one\nTest step two'),
       );
       expect(find.text('Test step one'), findsOneWidget);
       expect(find.text('Test step two'), findsOneWidget);
@@ -276,7 +276,7 @@ void main() {
       await _pump(
         tester,
         overrides: [
-          signDetailProvider(FixtureIds.namasteSlug)
+          signDetailProvider(FixtureIds.kaSlug)
               .overrideWith((_) => Stream.fromFuture(pending.future)),
         ],
       );
@@ -304,10 +304,10 @@ void main() {
       ]);
       await _pump(
         tester,
-        slug: FixtureIds.sorrySlug,
+        slug: 'ri',
         simulation: MockApiSimulation.offline,
       );
-      expect(find.text('Sorry'), findsNWidgets(2));
+      expect(find.textContaining('ऋ'), findsWidgets);
       expect(find.text('Couldn’t load this sign'), findsNothing);
       // The cache never keeps signed URLs.
       expect(find.text('Watch real signer'), findsNothing);
@@ -346,7 +346,7 @@ void main() {
         tester,
         loggedIn: true,
         onboardingDone: true,
-        location: const SignDetailRoute(slug: FixtureIds.namasteSlug).location,
+        location: const SignDetailRoute(slug: FixtureIds.kaSlug).location,
       );
       expect(find.byType(IsharaBottomBar), findsOneWidget);
       await tester.tap(find.text('Practise this sign'));

@@ -128,30 +128,6 @@ Map<String, dynamic> _$MatchPairsExerciseDtoToJson(
   'type': instance.$type,
 };
 
-SignItExerciseDto _$SignItExerciseDtoFromJson(Map<String, dynamic> json) =>
-    SignItExerciseDto(
-      signId: json['signId'] as String,
-      signSlug: json['signSlug'] as String?,
-      title: json['title'] as String,
-      almostChip: json['almostChip'] as String,
-      almostHint: json['almostHint'] as String,
-      fallback: ExerciseDto.fromJson(json['fallback'] as Map<String, dynamic>),
-      verified: json['verified'] as bool? ?? false,
-      $type: json['type'] as String?,
-    );
-
-Map<String, dynamic> _$SignItExerciseDtoToJson(SignItExerciseDto instance) =>
-    <String, dynamic>{
-      'signId': instance.signId,
-      'signSlug': instance.signSlug,
-      'title': instance.title,
-      'almostChip': instance.almostChip,
-      'almostHint': instance.almostHint,
-      'fallback': instance.fallback,
-      'verified': instance.verified,
-      'type': instance.$type,
-    };
-
 FingerspellExerciseDto _$FingerspellExerciseDtoFromJson(
   Map<String, dynamic> json,
 ) => FingerspellExerciseDto(

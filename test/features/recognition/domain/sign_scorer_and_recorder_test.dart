@@ -34,7 +34,7 @@ void main() {
   group('SignSequenceRecorder', () {
     const normalizer = LandmarkNormalizer();
     final hands = SyntheticHands();
-    final keys = SyntheticHands.greetingKeyframes('sign');
+    final keys = SyntheticHands.motionKeyframes('sign');
 
     List<Float64List>? play(SignSequenceRecorder r, List<HandFrame?> frames) {
       for (final f in frames) {

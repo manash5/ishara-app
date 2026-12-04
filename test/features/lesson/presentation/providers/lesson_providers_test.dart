@@ -58,13 +58,13 @@ void main() {
       c.listen(lessonProvider(id), (_, next) {
         if (next.value case final lesson?) {
           lessons.add(lesson);
-          if (lesson.exercises.length == 6) fresh.complete();
+          if (lesson.exercises.length == 5) fresh.complete();
         }
       });
 
       await fresh.future.timeout(const Duration(seconds: 5));
 
-      expect(lessons.map((l) => l.exercises.length), [2, 6]);
+      expect(lessons.map((l) => l.exercises.length), [2, 5]);
     });
 
     test('offline with nothing cached is a NetworkFailure', () async {
@@ -86,7 +86,7 @@ void main() {
       c.listen(lessonProvider(id), (_, _) {});
 
       final lesson = await c.read(lessonProvider(id).future);
-      expect(lesson.exercises, hasLength(6));
+      expect(lesson.exercises, hasLength(5));
     });
   });
 

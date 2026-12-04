@@ -22,7 +22,7 @@ class SignVideo extends StatefulWidget {
   /// Shown instead of the video offline (videos need a connection).
   static const offlineMessage = 'Connect to the internet to watch this sign.';
 
-  /// e.g. "Sign video: Namaste". In recognise exercises use a label that
+  /// e.g. "Sign video: ka". In recognise exercises use a label that
   /// doesn't name the sign, so it doesn't give the answer away.
   final String semanticLabel;
   final Widget? video;

@@ -98,7 +98,7 @@ void main() {
 
         expect(results, hasLength(2));
         expect(ok(results[0]).exercises, hasLength(1));
-        expect(ok(results[1]).exercises, hasLength(6));
+        expect(ok(results[1]).exercises, hasLength(5));
         verify(() => local.writeLesson(_lessonId, _lessonDto())).called(1);
       },
     );
@@ -123,7 +123,7 @@ void main() {
       final results = await repo.watchLesson(_lessonId).toList();
 
       expect(results, hasLength(1));
-      expect(ok(results.single).exercises, hasLength(6));
+      expect(ok(results.single).exercises, hasLength(5));
       verifyNever(() => local.writeLesson(any(), any()));
     });
 
@@ -285,7 +285,6 @@ void main() {
           RecogniseExercise,
           PickSignExercise,
           MatchPairsExercise,
-          SignItExercise,
           FingerspellExercise,
         ]);
         expect(
@@ -297,7 +296,7 @@ void main() {
         final offline = await realRepo(() => MockApiSimulation.offline)
             .watchLesson(_lessonId)
             .toList();
-        expect(offline.single.getOrThrow().exercises, hasLength(6));
+        expect(offline.single.getOrThrow().exercises, hasLength(5));
       },
     );
 
@@ -317,8 +316,8 @@ void main() {
       expect(first.clientEventId, attempt.clientEventId);
       expect(first.xpEarned, 15);
       expect(first.signs.map((s) => s.id), [
-        FixtureIds.namaste,
-        FixtureIds.thankYou,
+        FixtureIds.a,
+        FixtureIds.ka,
       ]);
     });
 

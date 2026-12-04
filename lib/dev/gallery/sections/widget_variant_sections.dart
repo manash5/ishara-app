@@ -90,7 +90,7 @@ Widget chipFilters(BuildContext context) => GallerySection(
       spacing: IsharaSpacing.inlineGap,
       children: [
         IsharaChip.filter(label: 'All', selected: true, onTap: _noop),
-        IsharaChip.filter(label: 'Greetings', selected: false, onTap: _noop),
+        IsharaChip.filter(label: 'Consonants', selected: false, onTap: _noop),
         IsharaChip.filter(label: 'Alphabet', selected: false, onTap: _noop),
       ],
     ),

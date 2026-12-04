@@ -33,12 +33,13 @@ const _ka = SignDto(
   meaningEn: 'ka',
   glyph: 'क',
 );
-const _namaste = SignDto(
-  id: 'id-namaste',
-  slug: 'namaste',
-  kind: 'word',
-  category: 'greeting',
-  meaningEn: 'Namaste',
+const _kha = SignDto(
+  id: 'id-kha',
+  slug: 'kha',
+  kind: 'letter',
+  category: 'consonant',
+  meaningEn: 'kha',
+  glyph: 'ख',
 );
 
 CacheEntry<List<SignDto>> _entry(List<SignDto> signs) =>
@@ -93,19 +94,19 @@ void main() {
     test('a kind filter is sent to the API and not cached', () async {
       when(() => local.readSigns()).thenReturn(null);
       when(() => remote.fetchAll(kind: SignKind.word))
-          .thenAnswer((_) async => [_namaste]);
+          .thenAnswer((_) async => []);
 
       final results = await repo.watchSigns(kind: SignKind.word).toList();
 
-      expect(results.map(_slugs), [
-        ['namaste'],
-      ]);
+      expect(results.map(_slugs), [<String>[]]);
       verify(() => remote.fetchAll(kind: SignKind.word)).called(1);
       verifyNever(() => local.writeSigns(any()));
     });
 
     test('a kind filter shows only that kind from the cache first', () async {
-      when(() => local.readSigns()).thenReturn(_entry([_a, _namaste]));
+      when(
+        () => local.readSigns(),
+      ).thenReturn(_entry([_a, _kha.copyWith(kind: 'word', category: 'vowel')]));
       when(() => remote.fetchAll(kind: SignKind.letter))
           .thenThrow(const NetworkException());
 
@@ -157,28 +158,32 @@ void main() {
       expect(_slugs(results.single), ['ka']);
     });
 
-    test('a sign the app cannot map becomes an UnknownFailure', () async {
+    test('a sign of a category the app does not teach is left out', () async {
       when(() => local.readSigns()).thenReturn(null);
-      when(() => remote.fetchAll())
-          .thenAnswer((_) async => [_a.copyWith(category: 'numbers')]);
+      when(() => remote.fetchAll()).thenAnswer(
+        (_) async => [
+          _a,
+          _a.copyWith(slug: 'kha', kind: 'word', category: 'greeting'),
+        ],
+      );
 
       final results = await repo.watchSigns().toList();
 
-      expect((results.single as Err).failure, isA<UnknownFailure>());
+      expect(_slugs(results.single), ['a']);
     });
   });
 
   group('watchSign', () {
-    final fresh = _namaste.copyWith(
+    final fresh = _kha.copyWith(
       howTo: 'Step one.',
-      videoUrl: 'https://cdn.test/namaste.mp4?token=x',
+      videoUrl: 'https://cdn.test/kha.mp4?token=x',
     );
 
     test('emits the cached entry, then the fresh sign with its URLs', () async {
-      when(() => local.readSigns()).thenReturn(_entry([_namaste, _ka]));
-      when(() => remote.fetchSign('namaste')).thenAnswer((_) async => fresh);
+      when(() => local.readSigns()).thenReturn(_entry([_kha, _ka]));
+      when(() => remote.fetchSign('kha')).thenAnswer((_) async => fresh);
 
-      final results = await repo.watchSign('namaste').toList();
+      final results = await repo.watchSign('kha').toList();
 
       expect(results, hasLength(2));
       expect(results.first.valueOrNull!.howTo, isNull);
@@ -189,39 +194,39 @@ void main() {
 
     test('not cached: emits only the fresh sign', () async {
       when(() => local.readSigns()).thenReturn(_entry([_ka]));
-      when(() => remote.fetchSign('namaste')).thenAnswer((_) async => fresh);
+      when(() => remote.fetchSign('kha')).thenAnswer((_) async => fresh);
 
-      final results = await repo.watchSign('namaste').toList();
+      final results = await repo.watchSign('kha').toList();
 
-      expect(results.single.valueOrNull!.slug, 'namaste');
+      expect(results.single.valueOrNull!.slug, 'kha');
     });
 
     test('offline with a cached entry: keeps it', () async {
-      when(() => local.readSigns()).thenReturn(_entry([_namaste]));
-      when(() => remote.fetchSign('namaste'))
+      when(() => local.readSigns()).thenReturn(_entry([_kha]));
+      when(() => remote.fetchSign('kha'))
           .thenThrow(const NetworkException());
 
-      final results = await repo.watchSign('namaste').toList();
+      final results = await repo.watchSign('kha').toList();
 
-      expect(results.single.valueOrNull!.slug, 'namaste');
+      expect(results.single.valueOrNull!.slug, 'kha');
     });
 
     test('error without a cached entry: emits the failure', () async {
       when(() => local.readSigns()).thenReturn(null);
-      when(() => remote.fetchSign('namaste'))
+      when(() => remote.fetchSign('kha'))
           .thenThrow(const ServerException());
 
-      final results = await repo.watchSign('namaste').toList();
+      final results = await repo.watchSign('kha').toList();
 
       expect((results.single as Err).failure, isA<ServerFailure>());
     });
 
     test('404 is a NotFoundFailure, even after a cached entry', () async {
-      when(() => local.readSigns()).thenReturn(_entry([_namaste]));
-      when(() => remote.fetchSign('namaste'))
+      when(() => local.readSigns()).thenReturn(_entry([_kha]));
+      when(() => remote.fetchSign('kha'))
           .thenThrow(const NotFoundException());
 
-      final results = await repo.watchSign('namaste').toList();
+      final results = await repo.watchSign('kha').toList();
 
       expect(results, hasLength(2));
       expect((results.last as Err).failure, isA<NotFoundFailure>());
@@ -239,7 +244,7 @@ void main() {
 
       expect(signs, hasLength(11));
       expect(signs.first.slug, 'a');
-      expect(signs.last.slug, 'good_morning');
+      expect(signs.last.slug, 'ri');
       expect(
         SignLocalDataSource(TestHive.instance).readSigns()!.value,
         hasLength(11),
@@ -249,7 +254,7 @@ void main() {
     test('signed media URLs are never cached', () async {
       when(remote.fetchAll).thenAnswer(
         (_) async => [
-          _namaste.copyWith(
+          _kha.copyWith(
             animationUrl: 'https://cdn.test/n.webp?token=secret',
             posterUrl: 'https://cdn.test/n-poster.webp?token=secret',
             videoUrl: 'https://cdn.test/n.mp4?token=secret',
@@ -275,13 +280,12 @@ void main() {
       expect((result as Err).failure, isA<NotFoundFailure>());
     });
 
-    test('the Namaste detail has no invented NSL text', () async {
-      final namaste = (await real().watchSign(FixtureIds.namasteSlug).last)
-          .getOrThrow();
-      expect(namaste.category, SignCategory.greeting);
-      expect(namaste.verification, SignVerification.placeholder);
-      expect(namaste.howTo, isNull);
-      expect(namaste.howToSteps, isEmpty);
+    test('the क detail has no invented NSL text', () async {
+      final ka = (await real().watchSign(FixtureIds.kaSlug).last).getOrThrow();
+      expect(ka.category, SignCategory.consonant);
+      expect(ka.verification, SignVerification.placeholder);
+      expect(ka.howTo, isNull);
+      expect(ka.howToSteps, isEmpty);
     });
   });
 }

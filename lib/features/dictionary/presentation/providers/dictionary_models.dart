@@ -32,8 +32,8 @@ class SignGroup {
 }
 
 /// [signs] grouped like the Devanagari chart: letters by [LetterGroup] in
-/// chart order (Vowels, क-वर्ग … Conjuncts), then words by category
-/// (Greetings, Etiquette). Order inside a group is kept; empty groups are
+/// chart order (Vowels, क-वर्ग … Conjuncts), then any words by category.
+/// Order inside a group is kept; empty groups are
 /// left out. A letter without a group lands in a trailing "Other letters".
 List<SignGroup> groupSigns(List<Sign> signs) {
   final groups = <SignGroup>[];

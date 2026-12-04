@@ -20,7 +20,7 @@ class PathNode extends StatefulWidget {
 
   final PathNodeState state;
 
-  /// What the node is, e.g. "Lesson 3: Greetings". The state is appended.
+  /// What the node is, e.g. "Lesson 3: क ख ग घ". The state is appended.
   final String label;
   final VoidCallback? onTap;
 

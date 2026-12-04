@@ -295,7 +295,7 @@ mixin _$LessonResult {
 
  String get lessonId; String get clientEventId;/// Lesson reward + perfect bonus (game-rules.md).
  int get xpEarned;/// 0–1 share of answers right first time.
- double get accuracy; Duration get duration;/// Headline count ("You learned 5 new greetings.").
+ double get accuracy; Duration get duration;/// Headline count ("You learned 5 new signs.").
  int get newSignCount; List<Sign> get signs;/// Whether this lesson extended the streak (then Figma 27 follows).
  bool get streakExtended; int get streakDays; int get hearts; DateTime get completedAt;
 /// Create a copy of LessonResult
@@ -514,7 +514,7 @@ class _LessonResult implements LessonResult {
 /// 0–1 share of answers right first time.
 @override final  double accuracy;
 @override final  Duration duration;
-/// Headline count ("You learned 5 new greetings.").
+/// Headline count ("You learned 5 new signs.").
 @override final  int newSignCount;
  final  List<Sign> _signs;
 @override List<Sign> get signs {

@@ -24,7 +24,7 @@ void main() {
     Duration pause = Duration.zero,
   }) {
     final hands = SyntheticHands();
-    final keys = SyntheticHands.greetingKeyframes(id);
+    final keys = SyntheticHands.motionKeyframes(id);
     final first = hands.motion(
       keys.sublist(0, 2),
       move: Duration(milliseconds: moveMs ~/ 2),

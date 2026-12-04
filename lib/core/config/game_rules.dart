@@ -34,11 +34,11 @@ abstract final class GameRules {
   /// feedback says "almost".
   static const double fingerspellAlmostScore = 0.5;
 
-  /// Greetings: hold the sign still this long to finish it ("Hold the sign
-  /// for 1 second").
+  /// Movement letters: hold still this long after the movement to finish
+  /// the sign ("Hold the sign for 1 second").
   static const Duration signHold = Duration(seconds: 1);
 
-  /// Greetings: a recording never runs longer than this.
+  /// Movement letters: a recording never runs longer than this.
   static const Duration signMaxDuration = Duration(seconds: 4);
 
   /// Setup check (09): a good distance puts the palm (wrist → middle MCP)

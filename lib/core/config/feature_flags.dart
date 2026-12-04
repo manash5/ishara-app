@@ -4,7 +4,7 @@ part 'feature_flags.g.dart';
 
 /// Switches for features that aren't ready yet (`--dart-define`).
 abstract final class FeatureFlags {
-  /// Camera exercises (Sign it, Fingerspell) with on-device recognition.
+  /// Camera exercises (Fingerspell) with on-device recognition.
   /// Off until camera detection ships: lessons then play each camera
   /// exercise's recognise fallback from the start.
   static const bool cameraExercises = bool.fromEnvironment('CAMERA_EXERCISES');

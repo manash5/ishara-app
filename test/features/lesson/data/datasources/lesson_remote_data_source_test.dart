@@ -19,7 +19,7 @@ void main() {
     final dto = await LessonRemoteDataSource(mockApiClient())
         .fetchLesson(FixtureIds.currentLesson);
     expect(dto.lesson.id, FixtureIds.currentLesson);
-    expect(dto.exercises, hasLength(6));
+    expect(dto.exercises, hasLength(5));
   });
 
   test(

@@ -6,13 +6,11 @@ part 'sign.freezed.dart';
 enum SignKind { letter, word }
 
 /// Dictionary groupings shown as filter chips (Figma "13 Dictionary").
-/// The API sends the wire [name]; letters are `vowel`/`consonant`, words
-/// `greeting`/`etiquette`.
+/// The API sends the wire [name]. v1 teaches letters only; any other
+/// category (e.g. the deferred greetings) is skipped in lists.
 enum SignCategory {
   vowel('Vowels'),
-  consonant('Consonants'),
-  greeting('Greetings'),
-  etiquette('Etiquette');
+  consonant('Consonants');
 
   const SignCategory(this.label);
   final String label;

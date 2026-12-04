@@ -15,14 +15,7 @@ import '../../../../helpers/sign_builder.dart';
 
 class _MockSignRepository extends Mock implements SignRepository {}
 
-final _namaste = testSign(
-  id: 'id-namaste',
-  slug: 'namaste',
-  kind: SignKind.word,
-  category: SignCategory.greeting,
-  meaningEn: 'Namaste',
-  glyph: null,
-);
+final _kha = testSign(id: 'id-kha', slug: 'kha', meaningEn: 'kha', glyph: 'ख');
 final _ka = testSign();
 
 void main() {
@@ -50,13 +43,13 @@ void main() {
       when(() => repository.watchSigns()).thenAnswer((_) => controller.stream);
       await settle(signsProvider());
 
-      controller.add(Ok([_namaste]));
+      controller.add(Ok([_kha]));
       await pumpEventQueue();
-      expect(container.read(signsProvider()).value, [_namaste]);
+      expect(container.read(signsProvider()).value, [_kha]);
 
-      controller.add(Ok([_namaste, _ka]));
+      controller.add(Ok([_kha, _ka]));
       await pumpEventQueue();
-      expect(container.read(signsProvider()).value, [_namaste, _ka]);
+      expect(container.read(signsProvider()).value, [_kha, _ka]);
     });
 
     test('a kind is passed to the repository', () async {
@@ -84,7 +77,7 @@ void main() {
   group('filteredDictionarySigns', () {
     setUp(() {
       when(() => repository.watchSigns())
-          .thenAnswer((_) => Stream.value(Ok([_namaste, _ka])));
+          .thenAnswer((_) => Stream.value(Ok([_kha, _ka])));
     });
 
     List<String> titles() => [
@@ -94,13 +87,13 @@ void main() {
 
     test('searches, filters and sorts locally', () async {
       await settle(filteredDictionarySignsProvider);
-      expect(titles(), ['Namaste', 'क  ka']);
+      expect(titles(), ['ख  kha', 'क  ka']);
 
       container.read(dictionarySortAlphabeticalProvider.notifier).toggle();
-      expect(titles(), ['क  ka', 'Namaste']);
+      expect(titles(), ['क  ka', 'ख  kha']);
 
-      container.read(dictionaryQueryProvider.notifier).setQuery(' NAM ');
-      expect(titles(), ['Namaste']);
+      container.read(dictionaryQueryProvider.notifier).setQuery(' KH ');
+      expect(titles(), ['ख  kha']);
 
       // The glyph is searchable too.
       container.read(dictionaryQueryProvider.notifier).setQuery('क');
@@ -109,8 +102,8 @@ void main() {
       container.read(dictionaryQueryProvider.notifier).setQuery('');
       container
           .read(dictionaryCategoryProvider.notifier)
-          .select(SignCategory.consonant);
-      expect(titles(), ['क  ka']);
+          .select(SignCategory.vowel);
+      expect(titles(), isEmpty);
 
       // Local only: one load, no further requests.
       verify(() => repository.watchSigns()).called(1);
@@ -125,16 +118,16 @@ void main() {
 
   group('signDetail', () {
     test('maps the cached sign, then its fresher version', () async {
-      when(() => repository.watchSign('namaste')).thenAnswer(
+      when(() => repository.watchSign('kha')).thenAnswer(
         (_) => Stream.fromIterable([
-          Ok(_namaste),
-          Ok(_namaste.copyWith(videoUrl: 'https://cdn.test/n.mp4?token=x')),
+          Ok(_kha),
+          Ok(_kha.copyWith(videoUrl: 'https://cdn.test/n.mp4?token=x')),
         ]),
       );
-      await settle(signDetailProvider('namaste'));
+      await settle(signDetailProvider('kha'));
 
-      final sign = container.read(signDetailProvider('namaste')).value!;
-      expect(sign.slug, 'namaste');
+      final sign = container.read(signDetailProvider('kha')).value!;
+      expect(sign.slug, 'kha');
       expect(sign.videoUrl, 'https://cdn.test/n.mp4?token=x');
     });
 

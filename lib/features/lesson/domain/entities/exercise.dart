@@ -108,7 +108,7 @@ final class MatchPairsExercise extends Exercise {
   String get eyebrow => 'Match the pairs';
 }
 
-/// Camera exercises (23–25). "Can't use the camera now" swaps each for
+/// Camera exercises. "Can't use the camera now" swaps each for
 /// [fallback], a recognise exercise on the same sign.
 sealed class CameraExercise extends Exercise {
   const CameraExercise({
@@ -121,29 +121,6 @@ sealed class CameraExercise extends Exercise {
 
   @override
   bool get isCamera => true;
-}
-
-/// Figma 23/24: sign a greeting into the camera (DTW, practice feedback).
-final class SignItExercise extends CameraExercise {
-  const SignItExercise({
-    required super.signId,
-    super.signSlug,
-    required super.fallback,
-    required this.title,
-    required this.almostChip,
-    required this.almostHint,
-  });
-
-  final String title;
-
-  /// Figma 24 chip naming the finger to fix (e.g. "Index finger").
-  final String almostChip;
-
-  /// Figma 24 hint — placeholder, unverified (CLAUDE.md content rule).
-  final String almostHint;
-
-  @override
-  String get eyebrow => 'Sign it';
 }
 
 /// Figma 25: fingerspell a word letter by letter (classifier).

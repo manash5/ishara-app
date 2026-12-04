@@ -18,7 +18,6 @@ void main() {
       RecogniseExercise,
       PickSignExercise,
       MatchPairsExercise,
-      SignItExercise,
       FingerspellExercise,
     ]);
     final fingerspell = lesson.exercises
@@ -37,13 +36,13 @@ void main() {
 
   test('a camera fallback that is not recognise is rejected', () {
     final json = fixtureData<Map<String, dynamic>>('lessons/get_200');
-    final signIt = (json['exercises'] as List)
+    final fingerspell = (json['exercises'] as List)
         .cast<Map<String, dynamic>>()
-        .firstWhere((e) => e['type'] == 'signIt');
-    signIt['fallback'] = {
+        .firstWhere((e) => e['type'] == 'fingerspell');
+    fingerspell['fallback'] = {
       'type': 'pickSign',
-      'signId': signIt['signId'],
-      'meaning': 'Namaste',
+      'signId': fingerspell['signId'],
+      'meaning': 'lotus',
       'answerIndex': 0,
     };
     expect(

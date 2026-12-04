@@ -91,7 +91,8 @@ class _LessonCompleteScreenState extends ConsumerState<LessonCompleteScreen> {
                 Opacity(
                   opacity: IsharaSizes.heroCaptionOpacity,
                   child: Text(
-                    'You learned ${summary.newSignCount} new greetings.',
+                    'You learned ${summary.newSignCount} new '
+                    '${summary.newSignCount == 1 ? 'sign' : 'signs'}.',
                     style: s.bodyMedium.copyWith(color: c.staticWhite),
                   ),
                 ),

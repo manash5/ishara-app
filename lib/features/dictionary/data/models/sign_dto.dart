@@ -33,8 +33,14 @@ abstract class SignDto with _$SignDto {
   factory SignDto.fromJson(Map<String, dynamic> json) =>
       _$SignDtoFromJson(json);
 
+  /// Whether the app can show this sign (known `kind` and `category`). Lists
+  /// skip the others, e.g. deferred word categories.
+  bool get isSupported =>
+      SignKind.values.any((v) => v.name == kind) &&
+      SignCategory.values.any((v) => v.name == category);
+
   /// Throws [FormatException] for a `kind` or `category` the app doesn't
-  /// know (it can't be shown); other unknown values fall back to the most
+  /// know (it can't be shown; see [isSupported]); other unknown values fall back to the most
   /// conservative one (`none`, `placeholder`, no group).
   Sign toEntity() => Sign(
     id: id,

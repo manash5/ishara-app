@@ -268,7 +268,7 @@ Widget _topAppBars(BuildContext context) => GallerySection(
     _phone(const IsharaTopAppBar(title: 'Settings', onLeading: _noop)),
     _phone(
       const IsharaTopAppBar(
-        title: 'Thank you',
+        title: 'क  ka',
         leading: IsharaAppBarLeading.close,
         onLeading: _noop,
         action: IsharaAppBarAction(
@@ -335,7 +335,7 @@ Widget _stepIndicators(BuildContext context) => GallerySection(
 Widget _sectionHeaders(BuildContext context) => GallerySection(
   title: 'SectionHeader',
   children: _spaced([
-    _phone(const SectionHeader(title: 'Greetings')),
+    _phone(const SectionHeader(title: 'Vowels')),
     _phone(
       const SectionHeader(
         title: 'Fingerspelling',
@@ -378,7 +378,7 @@ Widget _unitHeaders(BuildContext context) => GallerySection(
       _phone(
         UnitHeader(
           unit: i + 1,
-          title: 'Greetings & etiquette',
+          title: 'Vowels & first consonants',
           learned: i * 3,
           total: 12,
           color: color,
@@ -543,13 +543,13 @@ Widget _signListTiles(BuildContext context) => GallerySection(
   subtitle: 'status',
   children: _spaced([
     _phone(
-      const SignListTile(title: 'Namaste', subtitle: 'Greetings', onTap: _noop),
+      const SignListTile(title: 'अ  a', subtitle: 'Vowels', onTap: _noop),
     ),
     for (final tone in IsharaChipTone.values)
       _phone(
         SignListTile(
-          title: 'Thank you',
-          subtitle: 'Etiquette',
+          title: 'क  ka',
+          subtitle: 'Consonants',
           onTap: _noop,
           statusLabel: tone.name,
           statusTone: tone,

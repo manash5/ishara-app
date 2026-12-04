@@ -115,7 +115,7 @@ abstract final class IsharaSizes {
   static const double heroBadge = 56;
   static const double heroBadgeIcon = 28;
   static const double tipIcon = 20; // Watch & learn tip card (18)
-  static const double referencePipWidth = 93.5; // Sign it reference video (23)
+  static const double referencePipWidth = 93.5; // camera exercise reference video (23)
   static const double letterTileWidth = 72; // Fingerspell letters (25)
   static const double letterTileHeight = 84;
   static const double letterTileGlyph = 44;

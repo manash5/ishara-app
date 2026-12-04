@@ -60,9 +60,15 @@ class SignRepositoryImpl implements SignRepository {
   Future<List<SignDto>?> _readCache() async =>
       (await guard(() async => _local.readSigns()?.value)).valueOrNull;
 
-  /// [dtos] as entities; a sign the app can't map is an [Err], not a throw.
+  /// [dtos] as entities, without signs the app can't show (unknown
+  /// category); a malformed sign is an [Err], not a throw.
   Stream<Result<List<Sign>>> _entities(List<SignDto> dtos) async* {
-    yield guardSync(() => [for (final s in dtos) s.toEntity()]);
+    yield guardSync(
+      () => [
+        for (final s in dtos)
+          if (s.isSupported) s.toEntity(),
+      ],
+    );
   }
 
   Stream<Result<Sign>> _entity(SignDto dto) async* {

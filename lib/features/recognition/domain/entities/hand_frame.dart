@@ -80,7 +80,8 @@ class SignTemplate {
   final List<List<Float64List>> recordings;
   final DtwThresholds thresholds;
 
-  /// Set for movement letters (motion features v1); null for greetings.
+  /// Set for movement letters (motion features v1); null for plain
+  /// handshape-sequence templates (synthetic test data).
   final MotionTemplateInfo? motion;
 }
 

@@ -34,7 +34,7 @@ abstract class LessonResult with _$LessonResult {
     required double accuracy,
     required Duration duration,
 
-    /// Headline count ("You learned 5 new greetings.").
+    /// Headline count ("You learned 5 new signs.").
     required int newSignCount,
     required List<Sign> signs,
 

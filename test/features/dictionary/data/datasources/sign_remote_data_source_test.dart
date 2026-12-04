@@ -74,7 +74,7 @@ void main() {
     );
 
     test('fetchSign calls /signs/:slug', () async {
-      when(() => api.get(ApiEndpoints.getSignBySlug(FixtureIds.namasteSlug)))
+      when(() => api.get(ApiEndpoints.getSignBySlug(FixtureIds.kaSlug)))
           .thenAnswer(
             (_) async => Response(
               requestOptions: RequestOptions(),
@@ -82,9 +82,9 @@ void main() {
             ),
           );
       final sign = await SignRemoteDataSource(api)
-          .fetchSign(FixtureIds.namasteSlug);
-      expect(sign.slug, 'namaste');
-      expect(sign.meaningEn, 'Namaste');
+          .fetchSign(FixtureIds.kaSlug);
+      expect(sign.slug, 'ka');
+      expect(sign.glyph, 'क');
     });
   });
 
@@ -191,25 +191,25 @@ void main() {
   group('against the mock API', () {
     final source = SignRemoteDataSource(mockApiClient());
 
-    test('fetches both pages in curated order (letters, then words)', () async {
+    test('fetches both pages in curated order', () async {
       final signs = await source.fetchAll();
       expect(signs, hasLength(11));
       expect(signs.first.slug, 'a');
-      expect(signs.last.slug, 'good_morning');
+      expect(signs.last.slug, 'ri');
     });
 
     test('kind serves list_letters and list_words', () async {
       final letters = await source.fetchAll(kind: SignKind.letter);
       expect(letters.every((s) => s.kind == 'letter'), isTrue);
       expect(letters, hasLength(6));
-      final words = await source.fetchAll(kind: SignKind.word);
-      expect(words.every((s) => s.kind == 'word'), isTrue);
+      // v1 teaches letters only: no word signs.
+      expect(await source.fetchAll(kind: SignKind.word), isEmpty);
     });
 
     test('category serves list_category', () async {
-      final signs = await source.fetchAll(category: SignCategory.greeting);
+      final signs = await source.fetchAll(category: SignCategory.consonant);
       expect(signs, isNotEmpty);
-      expect(signs.every((s) => s.category == 'greeting'), isTrue);
+      expect(signs.every((s) => s.category == 'consonant'), isTrue);
     });
 
     test('a sign by slug', () async {

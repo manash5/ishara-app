@@ -63,12 +63,12 @@ void main() {
   });
 
   group('nullable and defaulted fields', () {
-    test('a word with every optional field null', () {
+    test('a sign with every optional field null', () {
       final sign = SignDto.fromJson({
         'id': 'id',
-        'slug': 'namaste',
+        'slug': 'x',
         'kind': 'word',
-        'category': 'greeting',
+        'category': 'vowel',
         'meaningEn': 'Namaste',
       }).toEntity();
       expect(sign.kind, SignKind.word);
@@ -158,11 +158,8 @@ void main() {
       expect(signs, hasLength(11));
       expect(signs.first.kind, SignKind.letter);
       expect(signs.first.glyph, 'अ');
-      expect(signs.last.kind, SignKind.word);
-      expect(
-        signs.where((s) => s.slug == 'namaste').single.id,
-        FixtureIds.namaste,
-      );
+      expect(signs.every((s) => s.kind == SignKind.letter), isTrue);
+      expect(signs.where((s) => s.slug == 'ka').single.id, FixtureIds.ka);
     });
 
     test('the kind and category fixtures hold only that kind / category', () {
@@ -170,22 +167,30 @@ void main() {
         _list('signs/list_letters').map((s) => s.toEntity().kind).toSet(),
         {SignKind.letter},
       );
-      expect(_list('signs/list_words').map((s) => s.toEntity().kind).toSet(), {
-        SignKind.word,
-      });
+      expect(_list('signs/list_words'), isEmpty);
       expect(
         _list('signs/list_category').map((s) => s.toEntity().category).toSet(),
-        {SignCategory.greeting},
+        {SignCategory.consonant},
       );
     });
 
-    test('the detail fixture is Namaste', () {
-      final namaste = SignDto.fromJson(
+    test('the detail fixture is क', () {
+      final ka = SignDto.fromJson(
         fixtureData<Map<String, dynamic>>('signs/get_200'),
       ).toEntity();
-      expect(namaste.slug, FixtureIds.namasteSlug);
-      expect(namaste.meaningEn, 'Namaste');
-      expect(namaste.howTo, isNull);
+      expect(ka.slug, FixtureIds.kaSlug);
+      expect(ka.glyph, 'क');
+      expect(ka.howTo, isNull);
+    });
+
+    test('a sign of a category the app does not teach is unsupported', () {
+      final word = SignDto.fromJson({
+        ...fixtureData<Map<String, dynamic>>('signs/get_200'),
+        'kind': 'word',
+        'category': 'greeting',
+      });
+      expect(word.isSupported, isFalse);
+      expect(word.toEntity, throwsFormatException);
     });
   });
 

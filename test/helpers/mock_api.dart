@@ -80,7 +80,7 @@ List<Override> mockApiOverrides({
     cameraExercisesEnabledProvider.overrideWithValue(true),
     // Never the real camera, MediaPipe or TFLite in tests: scripted fakes.
     useRealRecognitionProvider.overrideWithValue(false),
-    // Greeting templates read from disk (instant under fake time).
+    // Motion templates read from disk (instant under fake time).
     signTemplateSourceProvider.overrideWithValue(
       SignTemplateSource(FixtureBundle()),
     ),
@@ -96,16 +96,11 @@ abstract final class FixtureIds {
   static const user = 'c1f404b1-361e-5a17-9c75-ec33753089dc';
   static const currentLesson = 'bd40c5dd-7e41-5609-bc81-7a678fe0967c';
   static const firstLesson = '140564a7-babd-5c9d-ae0d-5aa411db5041';
-  static const namaste = '91a1aaec-304d-5c72-8be7-3404cc351df2';
-  static const thankYou = '9010db34-4029-511e-bbed-d00a6b244f75';
-  static const sorry = '386bd0e8-8cf0-51ae-8f63-59b5e755b82b';
-  static const please = '1b0bf8c5-93aa-5fd0-82a0-882635a496c3';
+  static const a = '5df176f2-104c-5f01-8325-e1bc73cb8e14';
+  static const ka = '3504f383-3b56-51a1-b8b7-09b97a76e37c';
 
-  /// Sign slugs (`GET /signs/:slug`).
-  static const namasteSlug = 'namaste';
-  static const thankYouSlug = 'thank_you';
-  static const sorrySlug = 'sorry';
-  static const pleaseSlug = 'please';
+  /// Sign slugs (`GET /signs/:slug`). क has the full detail fixture.
+  static const kaSlug = 'ka';
 }
 
 /// Lets mock API requests finish. Dio schedules zero-length timers, which a

@@ -338,7 +338,7 @@ class MockApiAdapter implements HttpClientAdapter {
     ),
   ];
 
-  /// Namaste has a full detail fixture; other known signs are built from
+  /// क (ka) has a full detail fixture; other known signs are built from
   /// their list entry; anything else is a 404.
   Future<MockReply> _signDetail(String slug) async {
     final detail = await _load('signs/get_200');

@@ -15,7 +15,6 @@ import '../widgets/fingerspell_exercise_view.dart';
 import '../widgets/match_pairs_exercise_view.dart';
 import '../widgets/pick_sign_exercise_view.dart';
 import '../widgets/recognise_exercise_view.dart';
-import '../widgets/sign_it_exercise_view.dart';
 import '../widgets/watch_exercise_view.dart';
 import 'quit_lesson_dialog.dart';
 import '../../../../core/connectivity/is_online.dart';
@@ -176,7 +175,6 @@ class _PlayerController {
     final answer = switch (e) {
       final RecogniseExercise e => e.answer,
       final PickSignExercise e => e.meaning,
-      final SignItExercise e => e.title,
       final FingerspellExercise e => e.word,
       WatchExercise() || MatchPairsExercise() => null,
     };
@@ -186,10 +184,7 @@ class _PlayerController {
             ? 'All pairs matched — $_xpCopy'
             : '“$answer” — $_xpCopy',
       FeedbackResult.incorrect => 'The answer is “$answer”.',
-      FeedbackResult.almost => switch (e) {
-        final SignItExercise e => e.almostHint,
-        _ => 'Hold the handshape still for a moment.',
-      },
+      FeedbackResult.almost => 'Hold the handshape still for a moment.',
     };
   }
 }
@@ -263,12 +258,6 @@ class _PlayerPage extends StatelessWidget {
       state: state,
       onTapWord: (i) => controller.tapMatch(word: i),
       onTapVideo: (i) => controller.tapMatch(video: i),
-    ),
-    final SignItExercise e => SignItExerciseView(
-      exercise: e,
-      state: state,
-      onSkip: controller.skipCamera,
-      onResult: controller.cameraResult,
     ),
     final FingerspellExercise e => FingerspellExerciseView(
       exercise: e,

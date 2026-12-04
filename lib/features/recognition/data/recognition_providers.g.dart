@@ -263,7 +263,7 @@ final class HandLandmarkSourceProvider
 }
 
 String _$handLandmarkSourceHash() =>
-    r'e1145f247b402095c9df53e9eb4b1887c9d6efad';
+    r'dd7e4cf9f129e64c2158173d5261b0f824c69363';
 
 /// The hand landmark source for a camera screen: the front camera through
 /// MediaPipe, or a scripted fake replaying the synthetic scenario chosen in
@@ -438,87 +438,3 @@ final class MotionLetterTemplatesProvider
 
 String _$motionLetterTemplatesHash() =>
     r'ac3cca2e9684285fbc7b948301effd11f10a58c6';
-
-/// A greeting's reference templates (null when the sign has none yet).
-
-@ProviderFor(signTemplate)
-final signTemplateProvider = SignTemplateFamily._();
-
-/// A greeting's reference templates (null when the sign has none yet).
-
-final class SignTemplateProvider
-    extends
-        $FunctionalProvider<
-          AsyncValue<SignTemplate?>,
-          SignTemplate?,
-          FutureOr<SignTemplate?>
-        >
-    with $FutureModifier<SignTemplate?>, $FutureProvider<SignTemplate?> {
-  /// A greeting's reference templates (null when the sign has none yet).
-  SignTemplateProvider._({
-    required SignTemplateFamily super.from,
-    required String super.argument,
-  }) : super(
-         retry: null,
-         name: r'signTemplateProvider',
-         isAutoDispose: false,
-         dependencies: null,
-         $allTransitiveDependencies: null,
-       );
-
-  @override
-  String debugGetCreateSourceHash() => _$signTemplateHash();
-
-  @override
-  String toString() {
-    return r'signTemplateProvider'
-        ''
-        '($argument)';
-  }
-
-  @$internal
-  @override
-  $FutureProviderElement<SignTemplate?> $createElement(
-    $ProviderPointer pointer,
-  ) => $FutureProviderElement(pointer);
-
-  @override
-  FutureOr<SignTemplate?> create(Ref ref) {
-    final argument = this.argument as String;
-    return signTemplate(ref, argument);
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return other is SignTemplateProvider && other.argument == argument;
-  }
-
-  @override
-  int get hashCode {
-    return argument.hashCode;
-  }
-}
-
-String _$signTemplateHash() => r'9f577acd2edc14ae132857b550e12882612b7132';
-
-/// A greeting's reference templates (null when the sign has none yet).
-
-final class SignTemplateFamily extends $Family
-    with $FunctionalFamilyOverride<FutureOr<SignTemplate?>, String> {
-  SignTemplateFamily._()
-    : super(
-        retry: null,
-        name: r'signTemplateProvider',
-        dependencies: null,
-        $allTransitiveDependencies: null,
-        isAutoDispose: false,
-      );
-
-  /// A greeting's reference templates (null when the sign has none yet).
-
-  SignTemplateProvider call(String signId) =>
-      SignTemplateProvider._(argument: signId, from: this);
-
-  @override
-  String toString() => r'signTemplateProvider';
-}

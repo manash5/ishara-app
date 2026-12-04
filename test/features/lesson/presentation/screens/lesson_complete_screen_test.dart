@@ -70,14 +70,14 @@ void main() {
       expect(find.byType(HeroBackdrop), findsOneWidget);
       expect(find.text('Lesson complete!'), findsOneWidget);
       expect(textColor(tester, 'Lesson complete!'), c.staticWhite);
-      expect(find.text('You learned 5 new greetings.'), findsOneWidget);
+      expect(find.text('You learned 5 new signs.'), findsOneWidget);
       expect(find.text('Your results'), findsOneWidget);
       expect(find.text('+15'), findsOneWidget);
       expect(find.text('92%'), findsOneWidget);
       expect(find.text('4:12'), findsOneWidget);
       expect(find.text('Signs you learned'), findsOneWidget);
-      expect(find.widgetWithText(SignListTile, 'Namaste'), findsOneWidget);
-      expect(find.widgetWithText(SignListTile, 'Thank you'), findsOneWidget);
+      expect(find.widgetWithText(SignListTile, 'अ  a'), findsOneWidget);
+      expect(find.widgetWithText(SignListTile, 'क  ka'), findsOneWidget);
       expect(find.text('Learned'), findsNWidgets(2));
       expect(find.text('Continue'), findsOneWidget);
       // Badge to the left of the title, not above it.
@@ -171,7 +171,7 @@ void main() {
       location: const LessonCompleteRoute(lessonId: FixtureIds.currentLesson)
           .location,
     );
-    await tester.tap(find.widgetWithText(SignListTile, 'Namaste'));
+    await tester.tap(find.widgetWithText(SignListTile, 'अ  a'));
     await tester.pumpAndSettle();
     expect(find.byType(SignDetailScreen), findsOneWidget);
     await tester.pageBack();
