@@ -4,6 +4,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/theme.dart';
 import '../../../../core/widgets/widgets.dart';
+import '../../../recognition/data/recognition_providers.dart';
+import '../../../recognition/presentation/widgets/camera_preview_view.dart';
+import '../../../recognition/presentation/widgets/camera_state_message.dart';
 import '../providers/camera_setup_checks_provider.dart';
 import '../providers/onboarding_completion_provider.dart';
 import '../widgets/framing_guide.dart';
@@ -15,7 +18,9 @@ import '../widgets/setup_check_row.dart';
 ///
 /// "Looks good" sends the onboarding answers (`POST /me/onboarding`). The
 /// checklist and the hand overlay come from the hand landmark detector
-/// ([cameraSetupChecksProvider]; the fake camera until the real one lands).
+/// ([cameraSetupChecksProvider]: the front camera on a device, the fake
+/// elsewhere). If the camera is refused or can't open, the shared
+/// [CameraStateMessage] replaces the preview; "Looks good" still finishes.
 /// Privacy: no frame or landmark is stored, uploaded or logged.
 class CameraSetupCheckScreen extends ConsumerWidget {
   const CameraSetupCheckScreen({super.key});
@@ -39,14 +44,52 @@ class CameraSetupCheckScreen extends ConsumerWidget {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  CameraFeed(
-                    semanticLabel: 'Camera preview',
-                    landmarks: setup.landmarks,
-                    overlay: setup.landmarks == null
-                        ? HandOverlayStyle.ghost
-                        : HandOverlayStyle.live,
-                  ),
-                  const FramingGuide(),
+                  if (CameraStateMessage.blocks(setup.camera))
+                    ColoredBox(
+                      color: c.bgSurface,
+                      child: SafeArea(
+                        child: Center(
+                          child: CameraStateMessage(
+                            status: setup.camera,
+                            onRetry: ref
+                                .read(cameraSetupChecksProvider.notifier)
+                                .retryCamera,
+                            purpose:
+                                'The setup check looks at your hand with the '
+                                'front camera.',
+                          ),
+                        ),
+                      ),
+                    )
+                  else ...[
+                    // The live front camera on a device (the fake shows
+                    // only the hand); mirrored like a mirror, as is the hand.
+                    CameraPreviewView(
+                      source: ref.watch(
+                        handLandmarkSourceProvider(const PracticeTarget()),
+                      ),
+                      builder: (context, preview, aspect) {
+                        final feed = CameraFeed(
+                          semanticLabel: 'Camera preview',
+                          preview: preview,
+                          mirror: preview != null,
+                          landmarks: setup.landmarks,
+                          overlay: setup.landmarks == null
+                              ? HandOverlayStyle.ghost
+                              : HandOverlayStyle.live,
+                        );
+                        return aspect == null
+                            ? feed
+                            : Center(
+                                child: AspectRatio(
+                                  aspectRatio: aspect,
+                                  child: feed,
+                                ),
+                              );
+                      },
+                    ),
+                    const FramingGuide(),
+                  ],
                   // Figma `overlayBar` (9:520).
                   SafeArea(
                     bottom: false,

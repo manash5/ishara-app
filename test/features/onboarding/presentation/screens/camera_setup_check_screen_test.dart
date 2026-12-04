@@ -6,6 +6,9 @@ import 'package:ishara_app/features/auth/presentation/providers/session_provider
 import 'package:ishara_app/features/onboarding/presentation/screens/camera_setup_check_screen.dart';
 import 'package:ishara_app/features/onboarding/presentation/widgets/framing_guide.dart';
 import 'package:ishara_app/features/recognition/data/recognition_providers.dart';
+import 'package:ishara_app/features/recognition/data/fake/scripted_hand_landmark_source.dart';
+import 'package:ishara_app/features/recognition/domain/hand_landmark_source.dart';
+import 'package:ishara_app/features/recognition/presentation/widgets/camera_state_message.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../helpers/pump_themed.dart';
@@ -39,6 +42,49 @@ void main() {
       expect(find.byTooltip('Close'), findsOneWidget);
     });
   }
+
+  testWidgets('a refused camera shows the shared message; Allow retries', (
+    tester,
+  ) async {
+    var result = CameraStart.permissionDenied;
+    var starts = 0;
+    await pumpOnboardingScreen(
+      tester,
+      const CameraSetupCheckScreen(),
+      overrides: [
+        handLandmarkSourceProvider.overrideWith((ref, _) {
+          starts++;
+          return _StartsWith(() => result);
+        }),
+      ],
+    );
+    expect(find.byType(CameraStateMessage), findsOneWidget);
+    expect(find.text('Camera needed'), findsOneWidget);
+    expect(find.byType(FramingGuide), findsNothing);
+    // Onboarding can still finish without the camera.
+    expect(find.widgetWithText(FilledButton, 'Looks good'), findsOneWidget);
+
+    result = CameraStart.ok;
+    await tester.tap(find.text('Allow camera'));
+    await tester.pumpAndSettle();
+    expect(find.byType(CameraStateMessage), findsNothing);
+    expect(find.byType(FramingGuide), findsOneWidget);
+    expect(starts, 1, reason: 'the same source is restarted');
+  });
+
+  testWidgets('a camera turned off in settings says so', (tester) async {
+    await pumpOnboardingScreen(
+      tester,
+      const CameraSetupCheckScreen(),
+      overrides: [
+        handLandmarkSourceProvider.overrideWith(
+          (ref, _) => _StartsWith(() => CameraStart.permanentlyDenied),
+        ),
+      ],
+    );
+    expect(find.text('Camera is turned off for Ishara'), findsOneWidget);
+    expect(find.text('Open settings'), findsOneWidget);
+  });
 
   testWidgets('no hand: every check asks for one, ghost pose', (tester) async {
     await pumpOnboardingScreen(
@@ -102,4 +148,14 @@ void main() {
       expect(find.text(learnStub), findsNothing);
     });
   });
+}
+
+/// A fake camera whose start answers [result] each time (no frames).
+class _StartsWith extends ScriptedHandLandmarkSource {
+  _StartsWith(this.result) : super(const []);
+
+  final CameraStart Function() result;
+
+  @override
+  Future<CameraStart> start() async => result();
 }

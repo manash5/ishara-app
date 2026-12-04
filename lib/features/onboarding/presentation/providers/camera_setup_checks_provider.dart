@@ -34,7 +34,15 @@ class CameraSetupCheck {
 /// What "09 Camera setup check" shows: the live hand and the checklist.
 @immutable
 class CameraSetupState {
-  const CameraSetupState({required this.checks, this.landmarks});
+  const CameraSetupState({
+    required this.checks,
+    this.landmarks,
+    this.camera = CameraStatus.starting,
+  });
+
+  /// Whether the camera opened; refused or unavailable shows
+  /// `CameraStateMessage` instead of the preview.
+  final CameraStatus camera;
 
   /// Lighting, distance and hand visibility (Figma 9:530 order).
   final List<CameraSetupCheck> checks;
@@ -43,9 +51,14 @@ class CameraSetupState {
   final List<Offset>? landmarks;
 
   /// The checklist for [a] (no hand: every row asks for one).
-  factory CameraSetupState.from(SetupAssessment a, HandFrame? frame) {
+  factory CameraSetupState.from(
+    SetupAssessment a,
+    HandFrame? frame, {
+    CameraStatus camera = CameraStatus.starting,
+  }) {
     const show = 'Show your hand';
     return CameraSetupState(
+      camera: camera,
       landmarks: frame == null ? null : overlayPoints(frame),
       checks: [
         // The landmarker found a hand, so the light is enough to sign in.
@@ -88,6 +101,7 @@ class CameraSetupChecks extends _$CameraSetupChecks {
   static const _assessor = SetupAssessor();
 
   StreamSubscription<HandFrame?>? _frames;
+  CameraLifecycle? _camera;
 
   @override
   CameraSetupState build() {
@@ -95,13 +109,28 @@ class CameraSetupChecks extends _$CameraSetupChecks {
       handLandmarkSourceProvider(const PracticeTarget()),
     );
     _frames = source.frames().listen(
-      (frame) => state = CameraSetupState.from(_assessor.assess(frame), frame),
+      (frame) => state = CameraSetupState.from(
+        _assessor.assess(frame),
+        frame,
+        camera: state.camera,
+      ),
     );
-    final camera = CameraLifecycle(source, onStatus: (_) {})..attach();
+    final camera = _camera = CameraLifecycle(
+      source,
+      onStatus: (status) => state = CameraSetupState.from(
+        SetupAssessment.none,
+        null,
+        camera: status,
+      ),
+    )..attach();
     ref.onDispose(() {
       _frames?.cancel();
       unawaited(camera.dispose());
     });
     return CameraSetupState.from(SetupAssessment.none, null);
   }
+
+  /// Opens the camera again (after the learner allowed it, or came back
+  /// from the settings).
+  Future<void> retryCamera() async => _camera?.start();
 }

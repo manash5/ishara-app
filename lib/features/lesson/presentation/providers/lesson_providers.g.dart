@@ -344,7 +344,7 @@ final class LessonResultProvider
   }
 }
 
-String _$lessonResultHash() => r'aac9dccbcd59d291a344a62fa5e0c4a6048c3de5';
+String _$lessonResultHash() => r'1f56ba9ee7223ef78a49d6034c206b863ca85504';
 
 /// What the server awarded for the finished lesson
 /// (`POST /lessons/:id/complete`, idempotent on `clientEventId`). Offline or

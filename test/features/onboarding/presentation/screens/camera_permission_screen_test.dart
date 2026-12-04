@@ -7,6 +7,7 @@ import 'package:ishara_app/features/auth/presentation/providers/session_provider
 import 'package:ishara_app/features/onboarding/presentation/providers/onboarding_choices_provider.dart';
 import 'package:ishara_app/features/onboarding/presentation/screens/camera_permission_screen.dart';
 import 'package:ishara_app/features/onboarding/presentation/screens/camera_setup_check_screen.dart';
+import 'package:ishara_app/features/recognition/data/camera_permission_service.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../helpers/pump_app.dart';
@@ -61,6 +62,97 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Allow camera'));
     await tester.pumpAndSettle();
+    expect(find.byType(CameraSetupCheckScreen), findsOneWidget);
+    expect(container.read(onboardingChoicesProvider).cameraAllowed, isTrue);
+  });
+
+  group('the OS permission', () {
+    Future<FakeCameraPermissionService> open(
+      WidgetTester tester,
+      FakeCameraPermissionService os,
+    ) async {
+      await pumpApp(
+        tester,
+        loggedIn: true,
+        location: const CameraPermissionRoute().location,
+        overrides: [cameraPermissionServiceProvider.overrideWithValue(os)],
+      );
+      return os;
+    }
+
+    testWidgets('refused once: a note and Try again asks again', (
+      tester,
+    ) async {
+      final os = await open(
+        tester,
+        FakeCameraPermissionService(onRequest: CameraPermission.denied),
+      );
+      await tester.tap(find.text('Allow camera'));
+      await tester.pumpAndSettle();
+      expect(os.requests, 1);
+      expect(find.byKey(const Key('camera-permission-note')), findsOneWidget);
+      expect(find.text('Try again'), findsOneWidget);
+      expect(find.byType(CameraSetupCheckScreen), findsNothing);
+
+      os.onRequest = CameraPermission.granted;
+      await tester.tap(find.text('Try again'));
+      await tester.pumpAndSettle();
+      expect(os.requests, 2);
+      expect(find.byType(CameraSetupCheckScreen), findsOneWidget);
+    });
+
+    testWidgets('refused for good: Open settings, then it is on', (
+      tester,
+    ) async {
+      final os = await open(
+        tester,
+        FakeCameraPermissionService(
+          onRequest: CameraPermission.permanentlyDenied,
+          settingsGrant: true,
+        ),
+      );
+      await tester.tap(find.text('Allow camera'));
+      await tester.pumpAndSettle();
+      expect(find.text('Open settings'), findsOneWidget);
+      expect(find.textContaining('turned off for Ishara'), findsOneWidget);
+      // "Not now" still finishes without the camera.
+      expect(find.text('Not now'), findsOneWidget);
+
+      await tester.tap(find.text('Open settings'));
+      await tester.pumpAndSettle();
+      expect(os.settingsOpened, 1);
+      expect(os.requests, 1, reason: 'the OS dialog is not shown again');
+      expect(find.byType(CameraSetupCheckScreen), findsOneWidget);
+    });
+
+    testWidgets('already allowed: the button says Continue, no dialog', (
+      tester,
+    ) async {
+      final os = await open(
+        tester,
+        FakeCameraPermissionService(current: CameraPermission.granted),
+      );
+      expect(find.widgetWithText(FilledButton, 'Continue'), findsOneWidget);
+      await tester.tap(find.text('Continue'));
+      await tester.pumpAndSettle();
+      expect(os.requests, 0);
+      expect(find.byType(CameraSetupCheckScreen), findsOneWidget);
+    });
+  });
+
+  testWidgets('Allow camera asks the OS once, then the setup check', (
+    tester,
+  ) async {
+    final os = FakeCameraPermissionService();
+    final container = await pumpApp(
+      tester,
+      loggedIn: true,
+      location: const CameraPermissionRoute().location,
+      overrides: [cameraPermissionServiceProvider.overrideWithValue(os)],
+    );
+    await tester.tap(find.text('Allow camera'));
+    await tester.pumpAndSettle();
+    expect(os.requests, 1);
     expect(find.byType(CameraSetupCheckScreen), findsOneWidget);
     expect(container.read(onboardingChoicesProvider).cameraAllowed, isTrue);
   });

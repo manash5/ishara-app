@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/router/app_routes.dart';
 import '../../../../core/theme/theme.dart';
 import '../../../../core/widgets/widgets.dart';
+import '../../../recognition/data/camera_permission_service.dart';
 import '../providers/onboarding_choices_provider.dart';
 import '../providers/onboarding_completion_provider.dart';
 import '../widgets/onboarding_bar.dart';
@@ -13,20 +14,87 @@ import '../widgets/privacy_point.dart';
 /// Figma "08 Camera permission" (9:359): step 3 of 3. A teal
 /// [HeroBackdrop] header with a [ContentPanel] explaining camera privacy.
 ///
-/// "Allow camera" does not ask the OS yet; "Not now" skips the setup check
+/// "Allow camera" asks the OS ([CameraPermissionService]). Granted → the
+/// setup check; refused → a note and "Try again"; refused for good → "Open
+/// settings". Already granted → "Continue". "Not now" skips the setup check
 /// and finishes onboarding (`POST /me/onboarding`; camera exercises can be
 /// skipped).
-class CameraPermissionScreen extends ConsumerWidget {
+class CameraPermissionScreen extends ConsumerStatefulWidget {
   const CameraPermissionScreen({super.key});
 
+  @override
+  ConsumerState<CameraPermissionScreen> createState() =>
+      _CameraPermissionScreenState();
+}
+
+class _CameraPermissionScreenState
+    extends ConsumerState<CameraPermissionScreen> {
   // Figma `heroContent` 55:3717 / `badge` 55:3718 (badge shared with Ranks).
   static const double _badgeSize = IsharaSizes.heroBadge;
   static const double _badgeIcon = IsharaSizes.heroBadgeIcon;
   static const double _heroBottomPadding = 44;
   static const double _heroSubtitleOpacity = IsharaSizes.heroCaptionOpacity;
 
+  /// Null until the first status check (and before any refusal).
+  CameraPermission? _permission;
+  bool _asked = false;
+  bool _busy = false;
+
+  CameraPermissionService get _service =>
+      ref.read(cameraPermissionServiceProvider);
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  void initState() {
+    super.initState();
+    _service.status().then((p) {
+      if (mounted) setState(() => _permission = p);
+    });
+  }
+
+  Future<void> _allow() async {
+    setState(() => _busy = true);
+    final service = _service;
+    var permission = _permission;
+    if (permission == CameraPermission.permanentlyDenied) {
+      await service.openSettings();
+      permission = await service.status();
+    } else if (permission != CameraPermission.granted) {
+      permission = await service.request();
+    }
+    if (!mounted) return;
+    setState(() {
+      _permission = permission;
+      _asked = true;
+      _busy = false;
+    });
+    if (permission == CameraPermission.granted) {
+      ref.read(onboardingChoicesProvider.notifier).setCameraAllowed(true);
+      await const CameraCheckRoute().push<void>(context);
+    }
+  }
+
+  String get _allowLabel => switch (_permission) {
+    CameraPermission.granted => 'Continue',
+    CameraPermission.permanentlyDenied when _asked => 'Open settings',
+    CameraPermission.denied when _asked => 'Try again',
+    _ => 'Allow camera',
+  };
+
+  /// Why the camera isn't on yet, after the learner was asked.
+  String? get _note => !_asked
+      ? null
+      : switch (_permission) {
+          CameraPermission.denied =>
+            'Ishara can’t use the camera yet. Allow it to get feedback on '
+                'your signs — or tap Not now and skip camera exercises.',
+          CameraPermission.permanentlyDenied =>
+            'The camera is turned off for Ishara. Turn it on in your '
+                'phone’s settings, or tap Not now and skip camera exercises.',
+          _ => null,
+        };
+
+  @override
+  Widget build(BuildContext context) {
     final c = context.colors;
     final s = context.textStyles;
     final navigator = Navigator.of(context);
@@ -128,23 +196,28 @@ class CameraPermissionScreen extends ConsumerWidget {
                               ],
                             ),
                             const Spacer(),
+                            if (_note case final note?)
+                              Padding(
+                                padding: const EdgeInsets.only(
+                                  bottom: IsharaSpacing.s3,
+                                ),
+                                child: Semantics(
+                                  liveRegion: true,
+                                  child: Text(
+                                    note,
+                                    key: const Key('camera-permission-note'),
+                                    style: s.bodyMedium.copyWith(
+                                      color: c.textSecondary,
+                                    ),
+                                  ),
+                                ),
+                              ),
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
                                 IsharaButton(
-                                  label: 'Allow camera',
-                                  onPressed: () {
-                                    // TODO(onboarding): request the OS camera
-                                    // permission once the plugin lands.
-                                    ref
-                                        .read(
-                                          onboardingChoicesProvider.notifier,
-                                        )
-                                        .setCameraAllowed(true);
-                                    const CameraCheckRoute().push<void>(
-                                      context,
-                                    );
-                                  },
+                                  label: _allowLabel,
+                                  onPressed: _busy ? null : _allow,
                                 ),
                                 const SizedBox(height: IsharaSpacing.s2),
                                 IsharaButton(
