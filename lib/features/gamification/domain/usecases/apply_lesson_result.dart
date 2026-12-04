@@ -14,6 +14,7 @@ class ApplyLessonResult {
     return stats.copyWith(
       days: result.streakDays,
       longestDays: math.max(stats.longestDays, result.streakDays),
+      practisedToday: true,
       practisedDays: [
         for (final (i, practised) in stats.practisedDays.indexed)
           i == stats.todayIndex || practised,

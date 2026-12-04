@@ -288,9 +288,9 @@ as int,
 /// @nodoc
 mixin _$StreakStats {
 
-/// Current streak in days.
- int get days; int get longestDays;/// Streak freezes ready to use.
- int get freezes;/// Practised (earned XP) on each day this week, Monday first (7 values).
+/// Current streak in days (0 once a day was missed).
+ int get days; int get longestDays;/// A lesson was completed today, so the streak is safe until tomorrow.
+ bool get practisedToday;/// Practised (earned XP) on each day this week, Monday first (7 values).
  List<bool> get practisedDays;/// Index into [practisedDays] of today (0 = Monday).
  int get todayIndex;
 /// Create a copy of StreakStats
@@ -304,20 +304,20 @@ $StreakStatsCopyWith<StreakStats> get copyWith => _$StreakStatsCopyWithImpl<Stre
 @override
 bool operator ==(Object other) {
   final _this = this as StreakStats;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is StreakStats&&(identical(other.days, _this.days) || other.days == _this.days)&&(identical(other.longestDays, _this.longestDays) || other.longestDays == _this.longestDays)&&(identical(other.freezes, _this.freezes) || other.freezes == _this.freezes)&&const DeepCollectionEquality().equals(other.practisedDays, _this.practisedDays)&&(identical(other.todayIndex, _this.todayIndex) || other.todayIndex == _this.todayIndex));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is StreakStats&&(identical(other.days, _this.days) || other.days == _this.days)&&(identical(other.longestDays, _this.longestDays) || other.longestDays == _this.longestDays)&&(identical(other.practisedToday, _this.practisedToday) || other.practisedToday == _this.practisedToday)&&const DeepCollectionEquality().equals(other.practisedDays, _this.practisedDays)&&(identical(other.todayIndex, _this.todayIndex) || other.todayIndex == _this.todayIndex));
 }
 
 
 @override
 int get hashCode {
   final _this = this as StreakStats;
-  return Object.hash(runtimeType,_this.days,_this.longestDays,_this.freezes,const DeepCollectionEquality().hash(_this.practisedDays),_this.todayIndex);
+  return Object.hash(runtimeType,_this.days,_this.longestDays,_this.practisedToday,const DeepCollectionEquality().hash(_this.practisedDays),_this.todayIndex);
 }
 
 @override
 String toString() {
   final _this = this as StreakStats;
-  return 'StreakStats(days: ${_this.days}, longestDays: ${_this.longestDays}, freezes: ${_this.freezes}, practisedDays: ${_this.practisedDays}, todayIndex: ${_this.todayIndex})';
+  return 'StreakStats(days: ${_this.days}, longestDays: ${_this.longestDays}, practisedToday: ${_this.practisedToday}, practisedDays: ${_this.practisedDays}, todayIndex: ${_this.todayIndex})';
 }
 
 
@@ -328,7 +328,7 @@ abstract mixin class $StreakStatsCopyWith<$Res>  {
   factory $StreakStatsCopyWith(StreakStats value, $Res Function(StreakStats) _then) = _$StreakStatsCopyWithImpl;
 @useResult
 $Res call({
- int days, int longestDays, int freezes, List<bool> practisedDays, int todayIndex
+ int days, int longestDays, bool practisedToday, List<bool> practisedDays, int todayIndex
 });
 
 
@@ -345,12 +345,12 @@ class _$StreakStatsCopyWithImpl<$Res>
 
 /// Create a copy of StreakStats
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? days = null,Object? longestDays = null,Object? freezes = null,Object? practisedDays = null,Object? todayIndex = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? days = null,Object? longestDays = null,Object? practisedToday = null,Object? practisedDays = null,Object? todayIndex = null,}) {
   return _then(StreakStats(
 days: null == days ? _self.days : days // ignore: cast_nullable_to_non_nullable
 as int,longestDays: null == longestDays ? _self.longestDays : longestDays // ignore: cast_nullable_to_non_nullable
-as int,freezes: null == freezes ? _self.freezes : freezes // ignore: cast_nullable_to_non_nullable
-as int,practisedDays: null == practisedDays ? _self.practisedDays : practisedDays // ignore: cast_nullable_to_non_nullable
+as int,practisedToday: null == practisedToday ? _self.practisedToday : practisedToday // ignore: cast_nullable_to_non_nullable
+as bool,practisedDays: null == practisedDays ? _self.practisedDays : practisedDays // ignore: cast_nullable_to_non_nullable
 as List<bool>,todayIndex: null == todayIndex ? _self.todayIndex : todayIndex // ignore: cast_nullable_to_non_nullable
 as int,
   ));
@@ -437,10 +437,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int days,  int longestDays,  int freezes,  List<bool> practisedDays,  int todayIndex)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int days,  int longestDays,  bool practisedToday,  List<bool> practisedDays,  int todayIndex)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _StreakStats() when $default != null:
-return $default(_that.days,_that.longestDays,_that.freezes,_that.practisedDays,_that.todayIndex);case _:
+return $default(_that.days,_that.longestDays,_that.practisedToday,_that.practisedDays,_that.todayIndex);case _:
   return orElse();
 
 }
@@ -458,10 +458,10 @@ return $default(_that.days,_that.longestDays,_that.freezes,_that.practisedDays,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int days,  int longestDays,  int freezes,  List<bool> practisedDays,  int todayIndex)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int days,  int longestDays,  bool practisedToday,  List<bool> practisedDays,  int todayIndex)  $default,) {final _that = this;
 switch (_that) {
 case _StreakStats():
-return $default(_that.days,_that.longestDays,_that.freezes,_that.practisedDays,_that.todayIndex);case _:
+return $default(_that.days,_that.longestDays,_that.practisedToday,_that.practisedDays,_that.todayIndex);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -478,10 +478,10 @@ return $default(_that.days,_that.longestDays,_that.freezes,_that.practisedDays,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int days,  int longestDays,  int freezes,  List<bool> practisedDays,  int todayIndex)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int days,  int longestDays,  bool practisedToday,  List<bool> practisedDays,  int todayIndex)?  $default,) {final _that = this;
 switch (_that) {
 case _StreakStats() when $default != null:
-return $default(_that.days,_that.longestDays,_that.freezes,_that.practisedDays,_that.todayIndex);case _:
+return $default(_that.days,_that.longestDays,_that.practisedToday,_that.practisedDays,_that.todayIndex);case _:
   return null;
 
 }
@@ -493,14 +493,14 @@ return $default(_that.days,_that.longestDays,_that.freezes,_that.practisedDays,_
 
 
 class _StreakStats implements StreakStats {
-  const _StreakStats({required this.days, required this.longestDays, required this.freezes, required  List<bool> practisedDays, required this.todayIndex}): _practisedDays = practisedDays;
+  const _StreakStats({required this.days, required this.longestDays, required this.practisedToday, required  List<bool> practisedDays, required this.todayIndex}): _practisedDays = practisedDays;
   
 
-/// Current streak in days.
+/// Current streak in days (0 once a day was missed).
 @override final  int days;
 @override final  int longestDays;
-/// Streak freezes ready to use.
-@override final  int freezes;
+/// A lesson was completed today, so the streak is safe until tomorrow.
+@override final  bool practisedToday;
 /// Practised (earned XP) on each day this week, Monday first (7 values).
  final  List<bool> _practisedDays;
 /// Practised (earned XP) on each day this week, Monday first (7 values).
@@ -523,18 +523,18 @@ _$StreakStatsCopyWith<_StreakStats> get copyWith => __$StreakStatsCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _StreakStats&&(identical(other.days, days) || other.days == days)&&(identical(other.longestDays, longestDays) || other.longestDays == longestDays)&&(identical(other.freezes, freezes) || other.freezes == freezes)&&const DeepCollectionEquality().equals(other.practisedDays, _practisedDays)&&(identical(other.todayIndex, todayIndex) || other.todayIndex == todayIndex));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _StreakStats&&(identical(other.days, days) || other.days == days)&&(identical(other.longestDays, longestDays) || other.longestDays == longestDays)&&(identical(other.practisedToday, practisedToday) || other.practisedToday == practisedToday)&&const DeepCollectionEquality().equals(other.practisedDays, _practisedDays)&&(identical(other.todayIndex, todayIndex) || other.todayIndex == todayIndex));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,days,longestDays,freezes,const DeepCollectionEquality().hash(_practisedDays),todayIndex);
+    return Object.hash(runtimeType,days,longestDays,practisedToday,const DeepCollectionEquality().hash(_practisedDays),todayIndex);
 }
 
 @override
 String toString() {
-    return 'StreakStats(days: $days, longestDays: $longestDays, freezes: $freezes, practisedDays: $practisedDays, todayIndex: $todayIndex)';
+    return 'StreakStats(days: $days, longestDays: $longestDays, practisedToday: $practisedToday, practisedDays: $practisedDays, todayIndex: $todayIndex)';
 }
 
 
@@ -545,7 +545,7 @@ abstract mixin class _$StreakStatsCopyWith<$Res> implements $StreakStatsCopyWith
   factory _$StreakStatsCopyWith(_StreakStats value, $Res Function(_StreakStats) _then) = __$StreakStatsCopyWithImpl;
 @override @useResult
 $Res call({
- int days, int longestDays, int freezes, List<bool> practisedDays, int todayIndex
+ int days, int longestDays, bool practisedToday, List<bool> practisedDays, int todayIndex
 });
 
 
@@ -562,12 +562,12 @@ class __$StreakStatsCopyWithImpl<$Res>
 
 /// Create a copy of StreakStats
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? days = null,Object? longestDays = null,Object? freezes = null,Object? practisedDays = null,Object? todayIndex = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? days = null,Object? longestDays = null,Object? practisedToday = null,Object? practisedDays = null,Object? todayIndex = null,}) {
   return _then(_StreakStats(
 days: null == days ? _self.days : days // ignore: cast_nullable_to_non_nullable
 as int,longestDays: null == longestDays ? _self.longestDays : longestDays // ignore: cast_nullable_to_non_nullable
-as int,freezes: null == freezes ? _self.freezes : freezes // ignore: cast_nullable_to_non_nullable
-as int,practisedDays: null == practisedDays ? _self._practisedDays : practisedDays // ignore: cast_nullable_to_non_nullable
+as int,practisedToday: null == practisedToday ? _self.practisedToday : practisedToday // ignore: cast_nullable_to_non_nullable
+as bool,practisedDays: null == practisedDays ? _self._practisedDays : practisedDays // ignore: cast_nullable_to_non_nullable
 as List<bool>,todayIndex: null == todayIndex ? _self.todayIndex : todayIndex // ignore: cast_nullable_to_non_nullable
 as int,
   ));

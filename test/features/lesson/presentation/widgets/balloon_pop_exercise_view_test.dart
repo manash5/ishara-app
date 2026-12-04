@@ -3,7 +3,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ishara_app/core/config/game_rules.dart';
 import 'package:ishara_app/core/router/app_routes.dart';
 import 'package:ishara_app/core/services/api/mock_api_adapter.dart';
-import 'package:ishara_app/core/theme/theme.dart';
 import 'package:ishara_app/core/widgets/widgets.dart';
 import 'package:ishara_app/features/lesson/data/models/lesson_dto.dart';
 import 'package:ishara_app/features/lesson/domain/entities/exercise.dart';

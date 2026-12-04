@@ -434,6 +434,7 @@ class MockApiAdapter implements HttpClientAdapter {
   Future<ResponseBody> _serve(MockReply reply) async {
     final body = await _load(reply.fixture);
     await reply.transform?.call(body);
+    _datePlaceholders(body);
     final data = body['data'];
     if (data is Map<String, dynamic> && data.containsKey('accessToken')) {
       body['data'] = _withFreshTokens(data);
@@ -453,6 +454,23 @@ class MockApiAdapter implements HttpClientAdapter {
       cache: false,
     );
     return jsonDecode(raw) as Map<String, dynamic>;
+  }
+
+  /// Fixtures say `"lastStreakDate": "today"` for a learner who practised
+  /// today; it becomes the clock's local date, so the streak stays alive.
+  void _datePlaceholders(Object? node) {
+    if (node is Map<String, dynamic>) {
+      if (node['lastStreakDate'] == 'today') {
+        final now = _clock();
+        node['lastStreakDate'] =
+            '${now.year.toString().padLeft(4, '0')}-'
+            '${now.month.toString().padLeft(2, '0')}-'
+            '${now.day.toString().padLeft(2, '0')}';
+      }
+      node.values.forEach(_datePlaceholders);
+    } else if (node is List) {
+      node.forEach(_datePlaceholders);
+    }
   }
 
   Map<String, dynamic> _withFreshTokens(Map<String, dynamic> session) {

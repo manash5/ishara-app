@@ -17,12 +17,12 @@ abstract class ProgressStats with _$ProgressStats {
 @freezed
 abstract class StreakStats with _$StreakStats {
   const factory StreakStats({
-    /// Current streak in days.
+    /// Current streak in days (0 once a day was missed).
     required int days,
     required int longestDays,
 
-    /// Streak freezes ready to use.
-    required int freezes,
+    /// A lesson was completed today, so the streak is safe until tomorrow.
+    required bool practisedToday,
 
     /// Practised (earned XP) on each day this week, Monday first (7 values).
     required List<bool> practisedDays,

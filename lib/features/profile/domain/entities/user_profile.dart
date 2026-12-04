@@ -34,9 +34,16 @@ abstract class UserStats with _$UserStats {
 
     /// XP this league week (Monday 00:00 Asia/Kathmandu).
     required int weeklyXp,
+
+    /// The streak as the server saw it (0 once a day was missed).
     required int streakDays,
     required int longestStreakDays,
-    required int streakFreezes,
+
+    /// A lesson was completed today (the learner's local day).
+    @Default(false) bool streakActiveToday,
+
+    /// Local day (`YYYY-MM-DD`) of the last completed lesson, or null.
+    String? lastStreakDate,
     required int hearts,
     required int maxHearts,
 
@@ -56,6 +63,30 @@ abstract class UserStats with _$UserStats {
     /// Index into [weekXp] of today (0 = Monday).
     required int todayIndex,
   }) = _UserStats;
+
+  /// The streak on [now]'s local day: a cached profile can be days old, so
+  /// a streak whose last lesson was before yesterday is 0 (a missed day
+  /// breaks it, game-rules.md → Streak).
+  int streakOn(DateTime now) {
+    final last = _parseDay(lastStreakDate);
+    if (last == null) return streakDays;
+    final gap = _dayOf(now).difference(last).inDays;
+    return gap <= 1 ? streakDays : 0;
+  }
+
+  /// Whether a lesson was completed on [now]'s local day.
+  bool practisedOn(DateTime now) {
+    final last = _parseDay(lastStreakDate);
+    return last == null ? streakActiveToday : last == _dayOf(now);
+  }
+
+  static DateTime _dayOf(DateTime t) => DateTime.utc(t.year, t.month, t.day);
+
+  static DateTime? _parseDay(String? day) {
+    if (day == null) return null;
+    final d = DateTime.tryParse(day);
+    return d == null ? null : DateTime.utc(d.year, d.month, d.day);
+  }
 
   /// Whether the learner practised on each day this week (XP > 0).
   List<bool> get practisedDays => [for (final xp in weekXp) xp > 0];

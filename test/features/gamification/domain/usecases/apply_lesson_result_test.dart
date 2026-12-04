@@ -7,7 +7,7 @@ void main() {
   const stats = StreakStats(
     days: 20,
     longestDays: 21,
-    freezes: 1,
+    practisedToday: false,
     practisedDays: [true, true, false, false, false, false, false],
     todayIndex: 2,
   );
@@ -43,7 +43,7 @@ void main() {
       false,
       false,
     ]);
-    expect(applied.freezes, 1);
+    expect(applied.practisedToday, isTrue);
   });
 
   test('a new record raises the longest streak', () {

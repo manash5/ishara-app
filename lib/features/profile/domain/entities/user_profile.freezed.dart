@@ -325,7 +325,10 @@ $UserStatsCopyWith<$Res> get stats {
 mixin _$UserStats {
 
  int get totalXp;/// XP this league week (Monday 00:00 Asia/Kathmandu).
- int get weeklyXp; int get streakDays; int get longestStreakDays; int get streakFreezes; int get hearts; int get maxHearts;/// When the next heart refills; null when hearts are full.
+ int get weeklyXp;/// The streak as the server saw it (0 once a day was missed).
+ int get streakDays; int get longestStreakDays;/// A lesson was completed today (the learner's local day).
+ bool get streakActiveToday;/// Local day (`YYYY-MM-DD`) of the last completed lesson, or null.
+ String? get lastStreakDate; int get hearts; int get maxHearts;/// When the next heart refills; null when hearts are full.
  DateTime? get heartsRefillAt; int get signsLearned;/// 0–1 share of camera exercises signed correctly.
  double get cameraAccuracy;/// Monday of the current week, in the learner's timezone.
  DateTime get weekStart;/// XP per day this week, Monday first (7 values).
@@ -342,20 +345,20 @@ $UserStatsCopyWith<UserStats> get copyWith => _$UserStatsCopyWithImpl<UserStats>
 @override
 bool operator ==(Object other) {
   final _this = this as UserStats;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserStats&&(identical(other.totalXp, _this.totalXp) || other.totalXp == _this.totalXp)&&(identical(other.weeklyXp, _this.weeklyXp) || other.weeklyXp == _this.weeklyXp)&&(identical(other.streakDays, _this.streakDays) || other.streakDays == _this.streakDays)&&(identical(other.longestStreakDays, _this.longestStreakDays) || other.longestStreakDays == _this.longestStreakDays)&&(identical(other.streakFreezes, _this.streakFreezes) || other.streakFreezes == _this.streakFreezes)&&(identical(other.hearts, _this.hearts) || other.hearts == _this.hearts)&&(identical(other.maxHearts, _this.maxHearts) || other.maxHearts == _this.maxHearts)&&(identical(other.heartsRefillAt, _this.heartsRefillAt) || other.heartsRefillAt == _this.heartsRefillAt)&&(identical(other.signsLearned, _this.signsLearned) || other.signsLearned == _this.signsLearned)&&(identical(other.cameraAccuracy, _this.cameraAccuracy) || other.cameraAccuracy == _this.cameraAccuracy)&&(identical(other.weekStart, _this.weekStart) || other.weekStart == _this.weekStart)&&const DeepCollectionEquality().equals(other.weekXp, _this.weekXp)&&(identical(other.todayIndex, _this.todayIndex) || other.todayIndex == _this.todayIndex));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is UserStats&&(identical(other.totalXp, _this.totalXp) || other.totalXp == _this.totalXp)&&(identical(other.weeklyXp, _this.weeklyXp) || other.weeklyXp == _this.weeklyXp)&&(identical(other.streakDays, _this.streakDays) || other.streakDays == _this.streakDays)&&(identical(other.longestStreakDays, _this.longestStreakDays) || other.longestStreakDays == _this.longestStreakDays)&&(identical(other.streakActiveToday, _this.streakActiveToday) || other.streakActiveToday == _this.streakActiveToday)&&(identical(other.lastStreakDate, _this.lastStreakDate) || other.lastStreakDate == _this.lastStreakDate)&&(identical(other.hearts, _this.hearts) || other.hearts == _this.hearts)&&(identical(other.maxHearts, _this.maxHearts) || other.maxHearts == _this.maxHearts)&&(identical(other.heartsRefillAt, _this.heartsRefillAt) || other.heartsRefillAt == _this.heartsRefillAt)&&(identical(other.signsLearned, _this.signsLearned) || other.signsLearned == _this.signsLearned)&&(identical(other.cameraAccuracy, _this.cameraAccuracy) || other.cameraAccuracy == _this.cameraAccuracy)&&(identical(other.weekStart, _this.weekStart) || other.weekStart == _this.weekStart)&&const DeepCollectionEquality().equals(other.weekXp, _this.weekXp)&&(identical(other.todayIndex, _this.todayIndex) || other.todayIndex == _this.todayIndex));
 }
 
 
 @override
 int get hashCode {
   final _this = this as UserStats;
-  return Object.hash(runtimeType,_this.totalXp,_this.weeklyXp,_this.streakDays,_this.longestStreakDays,_this.streakFreezes,_this.hearts,_this.maxHearts,_this.heartsRefillAt,_this.signsLearned,_this.cameraAccuracy,_this.weekStart,const DeepCollectionEquality().hash(_this.weekXp),_this.todayIndex);
+  return Object.hash(runtimeType,_this.totalXp,_this.weeklyXp,_this.streakDays,_this.longestStreakDays,_this.streakActiveToday,_this.lastStreakDate,_this.hearts,_this.maxHearts,_this.heartsRefillAt,_this.signsLearned,_this.cameraAccuracy,_this.weekStart,const DeepCollectionEquality().hash(_this.weekXp),_this.todayIndex);
 }
 
 @override
 String toString() {
   final _this = this as UserStats;
-  return 'UserStats(totalXp: ${_this.totalXp}, weeklyXp: ${_this.weeklyXp}, streakDays: ${_this.streakDays}, longestStreakDays: ${_this.longestStreakDays}, streakFreezes: ${_this.streakFreezes}, hearts: ${_this.hearts}, maxHearts: ${_this.maxHearts}, heartsRefillAt: ${_this.heartsRefillAt}, signsLearned: ${_this.signsLearned}, cameraAccuracy: ${_this.cameraAccuracy}, weekStart: ${_this.weekStart}, weekXp: ${_this.weekXp}, todayIndex: ${_this.todayIndex})';
+  return 'UserStats(totalXp: ${_this.totalXp}, weeklyXp: ${_this.weeklyXp}, streakDays: ${_this.streakDays}, longestStreakDays: ${_this.longestStreakDays}, streakActiveToday: ${_this.streakActiveToday}, lastStreakDate: ${_this.lastStreakDate}, hearts: ${_this.hearts}, maxHearts: ${_this.maxHearts}, heartsRefillAt: ${_this.heartsRefillAt}, signsLearned: ${_this.signsLearned}, cameraAccuracy: ${_this.cameraAccuracy}, weekStart: ${_this.weekStart}, weekXp: ${_this.weekXp}, todayIndex: ${_this.todayIndex})';
 }
 
 
@@ -366,7 +369,7 @@ abstract mixin class $UserStatsCopyWith<$Res>  {
   factory $UserStatsCopyWith(UserStats value, $Res Function(UserStats) _then) = _$UserStatsCopyWithImpl;
 @useResult
 $Res call({
- int totalXp, int weeklyXp, int streakDays, int longestStreakDays, int streakFreezes, int hearts, int maxHearts, DateTime? heartsRefillAt, int signsLearned, double cameraAccuracy, DateTime weekStart, List<int> weekXp, int todayIndex
+ int totalXp, int weeklyXp, int streakDays, int longestStreakDays, bool streakActiveToday, String? lastStreakDate, int hearts, int maxHearts, DateTime? heartsRefillAt, int signsLearned, double cameraAccuracy, DateTime weekStart, List<int> weekXp, int todayIndex
 });
 
 
@@ -383,14 +386,15 @@ class _$UserStatsCopyWithImpl<$Res>
 
 /// Create a copy of UserStats
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? totalXp = null,Object? weeklyXp = null,Object? streakDays = null,Object? longestStreakDays = null,Object? streakFreezes = null,Object? hearts = null,Object? maxHearts = null,Object? heartsRefillAt = freezed,Object? signsLearned = null,Object? cameraAccuracy = null,Object? weekStart = null,Object? weekXp = null,Object? todayIndex = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? totalXp = null,Object? weeklyXp = null,Object? streakDays = null,Object? longestStreakDays = null,Object? streakActiveToday = null,Object? lastStreakDate = freezed,Object? hearts = null,Object? maxHearts = null,Object? heartsRefillAt = freezed,Object? signsLearned = null,Object? cameraAccuracy = null,Object? weekStart = null,Object? weekXp = null,Object? todayIndex = null,}) {
   return _then(UserStats(
 totalXp: null == totalXp ? _self.totalXp : totalXp // ignore: cast_nullable_to_non_nullable
 as int,weeklyXp: null == weeklyXp ? _self.weeklyXp : weeklyXp // ignore: cast_nullable_to_non_nullable
 as int,streakDays: null == streakDays ? _self.streakDays : streakDays // ignore: cast_nullable_to_non_nullable
 as int,longestStreakDays: null == longestStreakDays ? _self.longestStreakDays : longestStreakDays // ignore: cast_nullable_to_non_nullable
-as int,streakFreezes: null == streakFreezes ? _self.streakFreezes : streakFreezes // ignore: cast_nullable_to_non_nullable
-as int,hearts: null == hearts ? _self.hearts : hearts // ignore: cast_nullable_to_non_nullable
+as int,streakActiveToday: null == streakActiveToday ? _self.streakActiveToday : streakActiveToday // ignore: cast_nullable_to_non_nullable
+as bool,lastStreakDate: freezed == lastStreakDate ? _self.lastStreakDate : lastStreakDate // ignore: cast_nullable_to_non_nullable
+as String?,hearts: null == hearts ? _self.hearts : hearts // ignore: cast_nullable_to_non_nullable
 as int,maxHearts: null == maxHearts ? _self.maxHearts : maxHearts // ignore: cast_nullable_to_non_nullable
 as int,heartsRefillAt: freezed == heartsRefillAt ? _self.heartsRefillAt : heartsRefillAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,signsLearned: null == signsLearned ? _self.signsLearned : signsLearned // ignore: cast_nullable_to_non_nullable
@@ -483,10 +487,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int totalXp,  int weeklyXp,  int streakDays,  int longestStreakDays,  int streakFreezes,  int hearts,  int maxHearts,  DateTime? heartsRefillAt,  int signsLearned,  double cameraAccuracy,  DateTime weekStart,  List<int> weekXp,  int todayIndex)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int totalXp,  int weeklyXp,  int streakDays,  int longestStreakDays,  bool streakActiveToday,  String? lastStreakDate,  int hearts,  int maxHearts,  DateTime? heartsRefillAt,  int signsLearned,  double cameraAccuracy,  DateTime weekStart,  List<int> weekXp,  int todayIndex)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _UserStats() when $default != null:
-return $default(_that.totalXp,_that.weeklyXp,_that.streakDays,_that.longestStreakDays,_that.streakFreezes,_that.hearts,_that.maxHearts,_that.heartsRefillAt,_that.signsLearned,_that.cameraAccuracy,_that.weekStart,_that.weekXp,_that.todayIndex);case _:
+return $default(_that.totalXp,_that.weeklyXp,_that.streakDays,_that.longestStreakDays,_that.streakActiveToday,_that.lastStreakDate,_that.hearts,_that.maxHearts,_that.heartsRefillAt,_that.signsLearned,_that.cameraAccuracy,_that.weekStart,_that.weekXp,_that.todayIndex);case _:
   return orElse();
 
 }
@@ -504,10 +508,10 @@ return $default(_that.totalXp,_that.weeklyXp,_that.streakDays,_that.longestStrea
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int totalXp,  int weeklyXp,  int streakDays,  int longestStreakDays,  int streakFreezes,  int hearts,  int maxHearts,  DateTime? heartsRefillAt,  int signsLearned,  double cameraAccuracy,  DateTime weekStart,  List<int> weekXp,  int todayIndex)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int totalXp,  int weeklyXp,  int streakDays,  int longestStreakDays,  bool streakActiveToday,  String? lastStreakDate,  int hearts,  int maxHearts,  DateTime? heartsRefillAt,  int signsLearned,  double cameraAccuracy,  DateTime weekStart,  List<int> weekXp,  int todayIndex)  $default,) {final _that = this;
 switch (_that) {
 case _UserStats():
-return $default(_that.totalXp,_that.weeklyXp,_that.streakDays,_that.longestStreakDays,_that.streakFreezes,_that.hearts,_that.maxHearts,_that.heartsRefillAt,_that.signsLearned,_that.cameraAccuracy,_that.weekStart,_that.weekXp,_that.todayIndex);case _:
+return $default(_that.totalXp,_that.weeklyXp,_that.streakDays,_that.longestStreakDays,_that.streakActiveToday,_that.lastStreakDate,_that.hearts,_that.maxHearts,_that.heartsRefillAt,_that.signsLearned,_that.cameraAccuracy,_that.weekStart,_that.weekXp,_that.todayIndex);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -524,10 +528,10 @@ return $default(_that.totalXp,_that.weeklyXp,_that.streakDays,_that.longestStrea
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int totalXp,  int weeklyXp,  int streakDays,  int longestStreakDays,  int streakFreezes,  int hearts,  int maxHearts,  DateTime? heartsRefillAt,  int signsLearned,  double cameraAccuracy,  DateTime weekStart,  List<int> weekXp,  int todayIndex)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int totalXp,  int weeklyXp,  int streakDays,  int longestStreakDays,  bool streakActiveToday,  String? lastStreakDate,  int hearts,  int maxHearts,  DateTime? heartsRefillAt,  int signsLearned,  double cameraAccuracy,  DateTime weekStart,  List<int> weekXp,  int todayIndex)?  $default,) {final _that = this;
 switch (_that) {
 case _UserStats() when $default != null:
-return $default(_that.totalXp,_that.weeklyXp,_that.streakDays,_that.longestStreakDays,_that.streakFreezes,_that.hearts,_that.maxHearts,_that.heartsRefillAt,_that.signsLearned,_that.cameraAccuracy,_that.weekStart,_that.weekXp,_that.todayIndex);case _:
+return $default(_that.totalXp,_that.weeklyXp,_that.streakDays,_that.longestStreakDays,_that.streakActiveToday,_that.lastStreakDate,_that.hearts,_that.maxHearts,_that.heartsRefillAt,_that.signsLearned,_that.cameraAccuracy,_that.weekStart,_that.weekXp,_that.todayIndex);case _:
   return null;
 
 }
@@ -539,15 +543,19 @@ return $default(_that.totalXp,_that.weeklyXp,_that.streakDays,_that.longestStrea
 
 
 class _UserStats extends UserStats {
-  const _UserStats({required this.totalXp, required this.weeklyXp, required this.streakDays, required this.longestStreakDays, required this.streakFreezes, required this.hearts, required this.maxHearts, this.heartsRefillAt, required this.signsLearned, required this.cameraAccuracy, required this.weekStart, required  List<int> weekXp, required this.todayIndex}): _weekXp = weekXp,super._();
+  const _UserStats({required this.totalXp, required this.weeklyXp, required this.streakDays, required this.longestStreakDays, this.streakActiveToday = false, this.lastStreakDate, required this.hearts, required this.maxHearts, this.heartsRefillAt, required this.signsLearned, required this.cameraAccuracy, required this.weekStart, required  List<int> weekXp, required this.todayIndex}): _weekXp = weekXp,super._();
   
 
 @override final  int totalXp;
 /// XP this league week (Monday 00:00 Asia/Kathmandu).
 @override final  int weeklyXp;
+/// The streak as the server saw it (0 once a day was missed).
 @override final  int streakDays;
 @override final  int longestStreakDays;
-@override final  int streakFreezes;
+/// A lesson was completed today (the learner's local day).
+@override@JsonKey() final  bool streakActiveToday;
+/// Local day (`YYYY-MM-DD`) of the last completed lesson, or null.
+@override final  String? lastStreakDate;
 @override final  int hearts;
 @override final  int maxHearts;
 /// When the next heart refills; null when hearts are full.
@@ -579,18 +587,18 @@ _$UserStatsCopyWith<_UserStats> get copyWith => __$UserStatsCopyWithImpl<_UserSt
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserStats&&(identical(other.totalXp, totalXp) || other.totalXp == totalXp)&&(identical(other.weeklyXp, weeklyXp) || other.weeklyXp == weeklyXp)&&(identical(other.streakDays, streakDays) || other.streakDays == streakDays)&&(identical(other.longestStreakDays, longestStreakDays) || other.longestStreakDays == longestStreakDays)&&(identical(other.streakFreezes, streakFreezes) || other.streakFreezes == streakFreezes)&&(identical(other.hearts, hearts) || other.hearts == hearts)&&(identical(other.maxHearts, maxHearts) || other.maxHearts == maxHearts)&&(identical(other.heartsRefillAt, heartsRefillAt) || other.heartsRefillAt == heartsRefillAt)&&(identical(other.signsLearned, signsLearned) || other.signsLearned == signsLearned)&&(identical(other.cameraAccuracy, cameraAccuracy) || other.cameraAccuracy == cameraAccuracy)&&(identical(other.weekStart, weekStart) || other.weekStart == weekStart)&&const DeepCollectionEquality().equals(other.weekXp, _weekXp)&&(identical(other.todayIndex, todayIndex) || other.todayIndex == todayIndex));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _UserStats&&(identical(other.totalXp, totalXp) || other.totalXp == totalXp)&&(identical(other.weeklyXp, weeklyXp) || other.weeklyXp == weeklyXp)&&(identical(other.streakDays, streakDays) || other.streakDays == streakDays)&&(identical(other.longestStreakDays, longestStreakDays) || other.longestStreakDays == longestStreakDays)&&(identical(other.streakActiveToday, streakActiveToday) || other.streakActiveToday == streakActiveToday)&&(identical(other.lastStreakDate, lastStreakDate) || other.lastStreakDate == lastStreakDate)&&(identical(other.hearts, hearts) || other.hearts == hearts)&&(identical(other.maxHearts, maxHearts) || other.maxHearts == maxHearts)&&(identical(other.heartsRefillAt, heartsRefillAt) || other.heartsRefillAt == heartsRefillAt)&&(identical(other.signsLearned, signsLearned) || other.signsLearned == signsLearned)&&(identical(other.cameraAccuracy, cameraAccuracy) || other.cameraAccuracy == cameraAccuracy)&&(identical(other.weekStart, weekStart) || other.weekStart == weekStart)&&const DeepCollectionEquality().equals(other.weekXp, _weekXp)&&(identical(other.todayIndex, todayIndex) || other.todayIndex == todayIndex));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,totalXp,weeklyXp,streakDays,longestStreakDays,streakFreezes,hearts,maxHearts,heartsRefillAt,signsLearned,cameraAccuracy,weekStart,const DeepCollectionEquality().hash(_weekXp),todayIndex);
+    return Object.hash(runtimeType,totalXp,weeklyXp,streakDays,longestStreakDays,streakActiveToday,lastStreakDate,hearts,maxHearts,heartsRefillAt,signsLearned,cameraAccuracy,weekStart,const DeepCollectionEquality().hash(_weekXp),todayIndex);
 }
 
 @override
 String toString() {
-    return 'UserStats(totalXp: $totalXp, weeklyXp: $weeklyXp, streakDays: $streakDays, longestStreakDays: $longestStreakDays, streakFreezes: $streakFreezes, hearts: $hearts, maxHearts: $maxHearts, heartsRefillAt: $heartsRefillAt, signsLearned: $signsLearned, cameraAccuracy: $cameraAccuracy, weekStart: $weekStart, weekXp: $weekXp, todayIndex: $todayIndex)';
+    return 'UserStats(totalXp: $totalXp, weeklyXp: $weeklyXp, streakDays: $streakDays, longestStreakDays: $longestStreakDays, streakActiveToday: $streakActiveToday, lastStreakDate: $lastStreakDate, hearts: $hearts, maxHearts: $maxHearts, heartsRefillAt: $heartsRefillAt, signsLearned: $signsLearned, cameraAccuracy: $cameraAccuracy, weekStart: $weekStart, weekXp: $weekXp, todayIndex: $todayIndex)';
 }
 
 
@@ -601,7 +609,7 @@ abstract mixin class _$UserStatsCopyWith<$Res> implements $UserStatsCopyWith<$Re
   factory _$UserStatsCopyWith(_UserStats value, $Res Function(_UserStats) _then) = __$UserStatsCopyWithImpl;
 @override @useResult
 $Res call({
- int totalXp, int weeklyXp, int streakDays, int longestStreakDays, int streakFreezes, int hearts, int maxHearts, DateTime? heartsRefillAt, int signsLearned, double cameraAccuracy, DateTime weekStart, List<int> weekXp, int todayIndex
+ int totalXp, int weeklyXp, int streakDays, int longestStreakDays, bool streakActiveToday, String? lastStreakDate, int hearts, int maxHearts, DateTime? heartsRefillAt, int signsLearned, double cameraAccuracy, DateTime weekStart, List<int> weekXp, int todayIndex
 });
 
 
@@ -618,14 +626,15 @@ class __$UserStatsCopyWithImpl<$Res>
 
 /// Create a copy of UserStats
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? totalXp = null,Object? weeklyXp = null,Object? streakDays = null,Object? longestStreakDays = null,Object? streakFreezes = null,Object? hearts = null,Object? maxHearts = null,Object? heartsRefillAt = freezed,Object? signsLearned = null,Object? cameraAccuracy = null,Object? weekStart = null,Object? weekXp = null,Object? todayIndex = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? totalXp = null,Object? weeklyXp = null,Object? streakDays = null,Object? longestStreakDays = null,Object? streakActiveToday = null,Object? lastStreakDate = freezed,Object? hearts = null,Object? maxHearts = null,Object? heartsRefillAt = freezed,Object? signsLearned = null,Object? cameraAccuracy = null,Object? weekStart = null,Object? weekXp = null,Object? todayIndex = null,}) {
   return _then(_UserStats(
 totalXp: null == totalXp ? _self.totalXp : totalXp // ignore: cast_nullable_to_non_nullable
 as int,weeklyXp: null == weeklyXp ? _self.weeklyXp : weeklyXp // ignore: cast_nullable_to_non_nullable
 as int,streakDays: null == streakDays ? _self.streakDays : streakDays // ignore: cast_nullable_to_non_nullable
 as int,longestStreakDays: null == longestStreakDays ? _self.longestStreakDays : longestStreakDays // ignore: cast_nullable_to_non_nullable
-as int,streakFreezes: null == streakFreezes ? _self.streakFreezes : streakFreezes // ignore: cast_nullable_to_non_nullable
-as int,hearts: null == hearts ? _self.hearts : hearts // ignore: cast_nullable_to_non_nullable
+as int,streakActiveToday: null == streakActiveToday ? _self.streakActiveToday : streakActiveToday // ignore: cast_nullable_to_non_nullable
+as bool,lastStreakDate: freezed == lastStreakDate ? _self.lastStreakDate : lastStreakDate // ignore: cast_nullable_to_non_nullable
+as String?,hearts: null == hearts ? _self.hearts : hearts // ignore: cast_nullable_to_non_nullable
 as int,maxHearts: null == maxHearts ? _self.maxHearts : maxHearts // ignore: cast_nullable_to_non_nullable
 as int,heartsRefillAt: freezed == heartsRefillAt ? _self.heartsRefillAt : heartsRefillAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,signsLearned: null == signsLearned ? _self.signsLearned : signsLearned // ignore: cast_nullable_to_non_nullable

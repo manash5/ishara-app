@@ -5,6 +5,7 @@ import '../../../../core/router/app_routes.dart';
 import '../../../../core/theme/theme.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../../profile/presentation/providers/profile_provider.dart';
+import '../../domain/entities/game_stats.dart';
 import '../providers/streak_provider.dart';
 import '../widgets/week_streak_row.dart';
 
@@ -15,6 +16,15 @@ import '../widgets/week_streak_row.dart';
 /// Flame pop, day count-up and a short confetti burst, with a medium haptic.
 /// Continue → Learn.
 class StreakScreen extends ConsumerStatefulWidget {
+  /// The line under the stats: what keeps the streak alive. A missed day
+  /// breaks it (no streak freezes).
+  static String adviceFor(StreakStats streak) => streak.practisedToday
+      ? 'Practise tomorrow to keep it going. Miss a day and it starts again '
+            'from zero.'
+      : streak.days > 0
+      ? 'Complete a lesson today to keep your ${streak.days}-day streak.'
+      : 'Start a new streak today: complete one lesson.';
+
   const StreakScreen({super.key});
 
   @override
@@ -139,8 +149,8 @@ class _StreakScreenState extends ConsumerState<StreakScreen> {
               const SizedBox(width: IsharaSpacing.s3),
               Expanded(
                 child: StatCard(
-                  value: '${streak.freezes}',
-                  caption: 'Streak freeze ready',
+                  value: streak.practisedToday ? 'Done' : 'Not yet',
+                  caption: 'Lesson today',
                   kind: IsharaFilledIconKind.zap,
                   tint: StatCardTint.mint,
                 ),
@@ -149,8 +159,7 @@ class _StreakScreenState extends ConsumerState<StreakScreen> {
           ),
         ),
         Text(
-          'Practise tomorrow to keep it going. A streak freeze is ready if '
-          'you miss a day.',
+          StreakScreen.adviceFor(streak),
           style: s.bodyMedium.copyWith(color: c.textSecondary),
         ),
       ],

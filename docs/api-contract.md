@@ -74,9 +74,10 @@ The signed-in learner, as returned by `GET /me` and inside a session (`user`).
 |---|---|---|
 | `totalXp` | int | all-time XP (Learn StatsBar, Profile) |
 | `weeklyXp` | int | XP this league week (Monday 00:00 Asia/Kathmandu) |
-| `streakDays` | int | current streak |
+| `streakDays` | int | current streak; **0 once a day was missed** (no streak freezes) |
 | `longestStreakDays` | int | |
-| `streakFreezes` | int | ready to use |
+| `streakActiveToday` | bool | a lesson was completed today (learner's local day) |
+| `lastStreakDate` | date \| null | local day of the last completed lesson; the app zeroes a cached streak when this is before yesterday |
 | `hearts` | int | 0…`maxHearts` |
 | `maxHearts` | int | 5 |
 | `heartsRefillAt` | datetime \| null | next +1 heart (every 4 h); null when full |

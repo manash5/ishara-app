@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ishara_app/core/router/app_routes.dart';
 import 'package:ishara_app/core/theme/theme.dart';
 import 'package:ishara_app/core/widgets/widgets.dart';
+import 'package:ishara_app/features/gamification/domain/entities/game_stats.dart';
 import 'package:ishara_app/features/gamification/presentation/screens/streak_screen.dart';
 import 'package:ishara_app/features/gamification/presentation/widgets/week_streak_row.dart';
 import 'package:ishara_app/features/learn/presentation/screens/learn_screen.dart';
@@ -17,6 +18,37 @@ import '../../../../helpers/pump_themed.dart';
 import '../../../../helpers/mock_api.dart';
 
 void main() {
+  group('advice line', () {
+    StreakStats stats({required int days, required bool today}) => StreakStats(
+      days: days,
+      longestDays: 21,
+      practisedToday: today,
+      practisedDays: List.filled(7, false),
+      todayIndex: 0,
+    );
+
+    test('done today: practise tomorrow; no freezes', () {
+      expect(
+        StreakScreen.adviceFor(stats(days: 3, today: true)),
+        contains('Miss a day and it starts again from zero'),
+      );
+    });
+
+    test('alive but not done today: keep it', () {
+      expect(
+        StreakScreen.adviceFor(stats(days: 3, today: false)),
+        'Complete a lesson today to keep your 3-day streak.',
+      );
+    });
+
+    test('broken: start a new one', () {
+      expect(
+        StreakScreen.adviceFor(stats(days: 0, today: false)),
+        'Start a new streak today: complete one lesson.',
+      );
+    });
+  });
+
   late List<Object?> haptics;
 
   setUp(() {
@@ -75,11 +107,14 @@ void main() {
       expect(find.byIcon(IsharaIcons.check), findsNWidgets(7));
       expect(find.text('21'), findsOneWidget);
       expect(find.text('Longest streak'), findsOneWidget);
-      expect(find.text('Streak freeze ready'), findsOneWidget);
+      // No streak freezes: today's lesson is done, and missing a day
+      // starts again from zero.
+      expect(find.text('Lesson today'), findsOneWidget);
+      expect(find.text('Done'), findsOneWidget);
       expect(
         find.text(
-          'Practise tomorrow to keep it going. A streak freeze is ready if '
-          'you miss a day.',
+          'Practise tomorrow to keep it going. Miss a day and it starts '
+          'again from zero.',
         ),
         findsOneWidget,
       );

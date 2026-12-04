@@ -8,6 +8,9 @@ import 'package:ishara_app/core/widgets/widgets.dart';
 import 'package:ishara_app/features/dictionary/presentation/screens/sign_detail_screen.dart';
 import 'package:ishara_app/features/gamification/presentation/screens/streak_screen.dart';
 import 'package:ishara_app/features/lesson/presentation/screens/lesson_complete_screen.dart';
+import 'package:ishara_app/features/learn/presentation/screens/learn_screen.dart';
+import 'package:ishara_app/features/lesson/presentation/providers/lesson_providers.dart';
+import 'package:ishara_app/features/lesson/domain/entities/lesson_result.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../helpers/load_states.dart';
@@ -161,24 +164,59 @@ void main() {
     );
   });
 
-  testWidgets('Continue → Streak (27); a sign opens its detail', (
+  testWidgets(
+    'a lesson that extended the streak: Continue → Streak (27); a sign opens its detail',
+    (tester) async {
+      await pumpApp(
+        tester,
+        loggedIn: true,
+        onboardingDone: true,
+        location: const LessonCompleteRoute(lessonId: FixtureIds.currentLesson)
+            .location,
+      );
+      await tester.tap(find.widgetWithText(SignListTile, 'अ  a'));
+      await tester.pumpAndSettle();
+      expect(find.byType(SignDetailScreen), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Continue'));
+      await tester.pumpAndSettle();
+      expect(find.byType(StreakScreen), findsOneWidget);
+    },
+  );
+
+  testWidgets('a lesson that did not extend the streak: Continue → Learn', (
     tester,
   ) async {
+    // The day's second lesson: the server says the streak didn't move.
     await pumpApp(
       tester,
       loggedIn: true,
       onboardingDone: true,
       location: const LessonCompleteRoute(lessonId: FixtureIds.currentLesson)
           .location,
+      overrides: [
+        lessonResultProvider(FixtureIds.currentLesson).overrideWith(
+          (ref) async => LessonResult(
+            lessonId: FixtureIds.currentLesson,
+            clientEventId: 'e',
+            xpEarned: 10,
+            accuracy: 1,
+            duration: const Duration(minutes: 3),
+            newSignCount: 0,
+            signs: const [],
+            streakExtended: false,
+            streakDays: 12,
+            hearts: 5,
+            completedAt: DateTime.utc(2026, 12, 4),
+          ),
+        ),
+      ],
     );
-    await tester.tap(find.widgetWithText(SignListTile, 'अ  a'));
-    await tester.pumpAndSettle();
-    expect(find.byType(SignDetailScreen), findsOneWidget);
-    await tester.pageBack();
-    await tester.pumpAndSettle();
     await tester.tap(find.text('Continue'));
     await tester.pumpAndSettle();
-    expect(find.byType(StreakScreen), findsOneWidget);
+    expect(find.byType(StreakScreen), findsNothing);
+    expect(find.byType(LearnScreen), findsOneWidget);
   });
 
   testWidgets('offline: error with Try again, and the attempt is queued', (

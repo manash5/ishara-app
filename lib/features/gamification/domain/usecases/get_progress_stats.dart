@@ -6,10 +6,10 @@ import '../entities/game_stats.dart';
 class GetProgressStats {
   const GetProgressStats();
 
-  ProgressStats call(UserProfile profile) {
+  ProgressStats call(UserProfile profile, {DateTime? now}) {
     final stats = profile.stats;
     return ProgressStats(
-      streakDays: stats.streakDays,
+      streakDays: stats.streakOn(now ?? DateTime.now()),
       totalXp: stats.totalXp,
       hearts: stats.hearts,
       maxHearts: stats.maxHearts,

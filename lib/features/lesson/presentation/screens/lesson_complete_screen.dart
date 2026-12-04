@@ -12,7 +12,8 @@ String formatLessonTime(Duration d) =>
 
 /// Figma "26 Lesson complete" (Light 15:2617 · Dark 60:7103): results with
 /// a check badge beside the title, Danu waving at the hero's edge, XP count-up and a short confetti
-/// burst (motion.md playful). Continue → Streak (27).
+/// burst (motion.md playful). Continue → Streak (27) when the lesson
+/// extended the streak, else back to Learn.
 class LessonCompleteScreen extends ConsumerStatefulWidget {
   const LessonCompleteScreen({super.key, required this.lessonId});
 
@@ -101,7 +102,11 @@ class _LessonCompleteScreenState extends ConsumerState<LessonCompleteScreen> {
           ),
         ],
       ),
-      onContinue: () => const StreakRoute().go(context),
+      // The Streak screen celebrates a streak this lesson extended; later
+      // lessons the same day go straight back to the path.
+      onContinue: () => summary.streakExtended
+          ? const StreakRoute().go(context)
+          : const LearnRoute().go(context),
       children: [
         const SectionHeader(title: 'Your results'),
         IntrinsicHeight(
