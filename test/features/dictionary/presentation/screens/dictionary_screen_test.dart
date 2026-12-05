@@ -65,16 +65,13 @@ void main() {
         final c = tokensFor(mode);
 
         expect(find.text('Dictionary'), findsOneWidget);
-        expect(find.text('11 signs · Nepali Sign Language'), findsOneWidget);
+        // me/learned_signs_200 lists 6 of the 11 fixture signs.
+        expect(find.text('6 of 11 signs learned'), findsOneWidget);
         expect(find.text('Search signs'), findsOneWidget);
         expect(find.text('All signs'), findsOneWidget);
         expect(find.text('A–Z'), findsOneWidget);
         expect(find.widgetWithText(IsharaChip, 'Greetings'), findsNothing);
-        for (final chip in [
-          'All',
-          'Vowels',
-          'Consonants',
-        ]) {
+        for (final chip in ['All', 'Vowels', 'Consonants']) {
           expect(find.widgetWithText(IsharaChip, chip), findsOneWidget);
         }
         expect(
@@ -90,42 +87,41 @@ void main() {
       });
     }
 
-    testWidgets(
-      'letters sit under chart headings, in chart order',
-      (tester) async {
-        await _pump(tester);
+    testWidgets('letters sit under chart headings, in chart order', (
+      tester,
+    ) async {
+      await _pump(tester);
 
-        final headings = ['Vowels', 'क-वर्ग'];
-        for (final h in headings) {
-          expect(
-            find.widgetWithText(SectionHeader, h, skipOffstage: false),
-            findsOneWidget,
-            reason: h,
-          );
-        }
-        final ys = [
-          for (final h in headings)
-            _y(
-              tester,
-              find.widgetWithText(SectionHeader, h, skipOffstage: false),
-            ),
-        ];
-        expect(ys, orderedEquals([...ys]..sort()));
-        // Groups with no signs in the fixtures get no heading.
-        expect(find.text('च-वर्ग', skipOffstage: false), findsNothing);
-
-        // Each tile sits between its heading and the next one.
-        double heading(String h) => _y(
-          tester,
+      final headings = ['Vowels', 'क-वर्ग'];
+      for (final h in headings) {
+        expect(
           find.widgetWithText(SectionHeader, h, skipOffstage: false),
+          findsOneWidget,
+          reason: h,
         );
-        expect(_y(tester, _tile('अ')), greaterThan(heading('Vowels')));
-        expect(_y(tester, _tile('आ')), lessThan(heading('क-वर्ग')));
-        expect(_y(tester, _tile('क')), greaterThan(heading('क-वर्ग')));
-        expect(_y(tester, _tile('ऋ')), lessThan(heading('क-वर्ग')));
-        expect(_y(tester, _tile('घ')), greaterThan(heading('क-वर्ग')));
-      },
-    );
+      }
+      final ys = [
+        for (final h in headings)
+          _y(
+            tester,
+            find.widgetWithText(SectionHeader, h, skipOffstage: false),
+          ),
+      ];
+      expect(ys, orderedEquals([...ys]..sort()));
+      // Groups with no signs in the fixtures get no heading.
+      expect(find.text('च-वर्ग', skipOffstage: false), findsNothing);
+
+      // Each tile sits between its heading and the next one.
+      double heading(String h) => _y(
+        tester,
+        find.widgetWithText(SectionHeader, h, skipOffstage: false),
+      );
+      expect(_y(tester, _tile('अ')), greaterThan(heading('Vowels')));
+      expect(_y(tester, _tile('आ')), lessThan(heading('क-वर्ग')));
+      expect(_y(tester, _tile('क')), greaterThan(heading('क-वर्ग')));
+      expect(_y(tester, _tile('ऋ')), lessThan(heading('क-वर्ग')));
+      expect(_y(tester, _tile('घ')), greaterThan(heading('क-वर्ग')));
+    });
 
     testWidgets('a letter tile shows the glyph, its meaning and a poster', (
       tester,
@@ -352,5 +348,50 @@ void main() {
     );
     expect(find.byType(SignDetailScreen), findsOneWidget);
     expect(find.byType(IsharaBottomBar), findsOneWidget);
+  });
+
+  group('locked signs', () {
+    testWidgets('signs no finished lesson taught are locked; learned ones '
+        'are not', (tester) async {
+      await _pump(tester);
+
+      // me/learned_signs_200: अ आ क ख ग घ are learned; इ is not.
+      expect(tester.widget<SignListTile>(_tile('अ')).locked, isFalse);
+      expect(tester.widget<SignListTile>(_tile('क')).locked, isFalse);
+      expect(tester.widget<SignListTile>(_tile('इ')).locked, isTrue);
+    });
+
+    testWidgets('tapping a locked sign explains how to unlock it and stays', (
+      tester,
+    ) async {
+      final container = await pumpApp(
+        tester,
+        loggedIn: true,
+        onboardingDone: true,
+        location: const DictionaryRoute().location,
+      );
+      await tester.ensureVisible(find.text('इ'));
+      await tester.tap(find.text('इ'));
+      await tester.pump();
+
+      expect(find.text(lockedSignMessage), findsOneWidget);
+      expect(currentLocation(container), const DictionaryRoute().location);
+    });
+
+    testWidgets('until the learned list loads, every sign is locked', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        overrides: [
+          learnedSignSlugsProvider.overrideWith(
+            (ref) => Completer<Set<String>>().future.asStream(),
+          ),
+        ],
+      );
+
+      expect(tester.widget<SignListTile>(_tile('अ')).locked, isTrue);
+      expect(find.text('11 signs · Nepali Sign Language'), findsOneWidget);
+    });
   });
 }

@@ -9,6 +9,9 @@ class SignLocalDataSource {
 
   static const cacheKey = 'dictionary.signs';
 
+  /// The learned sign slugs (`GET /me/learned-signs`).
+  static const learnedKey = 'dictionary.learned';
+
   final HiveService _hive;
 
   /// The cached list, or null if there is none.
@@ -25,6 +28,15 @@ class SignLocalDataSource {
   ]);
 
   Future<void> clear() => _hive.removeCache(cacheKey);
+
+  /// The cached learned slugs, or null if there are none.
+  CacheEntry<Set<String>>? readLearned() => _hive.readCache(
+    learnedKey,
+    (json) => {for (final s in json! as List) s as String},
+  );
+
+  Future<void> writeLearned(Set<String> slugs) =>
+      _hive.putCache(learnedKey, (slugs.toList()..sort()));
 
   static SignDto _withoutUrls(SignDto s) =>
       s.copyWith(animationUrl: null, posterUrl: null, videoUrl: null);

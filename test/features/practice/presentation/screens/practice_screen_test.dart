@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ishara_app/core/theme/theme.dart';
 import 'package:ishara_app/core/widgets/widgets.dart';
+import 'package:ishara_app/features/dictionary/presentation/providers/dictionary_providers.dart';
 import 'package:ishara_app/features/practice/presentation/screens/practice_screen.dart';
 import 'package:ishara_app/features/recognition/data/recognition_providers.dart';
 import 'package:ishara_app/features/recognition/domain/letter_matcher.dart';
@@ -43,6 +44,7 @@ void main() {
     FakeCameraScenario camera = FakeCameraScenario.correct,
     LetterRecognitionState? fixed,
     double textScale = 1,
+    Set<String>? learned,
   }) async {
     tester.view.physicalSize = const Size(1080, 2400);
     tester.view.devicePixelRatio = 2.625;
@@ -54,6 +56,10 @@ void main() {
           fakeCameraSettingsProvider.overrideWithBuild((ref, _) => camera),
           if (fixed != null)
             recognitionControllerProvider.overrideWith(() => _Fixed(fixed)),
+          if (learned != null)
+            learnedSignSlugsProvider.overrideWith(
+              (ref) => Stream.value(learned),
+            ),
         ],
         child: MaterialApp(
           theme: AppTheme.light,
@@ -105,6 +111,30 @@ void main() {
     expect(find.byKey(const Key('practice-letter-ka')), findsOneWidget);
     expect(find.byKey(const Key('practice-letter-aa')), findsNothing);
     expect(find.byKey(const Key('practice-target-animation')), findsOneWidget);
+  });
+
+  testWidgets('offers only letters a finished lesson taught', (tester) async {
+    // The fake model knows a and ka; only ka has been learned.
+    await pumpPractice(
+      tester,
+      camera: FakeCameraScenario.noHand,
+      learned: {'ka'},
+    );
+    expect(find.byKey(const Key('practice-letter-ka')), findsOneWidget);
+    expect(find.byKey(const Key('practice-letter-a')), findsNothing);
+  });
+
+  testWidgets('nothing learned yet: says to finish a lesson first', (
+    tester,
+  ) async {
+    await pumpPractice(
+      tester,
+      camera: FakeCameraScenario.noHand,
+      learned: const {},
+    );
+    expect(find.text('No letters to practise yet'), findsOneWidget);
+    expect(find.text('Go to lessons'), findsOneWidget);
+    expect(find.byType(CameraFeed), findsNothing);
   });
 
   testWidgets('no hand: ghost pose, friendly chip, no score', (tester) async {

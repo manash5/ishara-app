@@ -20,6 +20,7 @@ class ApiEndpoints {
   // =========== Profile Endpoints ===========
   static const String getProfile = '/me';
   static const String submitOnboarding = '/me/onboarding';
+  static const String learnedSigns = '/me/learned-signs';
 
   // =========== Learn Path Endpoint ===========
   static const String getPath = '/path';

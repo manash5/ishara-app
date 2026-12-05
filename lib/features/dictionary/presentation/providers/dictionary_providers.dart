@@ -4,6 +4,7 @@ import '../../../../core/error/failure.dart';
 import '../../../../core/error/result.dart';
 import '../../../../core/utils/async_value_x.dart';
 import '../../data/repositories/sign_repository_impl.dart';
+import '../../domain/usecases/watch_learned_signs.dart';
 import '../../domain/usecases/watch_sign.dart';
 import '../../domain/usecases/watch_signs.dart';
 import 'dictionary_models.dart';
@@ -31,6 +32,15 @@ AsyncValue<List<SignGroup>> groupedDictionarySigns(Ref ref) {
 Stream<List<Sign>> signs(Ref ref, {SignKind? kind}) =>
     WatchSigns(ref.watch(signRepositoryProvider))(kind: kind)
         .map((result) => result.getOrThrow());
+
+/// Slugs of the signs the learner has learned through completed lessons
+/// (`GET /me/learned-signs`): the cached set first, then the fresh one.
+/// Dictionary and Practice unlock only these. Invalidated when a lesson is
+/// recorded, so newly taught signs unlock at once.
+@riverpod
+Stream<Set<String>> learnedSignSlugs(Ref ref) => WatchLearnedSigns(
+  ref.watch(signRepositoryProvider),
+)().map((result) => result.getOrThrow());
 
 /// The search box text.
 @riverpod

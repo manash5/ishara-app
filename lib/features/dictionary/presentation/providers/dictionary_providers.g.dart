@@ -157,6 +157,59 @@ final class SignsFamily extends $Family
   String toString() => r'signsProvider';
 }
 
+/// Slugs of the signs the learner has learned through completed lessons
+/// (`GET /me/learned-signs`): the cached set first, then the fresh one.
+/// Dictionary and Practice unlock only these. Invalidated when a lesson is
+/// recorded, so newly taught signs unlock at once.
+
+@ProviderFor(learnedSignSlugs)
+final learnedSignSlugsProvider = LearnedSignSlugsProvider._();
+
+/// Slugs of the signs the learner has learned through completed lessons
+/// (`GET /me/learned-signs`): the cached set first, then the fresh one.
+/// Dictionary and Practice unlock only these. Invalidated when a lesson is
+/// recorded, so newly taught signs unlock at once.
+
+final class LearnedSignSlugsProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<Set<String>>,
+          Set<String>,
+          Stream<Set<String>>
+        >
+    with $FutureModifier<Set<String>>, $StreamProvider<Set<String>> {
+  /// Slugs of the signs the learner has learned through completed lessons
+  /// (`GET /me/learned-signs`): the cached set first, then the fresh one.
+  /// Dictionary and Practice unlock only these. Invalidated when a lesson is
+  /// recorded, so newly taught signs unlock at once.
+  LearnedSignSlugsProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'learnedSignSlugsProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$learnedSignSlugsHash();
+
+  @$internal
+  @override
+  $StreamProviderElement<Set<String>> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<Set<String>> create(Ref ref) {
+    return learnedSignSlugs(ref);
+  }
+}
+
+String _$learnedSignSlugsHash() => r'7e400a68bc7415cd9e247cac4590aab69582e3bb';
+
 /// The search box text.
 
 @ProviderFor(DictionaryQuery)

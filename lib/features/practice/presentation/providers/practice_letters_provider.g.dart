@@ -11,8 +11,9 @@ part of 'practice_letters_provider.dart';
 /// The letters Practice can check with the camera, in the dictionary's order
 /// (अ … ज्ञ): letters whose content says `recognitionMethod: classifier` and
 /// that the bundled model knows, and movement letters (`dtw`) with a bundled
-/// motion template. Works offline: signs come from the cache / offline
-/// starter pack, the model and templates are bundled.
+/// motion template. Only letters a finished lesson has taught
+/// ([learnedSignSlugs]) are offered. Works offline: signs and the learned
+/// set come from the cache, the model and templates are bundled.
 
 @ProviderFor(practiceLetters)
 final practiceLettersProvider = PracticeLettersProvider._();
@@ -20,8 +21,9 @@ final practiceLettersProvider = PracticeLettersProvider._();
 /// The letters Practice can check with the camera, in the dictionary's order
 /// (अ … ज्ञ): letters whose content says `recognitionMethod: classifier` and
 /// that the bundled model knows, and movement letters (`dtw`) with a bundled
-/// motion template. Works offline: signs come from the cache / offline
-/// starter pack, the model and templates are bundled.
+/// motion template. Only letters a finished lesson has taught
+/// ([learnedSignSlugs]) are offered. Works offline: signs and the learned
+/// set come from the cache, the model and templates are bundled.
 
 final class PracticeLettersProvider
     extends
@@ -34,8 +36,9 @@ final class PracticeLettersProvider
   /// The letters Practice can check with the camera, in the dictionary's order
   /// (अ … ज्ञ): letters whose content says `recognitionMethod: classifier` and
   /// that the bundled model knows, and movement letters (`dtw`) with a bundled
-  /// motion template. Works offline: signs come from the cache / offline
-  /// starter pack, the model and templates are bundled.
+  /// motion template. Only letters a finished lesson has taught
+  /// ([learnedSignSlugs]) are offered. Works offline: signs and the learned
+  /// set come from the cache, the model and templates are bundled.
   PracticeLettersProvider._()
     : super(
         from: null,
@@ -61,4 +64,4 @@ final class PracticeLettersProvider
   }
 }
 
-String _$practiceLettersHash() => r'dc07043da19f6a5f4c31ed82dcc72c8db8b57bc2';
+String _$practiceLettersHash() => r'f9826e860c5d7cffff3e3ff638e4dc49c3b341db';

@@ -180,6 +180,7 @@ abstract final class IsharaSizes {
   static const double ghostOpacity = 0.6; // HandOverlay/Ghost
   static const double subtitleOpacity = 0.9; // UnitHeader subtitle
   static const double matchedOpacity = 0.45; // MatchTile matched
+  static const double lockedOpacity = 0.5; // SignListTile locked
   static const double heroCaptionOpacity =
       0.7; // white captions on HeroBackdrop
 

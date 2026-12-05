@@ -104,13 +104,34 @@ void main() {
     expect(adapter.requests, hasLength(1));
   });
 
-  test('by default the provider talks to the real server (no mock adapter)',
-      () {
-    final container = ProviderContainer();
-    addTearDown(container.dispose);
-    final dio = container.read(apiClientProvider).dio;
-    expect(ApiConfig.useMockApi, isFalse);
-    expect(dio.httpClientAdapter, isNot(isA<MockApiAdapter>()));
-    expect(dio.options.baseUrl, ApiConfig.realBaseUrl);
+  test(
+    'by default the provider talks to the real server (no mock adapter)',
+    () {
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+      final dio = container.read(apiClientProvider).dio;
+      expect(ApiConfig.useMockApi, isFalse);
+      expect(dio.httpClientAdapter, isNot(isA<MockApiAdapter>()));
+      expect(dio.options.baseUrl, ApiConfig.realBaseUrl);
+    },
+  );
+
+  group('debug log', () {
+    test('never prints /auth/* bodies (passwords, codes, tokens)', () {
+      for (final path in [
+        ApiEndpoints.userLogin,
+        ApiEndpoints.refreshToken,
+        ApiEndpoints.logout,
+        ApiEndpoints.verifyEmail,
+        'http://192.168.1.70:4000/api/v1/auth/logout',
+      ]) {
+        expect(ApiClient.logsBodies(path), isFalse, reason: path);
+      }
+    });
+
+    test('prints the bodies of other calls', () {
+      expect(ApiClient.logsBodies(ApiEndpoints.getPath), isTrue);
+      expect(ApiClient.logsBodies(ApiEndpoints.completeLesson('x')), isTrue);
+    });
   });
 }

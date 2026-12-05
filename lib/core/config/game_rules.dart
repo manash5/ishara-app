@@ -23,8 +23,19 @@ abstract final class GameRules {
 
   // ---- Recognition (recognition.md) ----
 
-  // Fingerspelling threshold and smoothing window come with the model
-  // (assets/models/fingerspell/metadata.json), not from here.
+  // The smoothing window comes with the model
+  // (assets/models/fingerspell/metadata.json); the pass marks are set here.
+
+  /// Held letters: the smoothed target probability (0–1) that passes when
+  /// held for [fingerspellHold]. The model's own `threshold` (0.85, tuned for
+  /// < 5 % wrong-letter accepts) proved too strict for learners on real
+  /// phones; a model that ships a lower threshold keeps its own.
+  static const double letterPassThreshold = 0.75;
+
+  /// Movement letters: the match score (0–100) that passes. 100 is the
+  /// recorded take's `correct` distance or closer, 50 its `almost` distance,
+  /// so 70 accepts a little past `correct`. The motion check still applies.
+  static const double motionPassScore = 70;
 
   /// Fingerspelling: the target must stay the top class above the model's
   /// threshold this long to count as matched (ML brief §2: ~0.5 s).

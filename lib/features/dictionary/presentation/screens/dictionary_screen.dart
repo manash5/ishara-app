@@ -13,6 +13,10 @@ import '../widgets/category_filter_bar.dart';
 import '../widgets/dictionary_hero_header.dart';
 import '../widgets/dictionary_search_field.dart';
 
+/// Shown when a learner taps a sign no finished lesson has taught yet.
+const lockedSignMessage =
+    'Finish the lesson that teaches this sign to unlock it.';
+
 /// Figma "13 Dictionary" (Light 12:820 · Dark 60:6816): a tab root in the
 /// bottom-bar shell. Hero header with search, then a content panel with the
 /// "All signs" section, category filters and the sign list.
@@ -23,6 +27,7 @@ class DictionaryScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final c = context.colors;
     final count = ref.watch(signsProvider()).value?.length;
+    final learned = ref.watch(learnedSignSlugsProvider).value?.length;
     final category = ref.watch(dictionaryCategoryProvider);
     return AnnotatedRegion<SystemUiOverlayStyle>(
       // White status-bar icons over the teal hero.
@@ -40,9 +45,11 @@ class DictionaryScreen extends ConsumerWidget {
             children: [
               DictionaryHeroHeader(
                 title: 'Dictionary',
-                subtitle: count == null
-                    ? 'Nepali Sign Language'
-                    : '$count signs · Nepali Sign Language',
+                subtitle: switch ((learned, count)) {
+                  (final l?, final n?) => '$l of $n signs learned',
+                  (null, final n?) => '$n signs · Nepali Sign Language',
+                  _ => 'Nepali Sign Language',
+                },
                 bottom: const DictionarySearchField(),
               ),
               ContentPanel(
@@ -120,6 +127,8 @@ class _SignList extends ConsumerWidget {
     }
     final mirror = ref.watch(mirrorSignsProvider);
     final media = ref.watch(offlineMediaProvider);
+    // Until the learned list loads (or if it can't), every sign stays locked.
+    final learned = ref.watch(learnedSignSlugsProvider).value ?? const {};
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -135,6 +144,7 @@ class _SignList extends ConsumerWidget {
               sign: groups[g].signs[i],
               mirror: mirror,
               posterAsset: media.posterAsset(groups[g].signs[i].slug),
+              locked: !learned.contains(groups[g].signs[i].slug),
             ),
           ],
         ],
@@ -145,10 +155,18 @@ class _SignList extends ConsumerWidget {
 
 /// One row: poster thumbnail, the glyph (letters) or word, and its meaning.
 class _SignTile extends StatelessWidget {
-  const _SignTile({required this.sign, required this.mirror, this.posterAsset});
+  const _SignTile({
+    required this.sign,
+    required this.mirror,
+    required this.locked,
+    this.posterAsset,
+  });
 
   final Sign sign;
   final bool mirror;
+
+  /// No finished lesson has taught this sign yet.
+  final bool locked;
 
   /// The bundled poster (offline starter pack), if this sign has one.
   final String? posterAsset;
@@ -166,7 +184,14 @@ class _SignTile extends StatelessWidget {
         size: IsharaSizes.signThumb,
         mirror: mirror,
       ),
-      onTap: () => SignDetailRoute(slug: sign.slug).go(context),
+      locked: locked,
+      onTap: locked
+          ? () => IsharaSnackbar.show(
+              context,
+              message: lockedSignMessage,
+              icon: IsharaIcons.lock,
+            )
+          : () => SignDetailRoute(slug: sign.slug).go(context),
     );
   }
 }

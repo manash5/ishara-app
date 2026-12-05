@@ -1,9 +1,11 @@
 import 'dart:convert';
+import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:flutter/services.dart';
 import 'package:tflite_flutter/tflite_flutter.dart';
 
+import '../../../core/config/game_rules.dart';
 import '../domain/landmark_spec.dart';
 import '../domain/letter_classifier.dart';
 
@@ -88,11 +90,15 @@ class TfliteLetterClassifier implements LetterClassifier {
     ];
   }
 
-  /// `metadata.json`: `threshold` and `smoothing_window`.
+  /// `metadata.json`: `threshold` and `smoothing_window`. The pass mark is
+  /// the lower of the model's threshold and [GameRules.letterPassThreshold].
   static ClassifierConfig parseConfig(String json) {
     final m = jsonDecode(json) as Map<String, dynamic>;
     return ClassifierConfig(
-      threshold: (m['threshold'] as num).toDouble(),
+      threshold: math.min(
+        (m['threshold'] as num).toDouble(),
+        GameRules.letterPassThreshold,
+      ),
       window: (m['smoothing_window'] as num).toInt(),
     );
   }

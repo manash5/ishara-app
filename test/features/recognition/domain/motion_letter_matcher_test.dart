@@ -90,6 +90,36 @@ void main() {
     expect(m.add(null), isA<NoHandState>());
   });
 
+  /// [template] with thresholds that put the exact sweep (DTW distance 0)
+  /// at a chosen score: 100 − 50·(0 − correct)/(almost − correct).
+  SignTemplate scoredAt({required double correct, required double almost}) {
+    final t = template();
+    return SignTemplate(
+      signId: t.signId,
+      recordings: t.recordings,
+      thresholds: DtwThresholds(correct: correct, almost: almost),
+      motion: t.motion,
+    );
+  }
+
+  test('a score of 70 or more passes (between correct and almost)', () {
+    // Score 75: past `correct`, which used to be only "almost".
+    final m = MotionLetterMatcher(
+      template: scoredAt(correct: -0.5, almost: 0.5),
+    );
+    expect(play(m, sweep(Duration.zero)), isA<MatchedState>());
+    expect(m.lastOutcome, RecognitionOutcome.correct);
+  });
+
+  test('a score below 70 is still almost', () {
+    // Score 60.
+    final m = MotionLetterMatcher(
+      template: scoredAt(correct: -1, almost: 0.25),
+    );
+    expect(play(m, sweep(Duration.zero)), isA<AlmostState>());
+    expect(m.lastOutcome, RecognitionOutcome.almost);
+  });
+
   test('before the movement: "keep going" (tracking)', () {
     final m = MotionLetterMatcher(template: template());
     expect(m.add(hand(Duration.zero)), isA<TrackingState>());

@@ -5,9 +5,11 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/offline/offline_media.dart';
 import '../../../../core/perf/perf_trace.dart';
+import '../../../../core/router/app_routes.dart';
 import '../../../../core/theme/theme.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../../dictionary/domain/entities/sign.dart';
+import '../../../dictionary/presentation/providers/dictionary_providers.dart';
 import '../../../lesson/presentation/widgets/exercise_prompt.dart';
 import '../../../lesson/presentation/widgets/fingerspell_letter_tile.dart';
 import '../../../profile/domain/entities/user_profile.dart';
@@ -97,13 +99,15 @@ class _PracticeBodyState extends ConsumerState<_PracticeBody> {
       body: SafeArea(
         top: false,
         child: switch (letters) {
-          AsyncValue(value: final list?) when list.isEmpty => const Padding(
-            padding: EdgeInsets.all(IsharaSpacing.screenMargin),
+          AsyncValue(value: final list?) when list.isEmpty => Padding(
+            padding: const EdgeInsets.all(IsharaSpacing.screenMargin),
             child: StateMessage(
               title: 'No letters to practise yet',
               body:
-                  'Letters the app can check with the camera will appear '
-                  'here.',
+                  'Finish a lesson to unlock its letters here, then '
+                  'practise them with the camera.',
+              actionLabel: 'Go to lessons',
+              onAction: () => const LearnRoute().go(context),
             ),
           ),
           AsyncValue(value: final list?) => _PracticeContent(
@@ -118,7 +122,9 @@ class _PracticeBodyState extends ConsumerState<_PracticeBody> {
           AsyncValue(:final error) => LoadStateView(
             error: error,
             errorTitle: 'Couldn’t load the letters',
-            onRetry: () => ref.invalidate(practiceLettersProvider),
+            onRetry: () => ref
+              ..invalidate(learnedSignSlugsProvider)
+              ..invalidate(practiceLettersProvider),
             loadingLabel: 'Loading letters',
           ),
         },

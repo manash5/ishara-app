@@ -73,5 +73,31 @@ void main() {
       );
       expect(find.byType(IsharaChip), findsNothing);
     });
+
+    testWidgets('locked: dimmed, a lock instead of the chevron, still tappable '
+        '(${mode.name})', (tester) async {
+      final handle = tester.ensureSemantics();
+      var taps = 0;
+      await pumpThemed(
+        tester,
+        SignListTile(
+          title: 'इ',
+          subtitle: 'i',
+          locked: true,
+          onTap: () => taps++,
+        ),
+        mode: mode,
+      );
+      expect(find.byIcon(IsharaIcons.lock), findsOneWidget);
+      expect(find.byIcon(IsharaIcons.chevronRight), findsNothing);
+      expect(
+        tester.widget<Opacity>(find.byType(Opacity)).opacity,
+        IsharaSizes.lockedOpacity,
+      );
+      expect(find.bySemanticsLabel('इ, i, Locked'), findsOneWidget);
+      await tester.tap(find.byType(SignListTile));
+      expect(taps, 1);
+      handle.dispose();
+    });
   }
 }

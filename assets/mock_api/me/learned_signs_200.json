@@ -1,0 +1,8 @@
+{
+  "status": 200,
+  "success": true,
+  "message": "Learned signs fetched successfully",
+  "data": {
+    "slugs": ["a", "aa", "ka", "kha", "ga", "gha"]
+  }
+}

@@ -1,3 +1,4 @@
+import '../../../core/config/game_rules.dart';
 import 'dtw_matcher.dart';
 import 'entities/hand_frame.dart';
 import 'letter_matcher.dart';
@@ -13,7 +14,7 @@ import 'sign_sequence_recorder.dart';
 ///   hold) → [TrackingState], or [AlmostState] while holding after moving;
 /// - recording done → DTW against the letter's NSL23 templates
 ///   ([SignTemplate.motion]) + the motion check: correct → [MatchedState]
-///   (kept until [reset]); almost / wrong → [AlmostState] / [TrackingState]
+///   (kept until [reset]) from a score of [passScore]; almost / wrong → [AlmostState] / [TrackingState]
 ///   with the score, shown for [showResult] before the next try.
 ///
 /// Score (0–100): 100 at the `correct` distance or closer, 50 at `almost`,
@@ -24,6 +25,7 @@ class MotionLetterMatcher {
     required this.template,
     this.leftHanded = false,
     this.showResult = const Duration(milliseconds: 1500),
+    this.passScore = GameRules.motionPassScore,
     SignSequenceRecorder? recorder,
   }) : assert(template.motion != null, 'not a movement-letter template'),
        _recorder = recorder ?? SignSequenceRecorder();
@@ -31,6 +33,9 @@ class MotionLetterMatcher {
   final SignTemplate template;
   final bool leftHanded;
   final Duration showResult;
+
+  /// The score (0–100) that passes ([GameRules.motionPassScore]).
+  final double passScore;
 
   static const _motion = MotionFeatures();
   static const _dtw = DtwMatcher();
@@ -90,12 +95,14 @@ class MotionLetterMatcher {
     final moved =
         _motion.motionAmount(active) >=
         info.gate * info.amounts[match.recording];
-    var outcome = _scorer.score(match.distance, template.thresholds);
+    final score = scoreOf(match.distance, template.thresholds);
+    var outcome = score >= passScore
+        ? RecognitionOutcome.correct
+        : _scorer.score(match.distance, template.thresholds);
     if (outcome == RecognitionOutcome.correct && !moved) {
       outcome = RecognitionOutcome.almost; // right shape, but no movement
     }
     lastOutcome = outcome;
-    final score = scoreOf(match.distance, template.thresholds);
     final RecognitionState state = switch (outcome) {
       RecognitionOutcome.correct => _matched = MatchedState(score),
       RecognitionOutcome.almost => AlmostState(score),

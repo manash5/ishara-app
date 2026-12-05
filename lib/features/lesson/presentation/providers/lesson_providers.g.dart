@@ -246,7 +246,7 @@ final class LatestLessonResultProvider
 }
 
 String _$latestLessonResultHash() =>
-    r'a11ecada48eac974c2599ea695750540c678371a';
+    r'2f78e9d3811d033795540aefa4d9b6f4c73f4ea0';
 
 /// The last lesson the server recorded this session (hearts, XP, streak),
 /// or null until one completes. The Streak screen (27) reads it.
@@ -344,7 +344,7 @@ final class LessonResultProvider
   }
 }
 
-String _$lessonResultHash() => r'1f56ba9ee7223ef78a49d6034c206b863ca85504';
+String _$lessonResultHash() => r'f6a6962a2213eadd1a62f082d6c7eba537294ae4';
 
 /// What the server awarded for the finished lesson
 /// (`POST /lessons/:id/complete`, idempotent on `clientEventId`). Offline or

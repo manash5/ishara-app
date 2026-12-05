@@ -17,6 +17,7 @@ class SignListTile extends StatelessWidget {
     this.statusTone = IsharaChipTone.success,
     this.thumbnailIcon = IsharaIcons.hand,
     this.thumbnail,
+    this.locked = false,
   });
 
   final String title;
@@ -32,6 +33,11 @@ class SignListTile extends StatelessWidget {
   /// same [IsharaSizes.signThumb] size.
   final Widget? thumbnail;
 
+  /// Not unlocked yet (e.g. a sign no finished lesson has taught): the
+  /// thumbnail and text are dimmed and a lock replaces the chevron. Still
+  /// tappable, so [onTap] can explain how to unlock it.
+  final bool locked;
+
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
@@ -39,7 +45,7 @@ class SignListTile extends StatelessWidget {
     return Semantics(
       container: true,
       button: onTap != null,
-      label: [title, subtitle, ?statusLabel].join(', '),
+      label: [title, subtitle, ?statusLabel, if (locked) 'Locked'].join(', '),
       onTap: onTap,
       excludeSemantics: true,
       child: PressableScale(
@@ -61,40 +67,10 @@ class SignListTile extends StatelessWidget {
                 ),
                 child: Row(
                   children: [
-                    thumbnail ??
-                        Container(
-                          width: IsharaSizes.signThumb,
-                          height: IsharaSizes.signThumb,
-                          decoration: BoxDecoration(
-                            color: c.funLavenderSubtle,
-                            borderRadius: IsharaRadius.brMd,
-                          ),
-                          child: Icon(
-                            thumbnailIcon,
-                            size: IsharaSizes.signThumbIcon,
-                            color: c.textSecondary,
-                          ),
-                        ),
-                    const SizedBox(width: IsharaSpacing.s3),
                     Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            title,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: s.titleMedium.copyWith(color: c.textPrimary),
-                          ),
-                          const SizedBox(height: IsharaSizes.titleGap),
-                          Text(
-                            subtitle,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: s.bodySmall.copyWith(color: c.textSecondary),
-                          ),
-                        ],
+                      child: Opacity(
+                        opacity: locked ? IsharaSizes.lockedOpacity : 1,
+                        child: _content(c, s),
                       ),
                     ),
                     if (statusLabel != null) ...[
@@ -103,7 +79,7 @@ class SignListTile extends StatelessWidget {
                     ],
                     const SizedBox(width: IsharaSpacing.s3),
                     Icon(
-                      IsharaIcons.chevronRight,
+                      locked ? IsharaIcons.lock : IsharaIcons.chevronRight,
                       size: IsharaSizes.iconMd,
                       color: c.textTertiary,
                     ),
@@ -116,4 +92,45 @@ class SignListTile extends StatelessWidget {
       ),
     );
   }
+
+  Widget _content(IsharaColors c, IsharaTextStyles s) => Row(
+    children: [
+      thumbnail ??
+          Container(
+            width: IsharaSizes.signThumb,
+            height: IsharaSizes.signThumb,
+            decoration: BoxDecoration(
+              color: c.funLavenderSubtle,
+              borderRadius: IsharaRadius.brMd,
+            ),
+            child: Icon(
+              thumbnailIcon,
+              size: IsharaSizes.signThumbIcon,
+              color: c.textSecondary,
+            ),
+          ),
+      const SizedBox(width: IsharaSpacing.s3),
+      Expanded(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              title,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: s.titleMedium.copyWith(color: c.textPrimary),
+            ),
+            const SizedBox(height: IsharaSizes.titleGap),
+            Text(
+              subtitle,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: s.bodySmall.copyWith(color: c.textSecondary),
+            ),
+          ],
+        ),
+      ),
+    ],
+  );
 }

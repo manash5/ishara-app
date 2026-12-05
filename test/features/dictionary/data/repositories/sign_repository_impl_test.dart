@@ -104,9 +104,9 @@ void main() {
     });
 
     test('a kind filter shows only that kind from the cache first', () async {
-      when(
-        () => local.readSigns(),
-      ).thenReturn(_entry([_a, _kha.copyWith(kind: 'word', category: 'vowel')]));
+      when(() => local.readSigns()).thenReturn(
+        _entry([_a, _kha.copyWith(kind: 'word', category: 'vowel')]),
+      );
       when(() => remote.fetchAll(kind: SignKind.letter))
           .thenThrow(const NetworkException());
 
@@ -203,8 +203,7 @@ void main() {
 
     test('offline with a cached entry: keeps it', () async {
       when(() => local.readSigns()).thenReturn(_entry([_kha]));
-      when(() => remote.fetchSign('kha'))
-          .thenThrow(const NetworkException());
+      when(() => remote.fetchSign('kha')).thenThrow(const NetworkException());
 
       final results = await repo.watchSign('kha').toList();
 
@@ -213,8 +212,7 @@ void main() {
 
     test('error without a cached entry: emits the failure', () async {
       when(() => local.readSigns()).thenReturn(null);
-      when(() => remote.fetchSign('kha'))
-          .thenThrow(const ServerException());
+      when(() => remote.fetchSign('kha')).thenThrow(const ServerException());
 
       final results = await repo.watchSign('kha').toList();
 
@@ -223,8 +221,7 @@ void main() {
 
     test('404 is a NotFoundFailure, even after a cached entry', () async {
       when(() => local.readSigns()).thenReturn(_entry([_kha]));
-      when(() => remote.fetchSign('kha'))
-          .thenThrow(const NotFoundException());
+      when(() => remote.fetchSign('kha')).thenThrow(const NotFoundException());
 
       final results = await repo.watchSign('kha').toList();
 
@@ -286,6 +283,84 @@ void main() {
       expect(ka.verification, SignVerification.placeholder);
       expect(ka.howTo, isNull);
       expect(ka.howToSteps, isEmpty);
+    });
+  });
+
+  group('watchLearnedSlugs', () {
+    setUp(() {
+      when(() => local.writeLearned(any())).thenAnswer((_) async {});
+    });
+    setUpAll(() => registerFallbackValue(<String>{}));
+
+    test('emits the cached set, then the fresh one, and caches it', () async {
+      when(() => local.readLearned())
+          .thenReturn(CacheEntry({'a'}, DateTime.utc(2026)));
+      when(() => remote.fetchLearnedSlugs())
+          .thenAnswer((_) async => ['a', 'ka']);
+
+      final results = await repo.watchLearnedSlugs().toList();
+
+      expect(
+        [for (final r in results) r.valueOrNull],
+        [
+          {'a'},
+          {'a', 'ka'},
+        ],
+      );
+      verify(() => local.writeLearned({'a', 'ka'})).called(1);
+    });
+
+    test('offline with a cache keeps the cached set', () async {
+      when(() => local.readLearned())
+          .thenReturn(CacheEntry({'a'}, DateTime.utc(2026)));
+      when(() => remote.fetchLearnedSlugs())
+          .thenThrow(const NetworkException());
+
+      final results = await repo.watchLearnedSlugs().toList();
+
+      expect(results, hasLength(1));
+      expect(results.single.valueOrNull, {'a'});
+    });
+
+    test(
+      'offline with nothing cached is a failure, never "all learned"',
+      () async {
+        when(() => local.readLearned()).thenReturn(null);
+        when(() => remote.fetchLearnedSlugs())
+            .thenThrow(const NetworkException());
+
+        final results = await repo.watchLearnedSlugs().toList();
+
+        expect(results.single, isA<Err<Set<String>>>());
+      },
+    );
+
+    test('markLearnedLocally adds to the cached set', () async {
+      when(() => local.readLearned())
+          .thenReturn(CacheEntry({'a'}, DateTime.utc(2026)));
+
+      await repo.markLearnedLocally({'ka', 'kha'});
+
+      verify(() => local.writeLearned({'a', 'ka', 'kha'})).called(1);
+    });
+  });
+
+  test('learned slugs round-trip through the mock API and Hive', () async {
+    final repo = SignRepositoryImpl(
+      SignRemoteDataSource(mockApiClient()),
+      SignLocalDataSource(TestHive.instance),
+    );
+
+    final results = await repo.watchLearnedSlugs().toList();
+
+    expect(results.last.valueOrNull, {'a', 'aa', 'ka', 'kha', 'ga', 'gha'});
+    expect(SignLocalDataSource(TestHive.instance).readLearned()!.value, {
+      'a',
+      'aa',
+      'ka',
+      'kha',
+      'ga',
+      'gha',
     });
   });
 }

@@ -56,6 +56,36 @@ class SignRepositoryImpl implements SignRepository {
     }
   }
 
+  @override
+  Stream<Result<Set<String>>> watchLearnedSlugs() async* {
+    final cached = _readLearned();
+    if (cached != null) yield Ok(cached);
+
+    final fresh = await guard(
+      () async => {...await _remote.fetchLearnedSlugs()},
+    );
+    switch (fresh) {
+      case Ok(:final value):
+        await guard(() => _local.writeLearned(value));
+        yield Ok(value);
+      case Err(:final failure):
+        if (cached == null) yield Err(failure);
+    }
+  }
+
+  @override
+  Future<Result<void>> markLearnedLocally(Set<String> slugs) =>
+      guard(() => _local.writeLearned({...?_readLearned(), ...slugs}));
+
+  /// The cached learned set, or null when there is none or it can't be read.
+  Set<String>? _readLearned() {
+    try {
+      return _local.readLearned()?.value;
+    } catch (_) {
+      return null;
+    }
+  }
+
   /// The cached list, or null when there is none or it can't be read.
   Future<List<SignDto>?> _readCache() async =>
       (await guard(() async => _local.readSigns()?.value)).valueOrNull;

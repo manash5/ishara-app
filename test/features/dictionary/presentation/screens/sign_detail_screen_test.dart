@@ -302,11 +302,8 @@ void main() {
           for (final s in fixtureData<List<dynamic>>(page))
             SignDto.fromJson(s as Map<String, dynamic>),
       ]);
-      await _pump(
-        tester,
-        slug: 'ri',
-        simulation: MockApiSimulation.offline,
-      );
+      await SignLocalDataSource(TestHive.instance).writeLearned({'ri'});
+      await _pump(tester, slug: 'ri', simulation: MockApiSimulation.offline);
       expect(find.textContaining('ऋ'), findsWidgets);
       expect(find.text('Couldn’t load this sign'), findsNothing);
       // The cache never keeps signed URLs.
@@ -352,6 +349,41 @@ void main() {
       await tester.tap(find.text('Practise this sign'));
       await tester.pumpAndSettle();
       expect(find.byType(PracticeScreen), findsOneWidget);
+    });
+  });
+
+  group('locked', () {
+    testWidgets('a sign no finished lesson taught shows how to unlock it', (
+      tester,
+    ) async {
+      // me/learned_signs_200 doesn't list "i".
+      await _pump(
+        tester,
+        slug: 'i',
+        sign: testSign(slug: 'i'),
+      );
+
+      expect(find.text('Sign locked'), findsOneWidget);
+      expect(find.text(lockedSignMessage), findsOneWidget);
+      expect(find.text('Go to lessons'), findsOneWidget);
+      expect(find.byType(SignAnimation), findsNothing);
+    });
+
+    testWidgets('a failed learned list offers a retry, not the sign', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        sign: testSign(),
+        overrides: [
+          learnedSignSlugsProvider.overrideWith(
+            (ref) => Stream<Set<String>>.error(Exception('offline')),
+          ),
+        ],
+      );
+
+      expect(find.text('Couldn’t check your progress'), findsOneWidget);
+      expect(find.byType(SignAnimation), findsNothing);
     });
   });
 }

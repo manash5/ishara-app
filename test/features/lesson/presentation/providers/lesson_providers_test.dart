@@ -6,6 +6,7 @@ import 'package:ishara_app/core/error/failure.dart';
 import 'package:ishara_app/core/services/api/api_client.dart';
 import 'package:ishara_app/core/services/api/mock_api_settings.dart';
 import 'package:ishara_app/core/services/storage/hive_service.dart';
+import 'package:ishara_app/features/dictionary/data/datasources/sign_local_data_source.dart';
 import 'package:ishara_app/features/lesson/data/datasources/lesson_local_data_source.dart';
 import 'package:ishara_app/features/lesson/data/models/lesson_dto.dart';
 import 'package:ishara_app/features/lesson/domain/entities/lesson.dart';
@@ -150,5 +151,33 @@ void main() {
       final again = await c.read(lessonResultProvider(id).future);
       expect(again.clientEventId, first.clientEventId);
     });
+  });
+
+  group('taught signs', () {
+    final lesson = LessonDto.fromJson(fixtureData('lessons/get_200'))
+        .toEntity();
+
+    test('only the watch exercises count, not answer options', () {
+      // lessons/get_200: watch "a"; ka and ga appear only as other exercises.
+      expect(taughtSignSlugs(lesson), {'a'});
+    });
+
+    test(
+      'a lesson finished offline unlocks its signs on this device',
+      () async {
+        await LessonLocalDataSource(
+          TestHive.instance,
+        ).writeLesson(id, LessonDto.fromJson(fixtureData('lessons/get_200')));
+        simulation = MockApiSimulation.offline;
+        final c = makeContainer();
+        c.listen(lessonResultProvider(id), (_, _) {});
+
+        await c.read(lessonResultProvider(id).future);
+
+        expect(SignLocalDataSource(TestHive.instance).readLearned()?.value, {
+          'a',
+        });
+      },
+    );
   });
 }

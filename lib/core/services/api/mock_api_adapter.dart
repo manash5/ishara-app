@@ -223,6 +223,7 @@ class MockApiAdapter implements HttpClientAdapter {
 
     // =========== Profile ===========
     const MockRoute('GET', ApiEndpoints.getProfile, ['me/get_200']),
+    const MockRoute('GET', ApiEndpoints.learnedSigns, ['me/learned_signs_200']),
     MockRoute(
       'PUT',
       ApiEndpoints.getProfile,

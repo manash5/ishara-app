@@ -62,4 +62,4 @@ final class LessonSyncListenerProvider
 }
 
 String _$lessonSyncListenerHash() =>
-    r'683e0f8fdb32b8a78fdae2cf5b64386428ad006b';
+    r'0f9fa4959757fdd9edc2b1f7c305681dab60d6a9';

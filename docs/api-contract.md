@@ -308,6 +308,16 @@ Body: `{ dailyGoalMinutes: int, dominantHand: "left"|"right", timezone: string }
 | 200 | [Profile](#profile) · "Onboarding saved" | [`me/onboarding_200`](../assets/mock_api/me/onboarding_200.json) |
 | 400 | invalid field, with a message | — |
 
+### `GET /me/learned-signs` · auth
+
+The signs the learner has learned: those taught (`watch` exercises) in the lessons they completed, the same set
+`stats.signsLearned` counts. Answer options of other signs don't count. Dictionary and Practice unlock only these.
+Sorted by slug; `[]` for a new learner.
+
+| Status | `data` / message | Fixture |
+|---|---|---|
+| 200 | `{ slugs: string[] }` · "Learned signs fetched successfully" | [`me/learned_signs_200`](../assets/mock_api/me/learned_signs_200.json) |
+
 ## Learn path
 
 ### `GET /path` · auth

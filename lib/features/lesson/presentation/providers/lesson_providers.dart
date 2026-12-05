@@ -4,10 +4,13 @@ import 'package:uuid/uuid.dart';
 import '../../../../core/config/game_rules.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/error/result.dart';
+import '../../../dictionary/data/repositories/sign_repository_impl.dart';
+import '../../../dictionary/presentation/providers/dictionary_providers.dart';
 import '../../../learn/data/repositories/path_repository_impl.dart';
 import '../../../learn/presentation/providers/learn_path_provider.dart';
 import '../../../profile/presentation/providers/profile_provider.dart';
 import '../../data/repositories/lesson_repository_impl.dart';
+import '../../domain/entities/exercise.dart';
 import '../../domain/entities/lesson.dart';
 import '../../domain/entities/lesson_result.dart';
 import '../../domain/provisional_result.dart';
@@ -51,7 +54,10 @@ class LatestLessonResult extends _$LatestLessonResult {
   /// hearts) match what the server awarded.
   void record(LessonResult result) {
     state = result;
-    ref.invalidate(userProfileProvider);
+    ref
+      ..invalidate(userProfileProvider)
+      // Signs this lesson taught unlock in Dictionary and Practice.
+      ..invalidate(learnedSignSlugsProvider);
   }
 }
 
@@ -107,9 +113,20 @@ Future<LessonResult> lessonResult(Ref ref, String lessonId) async {
       );
       await ref.read(pathRepositoryProvider).markCompletedLocally(lessonId);
       ref.invalidate(learnPathProvider);
+      // Unlock the signs it taught until the server's list replaces them.
+      await ref
+          .read(signRepositoryProvider)
+          .markLearnedLocally(taughtSignSlugs(lesson));
     case Err(:final failure):
       throw failure;
   }
   latest.record(result);
   return result;
 }
+
+/// Slugs of the signs [lesson] teaches (its `watch` exercises), the set the
+/// server counts as learned; answer options of other signs don't count.
+Set<String> taughtSignSlugs(Lesson lesson) => {
+  for (final e in lesson.exercises)
+    if (e is WatchExercise && e.signSlug != null) e.signSlug!,
+};

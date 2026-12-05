@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import 'api_endpoints.dart';
 import 'api_exception_mapper.dart';
 import 'api_response.dart';
 import 'auth_interceptor.dart';
@@ -80,20 +81,39 @@ class ApiClient {
     );
 
     // Only add logger in debug mode. Headers stay out of the log: they
-    // carry the access token.
+    // carry the access token. `/auth/*` bodies hold passwords, codes and
+    // tokens, so those calls log their method, URL and status only.
     if (enableLogging) {
-      _dio.interceptors.add(
-        PrettyDioLogger(
-          requestHeader: false,
-          requestBody: true,
-          responseBody: true,
-          responseHeader: false,
-          error: true,
-          compact: true,
-        ),
-      );
+      _dio.interceptors
+        ..add(
+          PrettyDioLogger(
+            requestHeader: false,
+            requestBody: true,
+            responseBody: true,
+            responseHeader: false,
+            error: true,
+            compact: true,
+            filter: (options, _) => logsBodies(options.path),
+          ),
+        )
+        ..add(
+          PrettyDioLogger(
+            requestHeader: false,
+            requestBody: false,
+            responseBody: false,
+            responseHeader: false,
+            error: true,
+            compact: true,
+            filter: (options, _) => !logsBodies(options.path),
+          ),
+        );
     }
   }
+
+  /// Whether the debug log may print the bodies of a call to [path]: never
+  /// for `/auth/*` (passwords, email codes, access and refresh tokens).
+  static bool logsBodies(String path) =>
+      !ApiEndpoints.endpointPath(path).startsWith('/auth/');
 
   static const defaultRetryDelays = [
     Duration(seconds: 1),

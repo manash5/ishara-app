@@ -63,4 +63,16 @@ class SignRemoteDataSource {
       (d) => SignDto.fromJson(d! as Map<String, dynamic>),
     ).requireData;
   }
+
+  /// Slugs of the signs the learner has learned (`GET /me/learned-signs`).
+  Future<List<String>> fetchLearnedSlugs() async {
+    final response = await _api.get(ApiEndpoints.learnedSigns);
+    return ApiEnvelope.fromJson(
+      response.data,
+      (d) => [
+        for (final s in (d! as Map<String, dynamic>)['slugs'] as List)
+          s as String,
+      ],
+    ).requireData;
+  }
 }

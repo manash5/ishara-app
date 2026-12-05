@@ -8,6 +8,7 @@ import '../../../../core/theme/theme.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../providers/dictionary_models.dart';
 import '../providers/dictionary_providers.dart';
+import 'dictionary_screen.dart' show lockedSignMessage;
 import '../../../profile/presentation/providers/profile_provider.dart';
 import '../providers/signer_video_provider.dart';
 import '../widgets/sign_detail_sections.dart';
@@ -32,6 +33,8 @@ class SignDetailScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final detail = ref.watch(signDetailProvider(slug));
+    // Loaded alongside the sign, not after it.
+    final learned = ref.watch(learnedSignSlugsProvider);
     final title = detail.value?.title ?? '';
     return Scaffold(
       backgroundColor: context.colors.bgCanvas,
@@ -47,7 +50,7 @@ class SignDetailScreen extends ConsumerWidget {
                     onAction: () => const DictionaryRoute().go(context),
                   ),
                 )
-              : _SignDetailBody(sign: value),
+              : _unlocked(context, ref, value, learned),
         AsyncValue(hasError: true) => _Message(
           child: StateMessage(
             title: 'Couldn’t load this sign',
@@ -60,6 +63,35 @@ class SignDetailScreen extends ConsumerWidget {
       },
     );
   }
+
+  /// The sign, once a finished lesson has taught it; otherwise how to
+  /// unlock it (a deep link or an old route can still land here).
+  Widget _unlocked(
+    BuildContext context,
+    WidgetRef ref,
+    Sign sign,
+    AsyncValue<Set<String>> learned,
+  ) => switch (learned) {
+    AsyncValue(value: final learned?) when learned.contains(sign.slug) =>
+      _SignDetailBody(sign: sign),
+    AsyncValue(hasValue: true) => _Message(
+      child: StateMessage(
+        title: 'Sign locked',
+        body: lockedSignMessage,
+        actionLabel: 'Go to lessons',
+        onAction: () => const LearnRoute().go(context),
+      ),
+    ),
+    AsyncValue(hasError: true) => _Message(
+      child: StateMessage(
+        title: 'Couldn’t check your progress',
+        body: 'Check your connection and try again.',
+        actionLabel: 'Try again',
+        onAction: () => ref.invalidate(learnedSignSlugsProvider),
+      ),
+    ),
+    _ => const _SignDetailSkeleton(),
+  };
 }
 
 class _SignDetailBody extends ConsumerStatefulWidget {

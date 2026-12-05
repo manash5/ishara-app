@@ -2,6 +2,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../../core/sync/sync_controller.dart';
 import '../../../../core/sync/sync_event.dart';
+import '../../../dictionary/presentation/providers/dictionary_providers.dart';
 import '../../../profile/presentation/providers/profile_provider.dart';
 import '../../data/models/lesson_result_dto.dart';
 import 'lesson_providers.dart';
@@ -33,6 +34,8 @@ void lessonSyncListener(Ref ref) {
         // A result this app can't read: still refresh the stats below.
       }
     }
-    ref.invalidate(userProfileProvider);
+    ref
+      ..invalidate(userProfileProvider)
+      ..invalidate(learnedSignSlugsProvider);
   });
 }
