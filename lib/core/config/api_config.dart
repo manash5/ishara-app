@@ -31,7 +31,9 @@ abstract final class ApiConfig {
   /// host machine). On a USB phone run `adb reverse tcp:4000 tcp:4000` and
   /// pass `API_BASE_URL=http://localhost:4000/api/v1`. Cleartext HTTP is
   /// allowed in debug builds only.
-  static const String defaultRealBaseUrl = 'http://10.0.2.2:4000/api/v1';
+  // static const String defaultRealBaseUrl = 'http://10.0.2.2:4000/api/v1'; // emulator
+  static const String defaultRealBaseUrl =
+      'http://192.168.1.70:4000/api/v1'; // real phone (same Wi-Fi)
 
   /// `API_BASE_URL`, or [defaultRealBaseUrl] when none is set. `/api/v1`
   /// is part of it.
